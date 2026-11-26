@@ -23,6 +23,7 @@ import portfolioShowcaseSection from './portfolioShowcaseSection'
 import techSliderSection from './techSliderSection'
 import caseStudyCardsSection from './caseStudyCardsSection'
 import videoShowcaseSection from './videoShowcaseSection'
+import serviceLocationPage from './serviceLocationPage'
 
 export const schema: {types: SchemaTypeDefinition[]} = {
   types: [
@@ -48,6 +49,7 @@ export const schema: {types: SchemaTypeDefinition[]} = {
     author,
     blogPost,
     servicePage,
+    serviceLocationPage,
     caseStudy,
     faq,
     industryPage,

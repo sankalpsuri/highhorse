@@ -13,6 +13,7 @@ interface StatsSectionProps {
   bodyText?: string
   layout?: string
   theme?: string
+  background?: string
   warningText?: string
   stats?: Stat[]
 }
@@ -34,14 +35,16 @@ const sectionEyebrowStyle: React.CSSProperties = {
   color: '#1A6AFF',
 }
 
-export function StatsSection({ eyebrow, heading, bodyText, layout, theme, warningText, stats }: StatsSectionProps) {
+export function StatsSection({ eyebrow, heading, bodyText, layout, theme, background, warningText, stats }: StatsSectionProps) {
   const isScattered = layout === 'scattered'
   const isSplit = layout === 'split'
   const isDark = theme === 'dark'
 
   if (isSplit) {
+    const splitBg = background === 'white' ? '#FFFFFF' : '#F5F5F4'
+    const splitBorder = background === 'white' ? 'none' : '1px solid #E4E4E4'
     return (
-      <section style={{ background: '#F5F5F4', borderTop: '1px solid #E4E4E4', borderBottom: '1px solid #E4E4E4' }}>
+      <section style={{ background: splitBg, borderTop: splitBorder, borderBottom: splitBorder }}>
         <div className="rsp-grid-split rsp-section" style={{ display: 'grid', gridTemplateColumns: '0.9fr 1.1fr', gap: 44, alignItems: 'center' }}>
           <div>
             {eyebrow && <div className="sh-eyebrow"><span style={sectionEyebrowStyle}>{eyebrow}</span></div>}

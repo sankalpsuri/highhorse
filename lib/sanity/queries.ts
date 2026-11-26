@@ -14,6 +14,10 @@ export const industryPageSlugsQuery = groq`
   *[_type == "industryPage"]{ "slug": slug.current }
 `
 
+export const serviceLocationPageSlugsQuery = groq`
+  *[_type == "serviceLocationPage"]{ "slug": slug.current }
+`
+
 export const blogPostSlugsQuery = groq`
   *[_type == "blogPost"]{ "slug": slug.current }
 `
@@ -111,6 +115,7 @@ export const servicePageQuery = groq`
         bodyText,
         layout,
         theme,
+        background,
         warningText,
         stats[]{ _key, value, label, isPlaceholder }
       },
@@ -164,8 +169,10 @@ export const servicePageQuery = groq`
         imagePosition
       },
       _type == "portfolioShowcaseSection" => {
+        eyebrow,
         heading,
         subtext,
+        headerLayout,
         items[]{ _key, tag, title, description, image{ ..., asset-> } }
       },
       _type == "techSliderSection" => {
@@ -248,6 +255,47 @@ export const industryPageQuery = groq`
     relatedServices[]->{ title, "slug": slug.current, summary },
     relatedCaseStudies[]->{ clientName, "slug": slug.current, industry, summary, logo{ ..., asset-> }, coverImage{ ..., asset-> }, resultImages[]{ ..., asset-> }, results[]{ value, label } },
     ctaText,
+    seo
+  }
+`
+
+export const serviceLocationPageQuery = groq`
+  *[_type == "serviceLocationPage" && slug.current == $slug][0]{
+    _id,
+    service,
+    location,
+    "slug": slug.current,
+    heroEyebrow,
+    heroHeadline,
+    heroHighlight,
+    heroParagraphs,
+    heroPoints,
+    heroCtaText,
+    heroPhoneCtaText,
+    heroPhoneNumber,
+    formButtonText,
+    whyEyebrow,
+    whyHeading,
+    whyParagraphs,
+    whyImage{ ..., asset-> },
+    processEyebrow,
+    processHeading,
+    processSubtext,
+    processSteps[]{ _key, title, body },
+    choiceEyebrow,
+    choiceHeading,
+    choiceSubtext,
+    differentiators,
+    projectShowcases[]{ _key, title, image{ ..., asset-> }, alt, campaignType, metricLabel, metricValue },
+    servicesHeading,
+    servicesSubtext,
+    serviceCards[]{ _key, title, description, svgPath, featured },
+    industriesEyebrow,
+    industriesHeading,
+    industriesParagraphs,
+    industries,
+    faqHeading,
+    faqs[]{ _key, question, answer },
     seo
   }
 `

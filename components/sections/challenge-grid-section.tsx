@@ -342,9 +342,9 @@ export function ChallengeGridSection({ eyebrow, layout, headerLayout, background
                     background: palette.bg,
                     padding: body ? 24 : 22,
                     display: 'flex',
-                    flexDirection: body ? 'column' as const : 'row' as const,
+                    flexDirection: 'column' as const,
                     gap: 12,
-                    alignItems: body ? 'flex-start' : 'flex-start',
+                    alignItems: 'flex-start',
                   }}>
                     <span style={{
                       fontFamily: "'Montserrat', sans-serif",
@@ -359,37 +359,26 @@ export function ChallengeGridSection({ eyebrow, layout, headerLayout, background
                     }}>
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    {body ? (
-                      <>
-                        <h3 style={{
-                          fontFamily: "'Montserrat', sans-serif",
-                          fontWeight: 700,
-                          fontSize: 16,
-                          lineHeight: 1.35,
-                          margin: 0,
-                          color: '#111111',
-                        }}>
-                          {title}
-                        </h3>
-                        <p style={{
-                          fontFamily: "'Poppins', sans-serif",
-                          fontSize: 14,
-                          lineHeight: 1.6,
-                          color: '#55555A',
-                          margin: 0,
-                        }}>
-                          {body}
-                        </p>
-                      </>
-                    ) : (
-                      <span style={{
+                    <h3 style={{
+                      fontFamily: "'Montserrat', sans-serif",
+                      fontWeight: 700,
+                      fontSize: 16,
+                      lineHeight: 1.35,
+                      margin: 0,
+                      color: '#111111',
+                    }}>
+                      {title}
+                    </h3>
+                    {body && (
+                      <p style={{
                         fontFamily: "'Poppins', sans-serif",
-                        fontSize: 14.5,
-                        lineHeight: 1.55,
-                        color: '#3A3A3E',
+                        fontSize: 14,
+                        lineHeight: 1.6,
+                        color: '#55555A',
+                        margin: 0,
                       }}>
-                        {text}
-                      </span>
+                        {body}
+                      </p>
                     )}
                   </div>
                 )

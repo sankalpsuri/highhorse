@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  body { margin:0; background:#FFFFFF; }
+  * { box-sizing:border-box; }
+  a { color:#1A6AFF; text-decoration:none; }
+  a:hover { color:#144FC0; }
+  ::selection { background:#1A6AFF; color:#fff; }
+  @keyframes hhrise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+</style>
+</helmet>
+
+<div style="font-family:'Poppins',sans-serif;color:#0A0A0C;background:#FFFFFF;overflow-x:clip">
+
+<!-- NAV -->
+<div style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.82);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);border-bottom:1px solid #EAEAE8" onMouseLeave="{{ clearActiveMenu }}">
+  <div style="max-width:1280px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:74px">
+    <a href="./High Horse Homepage v2.dc.html" style="display:flex;align-items:center;gap:10px;color:#0A0A0C">
+      <img src="./assets/hh-logo.png" alt="High Horse" style="width:26px;height:26px;object-fit:contain;flex-shrink:0">
+      <span style="font:800 17px 'Montserrat',sans-serif;letter-spacing:0.04em">HIGH HORSE</span>
+    </a>
+    <sc-if value="{{ wideNav }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:22px;flex-wrap:nowrap;justify-content:flex-end;flex:0 0 auto">
+        <sc-for list="{{ navLinks }}" as="link" hint-placeholder-count="4">
+          <a href="{{ link.href }}" onMouseEnter="{{ link.onEnter }}" onClick="{{ link.onTap }}" style="font:500 14px 'Poppins',sans-serif;color:#0A0A0C;white-space:nowrap">{{ link.label }}</a>
+        </sc-for>
+      </div>
+    </sc-if>
+    <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+      <sc-if value="{{ showAudit }}" hint-placeholder-val="{{ true }}">
+        <a href="./Contact.dc.html" style="display:inline-flex;align-items:center;gap:8px;font:600 13.5px 'Montserrat',sans-serif;color:#0A0A0C;border:1px solid #E6E6E4;background:rgba(255,255,255,0.7);padding:11px 18px;border-radius:6px;white-space:nowrap" style-hover="border-color:#FF9D2E;background:#FFF9F1">
+          <span style="width:7px;height:7px;border-radius:50%;background:#FF9D2E;flex-shrink:0"></span>Free Website Audit
+        </a>
+      </sc-if>
+      <a href="./Contact.dc.html" style="font:600 13.5px 'Montserrat',sans-serif;background:#0A0A0C;color:#fff;padding:12px 20px;border-radius:6px;white-space:nowrap;box-shadow:0 6px 18px rgba(10,10,12,0.18)">Find Your Search Opportunity</a>
+      <sc-if value="{{ narrowNav }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ toggleMenu }}" aria-label="Menu" style="width:40px;height:40px;border:1px solid #E6E6E4;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">
+          <div style="width:16px">
+            <div style="height:1.5px;background:#0A0A0C;margin-bottom:4px"></div>
+            <div style="height:1.5px;background:#0A0A0C;margin-bottom:4px"></div>
+            <div style="height:1.5px;background:#0A0A0C"></div>
+          </div>
+        </button>
+      </sc-if>
+    </div>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="border-top:1px solid #EAEAE8;padding:16px 32px;display:flex;flex-direction:column;gap:14px;background:#fff">
+      <sc-for list="{{ navLinks }}" as="link" hint-placeholder-count="4">
+        <a href="{{ link.href }}" onClick="{{ closeMenu }}" style="font:500 15px 'Poppins',sans-serif;color:#0A0A0C">{{ link.label }}</a>
+      </sc-for>
+      <a href="./Contact.dc.html" onClick="{{ closeMenu }}" style="font:600 14px 'Montserrat',sans-serif;background:#0A0A0C;color:#fff;padding:12px 20px;border-radius:6px;text-align:center;margin-top:6px">Find Your Search Opportunity</a>
+      <a href="./Contact.dc.html" onClick="{{ closeMenu }}" style="font:600 14px 'Montserrat',sans-serif;color:#0A0A0C;border:1px solid #E6E6E4;padding:12px 20px;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:8px">
+        <span style="width:7px;height:7px;border-radius:50%;background:#FF9D2E;flex-shrink:0"></span>Free Website Audit
+      </a>
+    </div>
+  </sc-if>
+  <sc-if value="{{ activeMenuData }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;top:100%;left:0;right:0;background:rgba(255,255,255,0.94);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border-bottom:1px solid #EAEAE8;box-shadow:0 28px 56px rgba(10,10,12,0.12);overflow-y:auto;overflow-x:hidden;max-height:calc(100vh - 74px)">
+      <div style="max-width:1280px;margin:0 auto;padding:28px 32px 30px;display:flex;gap:24px;flex-wrap:wrap;position:relative">
+        <div style="flex:1 1 560px;min-width:280px;display:flex;gap:16px;flex-wrap:wrap">
+          <sc-for list="{{ activeMenuData.columns }}" as="col" hint-placeholder-count="2">
+            <div style="flex:1 1 220px;min-width:200px;border:1px solid #EDEDEB;border-radius:12px;background:rgba(255,255,255,0.7);padding:20px 20px 16px">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+                <div style="width:6px;height:6px;border-radius:50%;background:#FF9D2E;flex-shrink:0"></div>
+                <div style="font:600 10.5px 'Montserrat',sans-serif;letter-spacing:0.11em;text-transform:uppercase;color:#9A9A96">{{ col.title }}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="5">
+                  <a href="{{ it.href }}" onClick="{{ clearActiveMenu }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;font:400 14px 'Poppins',sans-serif;color:#0A0A0C;padding:9px 10px;border-radius:7px;transition:background .15s,color .15s" style-hover="background:#F4F7FF;color:#1A6AFF">
+                    <span>{{ it.label }}</span>
+                    <span style="font:500 13px 'Poppins',sans-serif;color:#C4C4C0">→</span>
+                  </a>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex:1 1 280px;min-width:250px;border:1px solid #E6E6E4;border-radius:12px;background:#0A0A0C;color:#F5F5F4;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;position:relative;overflow:hidden">
+          <div style="position:absolute;top:-90px;right:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(26,106,255,0.42),rgba(26,106,255,0) 68%);pointer-events:none"></div>
+          <div style="position:relative">
+            <div style="font:600 10.5px 'Montserrat',sans-serif;letter-spacing:0.11em;text-transform:uppercase;color:#FF9D2E;margin-bottom:12px">Where this leads</div>
+            <div style="font:400 15px/1.6 'Poppins',sans-serif;color:#D4D4D1;text-wrap:pretty">{{ activeMenuData.blurb }}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;position:relative">
+            <a href="{{ activeMenuData.cta.href }}" onClick="{{ clearActiveMenu }}" style="font:600 13px 'Montserrat',sans-serif;color:#fff;background:#1A6AFF;padding:13px 18px;border-radius:7px;text-align:center">{{ activeMenuData.cta.label }}</a>
+            <a href="./Contact.dc.html" onClick="{{ clearActiveMenu }}" style="font:600 13px 'Montserrat',sans-serif;color:#fff;border:1px solid #2E2E31;padding:13px 18px;border-radius:7px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="border-color:#FF9D2E">
+              <span style="width:7px;height:7px;border-radius:50%;background:#FF9D2E;flex-shrink:0"></span>Free Website Audit
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+<!-- 1 HERO -->
+<div style="position:relative;overflow:hidden;background:#0A0A0C;color:#F5F5F4">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(110% 90% at 30% 20%,#000 20%,transparent 80%);-webkit-mask-image:radial-gradient(110% 90% at 30% 20%,#000 20%,transparent 80%);pointer-events:none"></div>
+  <div style="position:absolute;top:-220px;right:-160px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(26,106,255,0.34),rgba(26,106,255,0) 66%);pointer-events:none"></div>
+  <div style="position:absolute;bottom:-260px;left:-200px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(26,106,255,0.2),rgba(26,106,255,0) 66%);pointer-events:none"></div>
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(30px, calc(18.5vw - 42px), 104px) clamp(20px, 4vw, 32px);position:relative;display:flex;gap:clamp(36px,5vw,72px);flex-wrap:wrap;align-items:center">
+    <div style="flex:1.25 1 520px;min-width:0;animation:hhrise .6s ease both">
+      <div style="font:600 11.5px 'Montserrat',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#7FA8FF;margin-bottom:16px">{{ serviceIn }}</div>
+      <h1 style="font:800 clamp(2rem,4vw,3.4rem)/1.1 'Montserrat',sans-serif;margin:0 0 22px;letter-spacing:-0.02em;color:#fff;text-wrap:balance">Grow Your Business with <span style="color:#5B95FF">Result-Driven</span> {{ service }} in {{ location }}</h1>
+      <p style="font:400 clamp(15px,1.2vw,16.5px)/1.7 'Poppins',sans-serif;color:#C9C9CD;max-width:620px;margin:0 0 14px;text-wrap:pretty">Looking to improve your Google rankings, attract quality website traffic, and generate more business enquiries? High Horse provides strategic {{ service }} in {{ location }} to help businesses strengthen their online presence and reach potential customers.</p>
+      <p style="font:400 clamp(15px,1.2vw,16.5px)/1.7 'Poppins',sans-serif;color:#C9C9CD;max-width:620px;margin:0 0 26px;text-wrap:pretty">From technical SEO and keyword research to local SEO and content optimization, we build strategies focused on your business goals and long-term organic growth.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">
+        <sc-for list="{{ heroPoints }}" as="p" hint-placeholder-count="3">
+          <div style="display:flex;align-items:flex-start;gap:12px">
+            <div style="width:22px;height:22px;border-radius:50%;background:#1A6AFF;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+            <span style="font:500 15px/1.5 'Poppins',sans-serif;color:#F5F5F4">{{ p }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="./Contact.dc.html" style="display:inline-flex;align-items:center;gap:10px;font:600 14.5px 'Montserrat',sans-serif;background:#fff;color:#0A0A0C;padding:16px 26px;border-radius:100px;white-space:nowrap;transition:transform .18s,background .18s,color .18s" style-hover="transform:translateY(-2px);background:#1A6AFF;color:#fff">Get a Free SEO Audit <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14 M13 6l6 6-6 6"></path></svg></a>
+        <a href="tel:+918287194831" style="display:inline-flex;align-items:center;gap:10px;font:600 14.5px 'Montserrat',sans-serif;background:transparent;color:#fff;border:1px solid #3A3A3F;padding:15px 26px;border-radius:100px;white-space:nowrap;transition:transform .18s,border-color .18s" style-hover="transform:translateY(-2px);border-color:#1A6AFF;color:#fff">Talk to Our SEO Experts</a>
+      </div>
+    </div>
+    <div style="flex:1 1 400px;min-width:0;max-width:{{ heroFormMax }}">
+      <form onSubmit="{{ submitHero }}" style="background:#fff;color:#0A0A0C;border-radius:22px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:18px;box-shadow:0 40px 80px rgba(0,0,0,0.45)">
+        <label style="font:500 14px 'Poppins',sans-serif;color:#0A0A0C;display:flex;flex-direction:column;gap:8px">
+          <span>Name <span style="color:#E5484D">*</span></span>
+          <input name="name" type="text" required="required" autocomplete="name" style="width:100%;font:400 15px 'Poppins',sans-serif;color:#0A0A0C;background:#fff;border:1px solid #D4D4D2;border-radius:8px;padding:13px 14px;outline:none;transition:border-color .15s,box-shadow .15s" style-focus="border-color:#1A6AFF;box-shadow:0 0 0 3px rgba(26,106,255,0.15)">
+        </label>
+        <label style="font:500 14px 'Poppins',sans-serif;color:#0A0A0C;display:flex;flex-direction:column;gap:8px">
+          <span>Email <span style="color:#E5484D">*</span></span>
+          <input name="email" type="email" required="required" autocomplete="email" style="width:100%;font:400 15px 'Poppins',sans-serif;color:#0A0A0C;background:#fff;border:1px solid #D4D4D2;border-radius:8px;padding:13px 14px;outline:none;transition:border-color .15s,box-shadow .15s" style-focus="border-color:#1A6AFF;box-shadow:0 0 0 3px rgba(26,106,255,0.15)">
+        </label>
+        <label style="font:500 14px 'Poppins',sans-serif;color:#0A0A0C;display:flex;flex-direction:column;gap:8px">
+          <span>Phone <span style="color:#E5484D">*</span></span>
+          <div style="display:flex;align-items:stretch;border:1px solid #D4D4D2;border-radius:8px;overflow:hidden;background:#fff">
+            <div style="display:flex;align-items:center;gap:8px;padding:0 12px;border-right:1px solid #E4E4E4;background:#FAFAF9;flex-shrink:0">
+              <div style="width:20px;height:14px;border-radius:2px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(0,0,0,0.08)"><div style="flex:1;background:#FF9933"></div><div style="flex:1;background:#fff;display:flex;align-items:center;justify-content:center"><div style="width:4px;height:4px;border-radius:50%;border:1px solid #000080"></div></div><div style="flex:1;background:#138808"></div></div>
+              <span style="font:500 14px 'Poppins',sans-serif;color:#0A0A0C">+91</span>
+            </div>
+            <input name="phone" type="tel" required="required" autocomplete="tel" pattern="[0-9 +-]{7,15}" style="flex:1;min-width:0;font:400 15px 'Poppins',sans-serif;color:#0A0A0C;border:none;padding:13px 14px;outline:none;background:transparent">
+          </div>
+        </label>
+        <label style="font:500 14px 'Poppins',sans-serif;color:#0A0A0C;display:flex;flex-direction:column;gap:8px">
+          <span>Website URL <span style="color:#E5484D">*</span></span>
+          <input name="website" type="text" required="required" placeholder="yourwebsite.com" style="width:100%;font:400 15px 'Poppins',sans-serif;color:#0A0A0C;background:#fff;border:1px solid #D4D4D2;border-radius:8px;padding:13px 14px;outline:none;transition:border-color .15s,box-shadow .15s" style-focus="border-color:#1A6AFF;box-shadow:0 0 0 3px rgba(26,106,255,0.15)">
+        </label>
+        <button type="submit" style="margin-top:6px;font:600 15px 'Montserrat',sans-serif;background:#0A0A0C;color:#fff;border:none;cursor:pointer;padding:16px 28px;border-radius:100px;transition:transform .18s,background .18s,box-shadow .18s" style-hover="transform:translateY(-2px);background:#1A6AFF;box-shadow:0 12px 26px rgba(26,106,255,0.3)">Book a Strategy Call</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 2 CASE STUDIES -->
+<div style="background:#FFFFFF">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(30px, calc(18.5vw - 42px), 96px) clamp(20px, 4vw, 32px)">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)">
+      <div style="flex:1 1 520px;min-width:0">
+        <div style="font:600 11.5px 'Montserrat',sans-serif;letter-spacing:0.1em;text-transform:uppercase;color:#1A6AFF;margin-bottom:16px">Evidence Over Claims</div>
+        <h2 style="font:700 clamp(1.7rem,2.8vw,2.6rem)/1.16 'Montserrat',sans-serif;margin:0;color:#0A0A0C;text-wrap:pretty;max-width:760px">Search and digital growth work across industries.</h2>
+      </div>
+      <a href="./Contact.dc.html" style="display:inline-flex;align-items:center;justify-content:center;font:600 14px 'Montserrat',sans-serif;color:#1A6AFF;background:#fff;border:1px solid #1A6AFF;padding:15px 22px;border-radius:6px;white-space:nowrap;flex-shrink:0;transition:background .18s,color .18s,transform .18s" style-hover="background:#1A6AFF;color:#fff;transform:translateY(-2px)">Get a Quote</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px">
+      <sc-for list="{{ caseCards }}" as="c" hint-placeholder-count="11">
+        <div style="display:flex;flex-direction:column;background:#fff;border:1px solid #E4E4E4;border-radius:14px;overflow:hidden;transition:transform .22s,box-shadow .22s,border-color .22s" style-hover="transform:translateY(-4px);box-shadow:0 20px 40px rgba(10,10,12,0.09);border-color:#C9D8FB">
+          <div style="aspect-ratio:4 / 3;background:#F4F4F2;overflow:hidden;border-bottom:1px solid #EEEEEC"><img src="{{ c.img }}" alt="{{ c.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+          <div style="padding:22px 22px 26px;display:flex;flex-direction:column;gap:8px">
+            <div style="font:600 12px 'Montserrat',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#1A6AFF">{{ c.tag }}</div>
+            <div style="font:700 18px/1.3 'Montserrat',sans-serif;color:#0A0A0C">{{ c.name }}</div>
+            <p style="font:400 15px/1.55 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">{{ c.desc }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+<!-- 3 WHY HIGH HORSE -->
+<div style="background:#F5F5F4;border-top:1px solid #EAEAE8">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(30px, calc(18.5vw - 42px), 104px) clamp(20px, 4vw, 32px)">
+    <div style="text-align:center;margin:0 auto clamp(28px,4vw,52px);max-width:860px">
+      <div style="font:600 11.5px 'Montserrat',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#1A6AFF;margin-bottom:16px">Why High Horse</div>
+      <h2 style="font:700 clamp(1.75rem,3vw,2.75rem)/1.18 'Montserrat',sans-serif;margin:0;letter-spacing:-0.01em;color:#0A0A0C;text-wrap:balance">Why is High Horse the Right <span style="color:#1A6AFF">SEO Agency in {{ location }}</span> for Your Business Growth?</h2>
+    </div>
+    <div style="display:flex;gap:clamp(28px,5vw,64px);flex-wrap:wrap;align-items:center">
+      <div style="flex:1 1 440px;min-width:0;position:relative">
+        <div style="position:absolute;inset:18px -18px -18px 18px;border-radius:24px;border:1px solid #C9D8FB;background:#EEF4FF;pointer-events:none"></div>
+        <div style="position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:1px solid #E4E4E4;background:#fff;box-shadow:0 30px 60px rgba(10,10,12,0.12)">
+          <image-slot id="loc-why-{{ slug }}" shape="rounded" placeholder="Image: search growth / analytics visual" style="width:100%;height:100%"></image-slot>
+        </div>
+      </div>
+      <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:18px">
+        <p style="font:400 clamp(15px,1.2vw,16.5px)/1.75 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">Millions of searches happen on Google every day, and your potential customers are actively looking for products and services like yours. If your website isn't appearing in relevant search results, your competitors may be capturing those opportunities. At High Horse, we help businesses improve their search visibility through strategic, data-driven SEO services.</p>
+        <p style="font:400 clamp(15px,1.2vw,16.5px)/1.75 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">Using our SEO expertise, we optimize your website to reach the right audience, improve organic rankings, and attract qualified traffic. As an SEO agency serving {{ location }}, we focus on building your brand's online presence, strengthening search credibility, and creating sustainable opportunities for business growth.</p>
+        <a href="./Contact.dc.html" style="align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;gap:10px;font:600 14px 'Montserrat',sans-serif;background:#0A0A0C;color:#fff;padding:16px 28px;border-radius:8px;white-space:nowrap;transition:transform .18s,background .18s,box-shadow .18s" style-hover="transform:translateY(-2px);background:#1A6AFF;color:#fff;box-shadow:0 12px 26px rgba(26,106,255,0.3)">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 OUR SEO PROCESS -->
+<div id="how-we-work" style="background:#FFFFFF">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(30px, calc(18.5vw - 42px), 104px) clamp(20px, 4vw, 32px);display:flex;gap:clamp(28px,5vw,64px);flex-wrap:wrap;align-items:stretch">
+    <div style="flex:1 1 460px;min-width:0;position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(140deg,#F5F5F4 0%,#E4E4E2 100%);border:1px solid #E4E4E4;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;min-height:clamp(280px,32vw,420px)">
+      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(10,10,12,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(10,10,12,0.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(90% 90% at 100% 0%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(90% 90% at 100% 0%,#000 10%,transparent 70%);pointer-events:none"></div>
+      <div style="position:relative">
+        <div style="font:600 11.5px 'Montserrat',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#1A6AFF;margin-bottom:16px">Our SEO Process</div>
+        <h2 style="font:700 clamp(1.75rem,3vw,2.6rem)/1.16 'Montserrat',sans-serif;margin:0 0 18px;letter-spacing:-0.01em;color:#0A0A0C;text-wrap:pretty">Our Proven SEO Process for Sustainable Online Growth</h2>
+        <p style="font:400 clamp(15px,1.2vw,16px)/1.7 'Poppins',sans-serif;color:#55555A;margin:0;max-width:520px;text-wrap:pretty">Successful SEO requires a structured approach, consistent optimization, and continuous performance monitoring. Our process focuses on identifying opportunities and improving your website's search performance.</p>
+      </div>
+    </div>
+    <div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:28px">
+      <div style="display:flex;align-items:center;gap:clamp(14px,2.5vw,28px)">
+        <button onClick="{{ prevStep }}" aria-label="Previous step" style="width:46px;height:46px;border-radius:50%;border:1px solid #0A0A0C;background:#fff;color:#0A0A0C;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .18s,color .18s,border-color .18s,transform .18s" style-hover="background:#0A0A0C;color:#fff;transform:translateY(-2px)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5 M11 6l-6 6 6 6"></path></svg></button>
+        <div style="flex:1;min-width:0;min-height:230px;display:flex;flex-direction:column;justify-content:center">
+          <sc-for list="{{ steps }}" as="st" hint-placeholder-count="1">
+            <sc-if value="{{ st.active }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:14px;animation:hhrise .35s ease both">
+                <div style="font:600 12px 'Montserrat',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#1A6AFF">Step {{ st.n }} of {{ stepTotal }}</div>
+                <h3 style="font:700 clamp(20px,2vw,26px)/1.25 'Montserrat',sans-serif;margin:0;color:#0A0A0C;text-wrap:pretty">{{ st.title }}</h3>
+                <p style="font:400 15.5px/1.7 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">{{ st.body }}</p>
+                <a href="./Contact.dc.html" style="align-self:flex-start;margin-top:6px;font:500 14px 'Poppins',sans-serif;color:#0A0A0C;border:1px solid #0A0A0C;padding:10px 20px;border-radius:100px;transition:background .18s,color .18s" style-hover="background:#0A0A0C;color:#fff">Know More</a>
+              </div>
+            </sc-if>
+          </sc-for>
+        </div>
+        <button onClick="{{ nextStep }}" aria-label="Next step" style="width:46px;height:46px;border-radius:50%;border:1px solid #0A0A0C;background:#fff;color:#0A0A0C;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .18s,color .18s,border-color .18s,transform .18s" style-hover="background:#0A0A0C;color:#fff;transform:translateY(-2px)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14 M13 6l6 6-6 6"></path></svg></button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="5">
+          <button onClick="{{ st.go }}" aria-label="Go to step {{ st.n }}" style="{{ st.dotStyle }}"></button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 RIGHT CHOICE -->
+<div style="background:#F5F5F4;border-top:1px solid #EAEAE8;border-bottom:1px solid #EAEAE8">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(30px, calc(18.5vw - 42px), 104px) clamp(20px, 4vw, 32px);display:flex;flex-direction:column;gap:clamp(40px,6vw,88px)">
+    <div style="display:flex;gap:clamp(28px,5vw,64px);flex-wrap:wrap;align-items:flex-start">
+      <div style="flex:1 1 420px;min-width:0">
+        <div style="font:600 11.5px 'Montserrat',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#1A6AFF;margin-bottom:16px">What Makes High Horse the Right Choice?</div>
+        <h2 style="font:700 clamp(1.75rem,3vw,2.75rem)/1.14 'Montserrat',sans-serif;margin:0 0 20px;letter-spacing:-0.01em;color:#0A0A0C;text-wrap:pretty">More Than Rankings – We Focus on <span style="color:#1A6AFF">Real Business Growth</span></h2>
+        <p style="font:400 clamp(15px,1.2vw,16.5px)/1.75 'Poppins',sans-serif;color:#55555A;margin:0;max-width:540px;text-wrap:pretty">At High Horse, we believe SEO should contribute to meaningful business outcomes, not just higher keyword positions. We combine strategic planning, creative execution, and technical expertise to help businesses build a stronger digital presence.</p>
+      </div>
+      <div style="flex:1.1 1 480px;min-width:0;background:#fff;border:1px solid #E4E4E4;border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:0 20px 44px rgba(10,10,12,0.06)">
+        <div style="font:700 16px 'Montserrat',sans-serif;color:#0A0A0C;margin-bottom:18px">Our Key Differentiators</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 28px">
+          <sc-for list="{{ differentiators }}" as="d" hint-placeholder-count="6">
+            <div style="display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid #EEEEEC">
+              <div style="font:800 13px 'Montserrat',sans-serif;color:#1A6AFF;min-width:22px;padding-top:2px">{{ d.n }}</div>
+              <div style="font:500 15px/1.5 'Poppins',sans-serif;color:#0A0A0C;text-wrap:pretty">{{ d.t }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:clamp(24px,3vw,36px)">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap">
+        <div style="flex:1 1 480px;min-width:0">
+          <h3 style="font:700 clamp(1.4rem,2.2vw,1.9rem)/1.2 'Montserrat',sans-serif;margin:0 0 10px;color:#0A0A0C">Explore Our Work</h3>
+          <p style="font:400 15.5px/1.65 'Poppins',sans-serif;color:#55555A;margin:0;max-width:560px;text-wrap:pretty">See how our team approaches digital growth, website optimization, and online marketing through selected projects.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="./High Horse Homepage v2.dc.html#case-studies" style="display:inline-flex;align-items:center;gap:10px;font:600 14px 'Montserrat',sans-serif;background:#0A0A0C;color:#fff;padding:15px 26px;border-radius:8px;white-space:nowrap;transition:transform .18s,background .18s" style-hover="transform:translateY(-2px);background:#1A6AFF;color:#fff">Explore Our Work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14 M13 6l6 6-6 6"></path></svg></a>
+          <a href="./Contact.dc.html" style="display:inline-flex;align-items:center;font:600 14px 'Montserrat',sans-serif;background:#fff;color:#0A0A0C;border:1px solid #D4D4D2;padding:14px 24px;border-radius:8px;white-space:nowrap;transition:transform .18s,border-color .18s" style-hover="transform:translateY(-2px);border-color:#1A6AFF;color:#0A0A0C">Discuss Your Project</a>
+        </div>
+      </div>
+      <div style="{{ projGrid }}">
+        <sc-for list="{{ projects }}" as="p" hint-placeholder-count="2">
+          <div style="display:flex;flex-direction:column;gap:18px;background:#fff;border:1px solid #E4E4E4;border-radius:18px;padding:clamp(18px,2vw,24px);box-shadow:0 8px 24px rgba(10,10,12,0.05);transition:transform .22s,box-shadow .22s,border-color .22s" style-hover="transform:translateY(-4px);box-shadow:0 20px 40px rgba(10,10,12,0.09);border-color:#C9D8FB">
+            <div style="border-radius:10px;overflow:hidden;border:1px solid #EEEEEC;background:#fff"><img src="{{ p.img }}" alt="{{ p.alt }}" style="width:100%;height:auto;display:block"></div>
+            <div style="display:flex;gap:14px">
+              <div style="flex:1 1 0;min-width:0;border:1px solid #0A0A0C;border-radius:10px;padding:10px 12px;text-align:center;display:flex;flex-direction:column;gap:2px"><div style="font:700 13px/1.35 'Montserrat',sans-serif;color:#0A0A0C">Campaign Type</div><div style="font:400 14.5px/1.4 'Poppins',sans-serif;color:#0A0A0C">{{ p.type }}</div></div>
+              <div style="flex:1 1 0;min-width:0;border:1px solid #0A0A0C;border-radius:10px;padding:10px 12px;text-align:center;display:flex;flex-direction:column;gap:2px"><div style="font:700 13px/1.35 'Montserrat',sans-serif;color:#0A0A0C">{{ p.metricLabel }}</div><div style="font:400 14.5px/1.4 'Poppins',sans-serif;color:#0A0A0C">{{ p.metric }}</div></div>
+            </div>
+            <a href="./Contact.dc.html" style="display:flex;align-items:center;justify-content:center;font:600 14px 'Montserrat',sans-serif;background:#0A0A0C;color:#fff;padding:14px 20px;border-radius:100px;transition:background .18s,transform .18s" style-hover="background:#1A6AFF;color:#fff;transform:translateY(-2px)">Book a Call</a>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6 OUR SEO SERVICES -->
+<div style="background:#FFFFFF;position:relative;overflow:hidden">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(30px, calc(18.5vw - 42px), 104px) clamp(20px, 4vw, 32px);position:relative">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px 48px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,52px)">
+      <div style="flex:1 1 520px;min-width:0">
+        <div style="font:600 11.5px 'Montserrat',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#1A6AFF;margin-bottom:16px">Our {{ service }} in {{ location }}</div>
+        <h2 style="font:700 clamp(1.75rem,3vw,2.75rem)/1.14 'Montserrat',sans-serif;margin:0;letter-spacing:-0.01em;color:#0A0A0C;max-width:720px;text-wrap:pretty">Comprehensive SEO Solutions to Strengthen Your Online Presence</h2>
+      </div>
+      <p style="flex:0 1 440px;min-width:0;font:400 15.5px/1.65 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">Every business has different search requirements. Our SEO solutions cover multiple aspects of website optimization to improve search visibility, attract relevant visitors, and support sustainable growth.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:stretch">
+        <div style="flex:1 1 460px;min-width:0;min-height:clamp(260px,30vw,400px);position:relative;overflow:hidden;background:#fff;border:1px solid #E4E4E4;border-radius:24px;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;transition:transform .22s,box-shadow .22s,border-color .22s" style-hover="transform:translateY(-4px);box-shadow:0 20px 40px rgba(10,10,12,0.09);border-color:#C9D8FB">
+          <div style="position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(26,106,255,0.14),rgba(26,106,255,0) 68%);pointer-events:none"></div>
+          <div style="position:absolute;right:clamp(16px,3vw,36px);bottom:-18px;font:800 clamp(110px,14vw,190px)/1 'Montserrat',sans-serif;color:transparent;-webkit-text-stroke:1.5px #E4E4E4;pointer-events:none">01</div>
+          <div style="width:56px;height:56px;border-radius:12px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A6AFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z M12 2.5v3 M12 18.5v3 M4.2 6.2l2.1 2.1 M17.7 15.7l2.1 2.1 M2.5 12h3 M18.5 12h3 M4.2 17.8l2.1-2.1 M17.7 8.3l2.1-2.1"></path></svg></div>
+          <div style="position:relative;max-width:440px">
+            <h3 style="font:700 clamp(22px,2.2vw,28px)/1.2 'Montserrat',sans-serif;margin:0 0 12px;color:#0A0A0C">Technical SEO</h3>
+            <p style="font:400 15.5px/1.6 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">Improve website speed, crawlability, indexing, mobile usability, structured data, and overall technical performance.</p>
+          </div>
+        </div>
+        <div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;gap:20px;flex-wrap:wrap;flex:1 1 auto">
+          <div style="flex:1 1 260px;min-width:0;background:#fff;border:1px solid #E4E4E4;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:transform .22s,box-shadow .22s,border-color .22s" style-hover="transform:translateY(-4px);box-shadow:0 20px 40px rgba(10,10,12,0.09);border-color:#C9D8FB">
+            <div style="width:46px;height:46px;border-radius:12px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A6AFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 8h18 M7 12h6 M7 16h4"></path></svg></div>
+            <h3 style="font:700 17px/1.3 'Montserrat',sans-serif;margin:0;color:#0A0A0C">On-Page SEO</h3>
+            <p style="font:400 14.5px/1.6 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">Optimize page titles, meta descriptions, headings, internal links, website content, and images to improve search relevance.</p>
+          </div>
+          <div style="flex:1 1 260px;min-width:0;background:#fff;border:1px solid #E4E4E4;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:transform .22s,box-shadow .22s,border-color .22s" style-hover="transform:translateY(-4px);box-shadow:0 20px 40px rgba(10,10,12,0.09);border-color:#C9D8FB">
+            <div style="width:46px;height:46px;border-radius:12px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A6AFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></div>
+            <h3 style="font:700 17px/1.3 'Montserrat',sans-serif;margin:0;color:#0A0A0C">Off-Page SEO</h3>
+            <p style="font:400 14.5px/1.6 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">Strengthen website authority through relevant link-building strategies, quality backlinks, and digital brand mentions.</p>
+          </div>
+          </div>
+          <div style="flex:1 1 auto;background:#fff;border:1px solid #E4E4E4;border-radius:20px;padding:26px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;transition:transform .22s,box-shadow .22s,border-color .22s" style-hover="transform:translateY(-4px);box-shadow:0 20px 40px rgba(10,10,12,0.09);border-color:#C9D8FB">
+            <div style="width:46px;height:46px;border-radius:12px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A6AFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z M12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"></path></svg></div>
+            <div style="flex:1 1 240px;min-width:0">
+              <h3 style="font:700 17px/1.3 'Montserrat',sans-serif;margin:0 0 8px;color:#0A0A0C">Local SEO</h3>
+              <p style="font:400 14.5px/1.6 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">Improve your local search presence through Google Business Profile optimization, local keyword targeting, citation management, and location-based content.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:stretch">
+        <div style="flex:1 1 240px;min-width:0;background:#fff;border:1px solid #E4E4E4;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:transform .22s,box-shadow .22s,border-color .22s" style-hover="transform:translateY(-4px);box-shadow:0 20px 40px rgba(10,10,12,0.09);border-color:#C9D8FB">
+            <div style="width:46px;height:46px;border-radius:12px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A6AFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7 M9.5 19a1 1 0 1 0 0 .01 M17 19a1 1 0 1 0 0 .01"></path></svg></div>
+            <h3 style="font:700 17px/1.3 'Montserrat',sans-serif;margin:0;color:#0A0A0C">Ecommerce SEO</h3>
+            <p style="font:400 14.5px/1.6 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">Optimize product pages, category pages, website architecture, and product-related search keywords to improve organic visibility.</p>
+          </div>
+        <div style="flex:1 1 240px;min-width:0;background:#fff;border:1px solid #E4E4E4;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:transform .22s,box-shadow .22s,border-color .22s" style-hover="transform:translateY(-4px);box-shadow:0 20px 40px rgba(10,10,12,0.09);border-color:#C9D8FB">
+            <div style="width:46px;height:46px;border-radius:12px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A6AFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4"></path></svg></div>
+            <h3 style="font:700 17px/1.3 'Montserrat',sans-serif;margin:0;color:#0A0A0C">Content SEO</h3>
+            <p style="font:400 14.5px/1.6 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">Develop keyword-focused content, landing pages, and blog strategies that address search intent and provide value to your target audience.</p>
+          </div>
+        <div style="flex:1 1 240px;min-width:0;background:#fff;border:1px solid #E4E4E4;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:transform .22s,box-shadow .22s,border-color .22s" style-hover="transform:translateY(-4px);box-shadow:0 20px 40px rgba(10,10,12,0.09);border-color:#C9D8FB">
+            <div style="width:46px;height:46px;border-radius:12px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A6AFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z M18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"></path></svg></div>
+            <h3 style="font:700 17px/1.3 'Montserrat',sans-serif;margin:0;color:#0A0A0C">AI Search Optimization</h3>
+            <p style="font:400 14.5px/1.6 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">Optimize your website content for emerging AI-driven search experiences through AEO, GEO, and conversational search strategies.</p>
+          </div>
+        <a href="./Contact.dc.html" style="flex:1 1 240px;min-width:0;position:relative;overflow:hidden;background:linear-gradient(135deg,#2A78FF 0%,#1A6AFF 50%,#1458D6 100%);border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;color:#fff;box-shadow:0 18px 40px rgba(26,106,255,0.28);transition:transform .22s,box-shadow .22s" style-hover="transform:translateY(-4px);box-shadow:0 26px 50px rgba(26,106,255,0.36);color:#fff">
+          <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.08) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(160deg,transparent 30%,#000);-webkit-mask-image:linear-gradient(160deg,transparent 30%,#000);pointer-events:none"></div>
+          <div style="position:relative;font:700 clamp(19px,1.7vw,22px)/1.3 'Montserrat',sans-serif;color:#fff;text-wrap:balance">Find the Right SEO Solution for Your Business</div>
+          <div style="position:relative;width:46px;height:46px;border-radius:50%;background:#fff;color:#1A6AFF;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14 M13 6l6 6-6 6"></path></svg></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 7 INDUSTRIES -->
+<div style="background:#F5F5F4;border-top:1px solid #EAEAE8">
+  <div style="max-width:1180px;margin:0 auto;padding:clamp(30px, calc(18.5vw - 42px), 104px) clamp(20px, 4vw, 32px);display:flex;flex-direction:column;align-items:center;gap:clamp(28px,4vw,48px)">
+    <div style="text-align:center;max-width:880px;display:flex;flex-direction:column;align-items:center">
+      <div style="font:600 11.5px 'Montserrat',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#1A6AFF;margin-bottom:16px">Industries we serve</div>
+      <h2 style="font:800 clamp(1.75rem,3vw,2.75rem)/1.14 'Montserrat',sans-serif;margin:0 0 22px;letter-spacing:-0.01em;text-transform:uppercase;color:#0A0A0C;text-wrap:balance">Specialized SEO Solutions for <span style="color:#1A6AFF">Every Industry</span></h2>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <p style="font:400 clamp(15px,1.2vw,16.5px)/1.75 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">High Horse, a results-driven SEO agency in {{ location }}, works with businesses across diverse industries to improve their search visibility, attract relevant audiences, and achieve measurable online growth.</p>
+        <p style="font:400 clamp(15px,1.2vw,16.5px)/1.75 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">Our experience across different industries helps us understand unique market challenges, customer search behaviour, and competitive landscapes. We develop tailored SEO strategies that align with your industry, target audience, and business objectives.</p>
+        <p style="font:400 clamp(15px,1.2vw,16.5px)/1.75 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">From startups to established enterprises, we help businesses strengthen their online presence through industry-focused SEO strategies, content optimization, and performance-driven search campaigns.</p>
+      </div>
+    </div>
+    <div style="{{ indGrid }}">
+      <sc-for list="{{ industries }}" as="ind" hint-placeholder-count="20">
+        <div style="display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:10px 18px;border-radius:100px;background:#0A0A0C;color:#fff;font:500 14px/1.3 'Poppins',sans-serif;text-wrap:balance;transition:background .2s,transform .2s,box-shadow .2s;cursor:default" style-hover="background:#1A6AFF;transform:translateY(-2px);box-shadow:0 12px 24px rgba(26,106,255,0.28)">{{ ind }}</div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+
+<!-- 7 TESTIMONIALS -->
+<div style="background:#FFFFFF;border-top:1px solid #EAEAE8">
+  <div style="max-width:1180px;margin:0 auto;padding:clamp(30px, calc(18.5vw - 42px), 104px) clamp(20px, 4vw, 32px);display:flex;flex-direction:column;gap:clamp(24px,3vw,40px)">
+    <h2 style="font:700 clamp(1.75rem,3vw,2.75rem)/1.14 'Montserrat',sans-serif;margin:0;letter-spacing:-0.01em;color:#0A0A0C;max-width:620px;text-wrap:pretty">We Don’t Make Claims, We Show Real, Proven Results</h2>
+    <div style="{{ testiGrid }}">
+      <sc-for list="{{ testimonials }}" as="t" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:28px 18px;border:1px solid transparent;border-radius:18px;transition:border-color .2s,transform .2s,box-shadow .2s,background .2s" style-hover="border-color:#E6E6E4;background:#fff;transform:translateY(-4px);box-shadow:0 16px 34px rgba(10,10,12,0.07)">
+          <div style="width:120px;height:120px;border-radius:50%;overflow:hidden;background:#F4F4F2;border:3px solid #fff;box-shadow:0 0 0 1px #E6E6E4,0 10px 24px rgba(10,10,12,0.1);flex-shrink:0">
+            <img src="{{ t.img }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:cover;object-position:{{ t.pos }};transform:scale({{ t.zoom }});transform-origin:{{ t.pos }};display:block">
+          </div>
+          <svg width="30" height="22" viewBox="0 0 30 22" fill="#1A6AFF" style="margin-top:6px"><path d="M0 22V13C0 5.8 3.6 1.4 10.8 0l1.6 3.2C8.6 4.4 6.6 6.8 6.2 10H12v12z M17 22V13c0-7.2 3.6-11.6 10.8-13l1.6 3.2C25.6 4.4 23.6 6.8 23.2 10H29v12z"></path></svg>
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <div style="font:500 16px/1.4 'Poppins',sans-serif;color:#1A6AFF">{{ t.name }}</div>
+            <div style="font:700 15px/1.4 'Montserrat',sans-serif;color:#1A6AFF">{{ t.company }}</div>
+          </div>
+          <p style="font:400 14.5px/1.65 'Poppins',sans-serif;color:#144FC0;margin:8px 0 0;text-wrap:pretty">{{ t.quote }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+
+<!-- 5 FAQ -->
+<div style="background:#F5F5F4;color:#0A0A0C;position:relative;overflow:hidden;border-top:1px solid #EAEAE8">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(10,10,12,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(10,10,12,0.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 80% at 0% 0%,#000 15%,transparent 70%);-webkit-mask-image:radial-gradient(70% 80% at 0% 0%,#000 15%,transparent 70%);pointer-events:none"></div>
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(30px, calc(18.5vw - 42px), 104px) clamp(20px, 4vw, 32px);position:relative;display:flex;gap:clamp(32px,6vw,80px);flex-wrap:wrap;align-items:flex-start">
+    <div style="flex:1 1 340px;min-width:0">
+      <div style="font:600 11.5px 'Montserrat',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#1A6AFF;margin-bottom:16px">Before you ask</div>
+      <h2 style="font:800 clamp(1.9rem,3.4vw,3rem)/1.1 'Montserrat',sans-serif;margin:0 0 26px;letter-spacing:-0.015em;color:#0A0A0C;text-wrap:balance">Frequently Asked Questions About <span style="color:#1A6AFF">{{ service }} in {{ location }}</span></h2>
+      <a href="./Contact.dc.html" style="display:inline-flex;align-items:center;gap:10px;font:600 15px 'Montserrat',sans-serif;color:#0A0A0C;border-bottom:1px solid #1A6AFF;padding-bottom:6px;white-space:nowrap;transition:gap .18s,color .18s" style-hover="gap:14px;color:#1A6AFF">Ask your question <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14 M13 6l6 6-6 6"></path></svg></a>
+    </div>
+    <div style="flex:1.5 1 520px;min-width:0;display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+        <div style="{{ f.cardStyle }}">
+          <button onClick="{{ f.toggle }}" style="width:100%;border:none;background:transparent;cursor:pointer;text-align:left;padding:20px 22px 20px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+            <span style="font:600 16px/1.45 'Montserrat',sans-serif;color:#0A0A0C">{{ f.q }}</span>
+            <span style="{{ f.iconStyle }}">+</span>
+          </button>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+            <p style="font:400 15px/1.7 'Poppins',sans-serif;color:#55555A;margin:0;padding:0 60px 22px 24px;text-wrap:pretty;animation:hhrise .3s ease both">{{ f.a }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="background:#0A0A0C;color:#F5F5F4">
+  <div style="max-width:1280px;margin:0 auto;padding:64px 32px 40px;display:flex;gap:56px;flex-wrap:wrap;justify-content:space-between">
+    <div style="flex:1 1 260px;min-width:220px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <img src="./assets/hh-logo.png" alt="High Horse" style="width:22px;height:22px;object-fit:contain;filter:invert(1) brightness(2)">
+        <span style="font:800 15px 'Montserrat',sans-serif;letter-spacing:0.04em">HIGH HORSE</span>
+      </div>
+      <div style="font:400 14px 'Poppins',sans-serif;color:#9a9a97">We turn intent into revenue.</div>
+      <div style="font:400 11.5px 'Poppins',sans-serif;color:#6a6a67;margin-top:20px;letter-spacing:0.09em;text-transform:uppercase">Search Marketing Agency</div>
+      <img src="./assets/google-partner-badge.png" alt="Google Partner" style="width:96px;margin-top:20px;border-radius:5px">
+    </div>
+    <div style="flex:1 1 180px;min-width:160px">
+      <div style="font:600 11px 'Montserrat',sans-serif;letter-spacing:0.09em;text-transform:uppercase;color:#6a6a67;margin-bottom:16px">Navigate</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ footerNav }}" as="link" hint-placeholder-count="6">
+          <a href="{{ link.href }}" style="font:400 14px 'Poppins',sans-serif;color:#d4d4d1">{{ link.label }}</a>
+        </sc-for>
+      </div>
+    </div>
+    <div style="flex:1 1 180px;min-width:160px">
+      <div style="font:600 11px 'Montserrat',sans-serif;letter-spacing:0.09em;text-transform:uppercase;color:#6a6a67;margin-bottom:16px">Connect</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <a href="#" style="font:400 14px 'Poppins',sans-serif;color:#d4d4d1">LinkedIn</a>
+        <a href="#" style="font:400 14px 'Poppins',sans-serif;color:#d4d4d1">YouTube</a>
+        <a href="#" style="font:400 14px 'Poppins',sans-serif;color:#d4d4d1">Privacy Policy</a>
+        <a href="#" style="font:400 14px 'Poppins',sans-serif;color:#d4d4d1">Terms</a>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:1280px;margin:0 auto;padding:20px 32px;border-top:1px solid #232326;font:400 12px 'Poppins',sans-serif;color:#5a5a57">© 2026 High Horse. Contact: hello@highhorse.example</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440},&quot;service&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;SEO Services&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Page&quot;},&quot;location&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Rajouri Garden&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Page&quot;},&quot;metaTitle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;SEO meta&quot;},&quot;metaDescription&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;SEO meta&quot;}}">
+class Component extends DCLogic {
+  state = { menuOpen: false, activeMenu: null, vw: null, openFaq: 0, stepIdx: 0 };
+
+  componentDidMount() {
+    this.onResize = () => this.setState({ vw: window.innerWidth });
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+    this.applyMeta();
+  }
+  componentDidUpdate() { this.applyMeta(); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+
+  home = './High Horse Homepage v2.dc.html';
+
+  get page() {
+    const service = (this.props.service ?? 'SEO Services').trim() || 'SEO Services';
+    const location = (this.props.location ?? 'Rajouri Garden').trim();
+    const serviceIn = location ? service + ' in ' + location : service;
+    const slug = serviceIn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const metaTitle = (this.props.metaTitle || '').trim() || serviceIn + ' | High Horse';
+    const metaDescription = (this.props.metaDescription || '').trim() || 'High Horse offers ' + service + (location ? ' for businesses in ' + location : '') + '. Get a quote from a senior team focused on enquiries and measurable growth.';
+    return { service, location: location || 'India', serviceIn, slug, metaTitle, metaDescription };
+  }
+
+  applyMeta() {
+    const p = this.page;
+    if (document.title !== p.metaTitle) document.title = p.metaTitle;
+    let m = document.querySelector('meta[name="description"]');
+    if (!m) { m = document.createElement('meta'); m.setAttribute('name', 'description'); document.head.appendChild(m); }
+    if (m.getAttribute('content') !== p.metaDescription) m.setAttribute('content', p.metaDescription);
+  }
+
+  caseList = [
+    { img: './assets/case-hioki-v2.jpg', tag: "B2B Industrial Electronics", name: "Hioki", desc: "Scaled qualified B2B leads for Hioki through targeted Google Ads campaigns." },
+    { img: './assets/case-fech-v2.jpg', tag: "Local Services", name: "FECH Moving & Cleaning", desc: "Taking FECH to the top search results for moving and cleaning." },
+    { img: './assets/case-party-v2.jpg', tag: "E-commerce · Party Supplies", name: "Party Rack", desc: "Helped Party Rack start from scratch and go online." },
+    { img: './assets/case-justpure-v2.jpg', tag: "E-commerce · B2C", name: "Just Pure", desc: "Built a Shopify website to power B2C ecommerce growth for Just Pure." },
+    { img: './assets/case-speedex-v2.jpg', tag: "Consumer Electronics", name: "Speedex", desc: "Website and marketplace optimisation driving top search rankings." },
+    { img: './assets/case-setmi-v2.jpg', tag: "B2B Industrial Electronics", name: "Setmi India", desc: "Powering Setmi India's sales journey." },
+    { img: './assets/case-easyaccess-v2.jpg', tag: "Business Consultancy", name: "Easy Access Management Consultancies", desc: "Consistent lead generation for business setup in Dubai, UAE." },
+    { img: './assets/case-bawa-v2.jpg', tag: "Industrial Manufacturing", name: "Bawa Polymers", desc: "Boosting Bawa's online presence in the insulating varnish industry." },
+    { img: './assets/case-5min-v2.jpg', tag: "E-commerce · Ready Meals", name: "5 Minutes to Delhi", desc: "Seamless digital transformation across web and marketplace." },
+    { img: './assets/case-antharaaah-v2.jpg', tag: "Hospitality", name: "Antharaaah Nature Stay", desc: "SEO-optimised websites to seamless booking funnels that drive conversions." },
+    { img: './assets/case-gurukul-v2.jpg', tag: "Education · Play School", name: "Gurukul", desc: "Building Gurukul's digital presence with SEO and clear brand storytelling." },
+  ];
+
+  includedList = [
+    { title: "Technical audit", body: "Placeholder line on fixing speed, indexing and crawl issues.", icon: "M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z M20 20l-4.8-4.8 M8 10.5l2 2 3.5-3.5" },
+    { title: "Local search & Maps", body: "Placeholder line on Google Business Profile and local rankings.", icon: "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z M12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" },
+    { title: "On-page optimisation", body: "Placeholder line on titles, structure and internal links.", icon: "M3 4h18v16H3z M3 8h18 M7 12h6 M7 16h4" },
+    { title: "Content planning", body: "Placeholder line on pages and articles built around real searches.", icon: "M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" },
+    { title: "Authority building", body: "Placeholder line on relevant links and local citations.", icon: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" },
+    { title: "Monthly reporting", body: "Placeholder line on rankings, traffic and enquiries in one report.", icon: "M4 20V14 M9.5 20V9 M15 20V12 M20.5 20V5 M3 20h19" },
+  ];
+
+  stepList = [
+    { n: '1', title: "Website SEO Audit", body: "We analyze your website's technical health, existing content, indexing, website structure, and current search performance to identify improvement opportunities." },
+    { n: '2', title: "Keyword Research & Competitor Analysis", body: "We identify relevant search terms, analyze competitor strategies, and discover keyword opportunities that align with your products, services, and target audience." },
+    { n: '3', title: "SEO Strategy & Planning", body: "Based on our research, we create a customized SEO roadmap covering technical improvements, content optimization, local SEO, and authority building." },
+    { n: '4', title: "SEO Implementation", body: "Our team works on on-page optimization, technical SEO, content development, internal linking, and relevant off-page SEO activities." },
+    { n: '5', title: "Monitoring & Reporting", body: "We monitor keyword positions, organic traffic, website performance, and other SEO metrics to identify further opportunities and continuously refine the strategy." },
+  ];
+
+  faqList = [
+    { q: "1. How can SEO services help businesses in ${L}?", a: "SEO helps businesses improve their visibility in search results when potential customers look for relevant products or services. It can increase organic traffic, strengthen online presence, and create opportunities to generate qualified leads." },
+    { q: "2. How long does it take to see results from SEO?", a: "SEO timelines depend on website condition, industry competition, keyword difficulty, and optimization requirements. Some improvements may appear within a few months, while sustainable organic growth generally requires consistent SEO efforts." },
+    { q: "3. What SEO services does High Horse provide in ${L}?", a: "High Horse offers technical SEO, on-page SEO, off-page SEO, local SEO, ecommerce SEO, content optimization, keyword research, and AI search optimization." },
+    { q: "4. Why should I hire an SEO agency instead of doing SEO myself?", a: "An SEO agency brings specialized expertise in technical optimization, keyword research, content strategy, competitor analysis, and performance tracking. This helps businesses implement a structured strategy while focusing on their core operations." },
+    { q: "5. How much do SEO services cost in ${L}?", a: "SEO pricing depends on your website size, competition, target keywords, business objectives, and required optimization activities. Contact High Horse to discuss your requirements and receive a customized SEO proposal." },
+    { q: "6. Does High Horse provide local SEO services in ${L}?", a: "Yes. Our local SEO strategies include location-based keyword research, Google Business Profile optimization, local content development, and other activities designed to improve local search visibility." },
+  ];
+
+  get navLinksData() {
+    const h = this.home;
+    return [
+      { label: 'Who We Are', href: h + '#founder' },
+      { label: 'What We Do', href: h + '#capabilities' },
+      { label: 'Case Studies', href: h + '#case-studies' },
+      { label: 'Learn With Us', href: './Contact.dc.html' },
+    ];
+  }
+
+  get megaMenus() {
+    const h = this.home;
+    return [
+      {
+        blurb: 'Led by Sankalp Suri, with direct senior involvement in strategy and results.',
+        columns: [{ title: 'About High Horse', items: [
+          { label: 'Company', href: './Company.dc.html' },
+          { label: 'Careers', href: './Careers.dc.html' },
+          { label: 'Partnership', href: './Partnership.dc.html' },
+        ] }],
+        cta: { label: 'About High Horse', href: './Company.dc.html' },
+      },
+      {
+        blurb: 'Everything we offer, across finding demand, capturing it, and building the systems that convert it.',
+        columns: [
+          { title: 'Search Intelligence', items: [
+            { label: 'SEO', href: './SEO Services.dc.html' },
+            { label: 'Content Marketing', href: './Content Marketing Services.dc.html' },
+            { label: 'AEO / GEO', href: './AEO GEO Services.dc.html' },
+            { label: 'Voice SEO', href: './Voice SEO Services.dc.html' },
+          ] },
+          { title: 'Performance Marketing', items: [
+            { label: 'Search Ads', href: './Search Ads Services.dc.html' },
+            { label: 'Shopping Ads', href: './Shopping Ads Services.dc.html' },
+            { label: 'PPC Ads', href: './PPC Services.dc.html' },
+            { label: 'ChatGPT Ads', href: './ChatGPT Ads Services.dc.html' },
+            { label: 'Retargeting', href: './Retargeting Ads Services.dc.html' },
+          ] },
+          { title: 'Experience & Systems', items: [
+            { label: 'UI/UX', href: './UI UX Services.dc.html' },
+            { label: 'Website Development', href: h + '#capabilities' },
+            { label: 'Marketplace Optimisation', href: h + '#capabilities' },
+            { label: 'Workflow Automation', href: h + '#capabilities' },
+          ] },
+        ],
+        cta: { label: 'View Capabilities', href: h + '#capabilities' },
+      },
+      null,
+      {
+        blurb: 'Practical tools and writing for teams running their own search programmes.',
+        columns: [{ title: 'Resources', items: [
+          { label: 'Calculator', href: './Contact.dc.html' },
+          { label: 'Tutorials', href: './Contact.dc.html' },
+          { label: 'Guides', href: './Contact.dc.html' },
+          { label: 'Templates', href: './Contact.dc.html' },
+          { label: 'FAQ', href: './FAQ.dc.html' },
+          { label: 'Blog', href: './Contact.dc.html' },
+        ] }],
+        cta: { label: 'Talk to Us', href: './Contact.dc.html' },
+      },
+    ];
+  }
+
+  renderVals() {
+    const vw = this.state.vw ?? 1440;
+    const menus = this.megaMenus;
+    const p = this.page;
+    return {
+      service: p.service,
+      location: p.location,
+      serviceIn: p.serviceIn,
+      slug: p.slug,
+      submitHero: (e) => { e.preventDefault(); window.location.href = './Thank You.dc.html'; },
+      heroFormMax: vw >= 1000 ? '520px' : '100%',
+      heroPoints: ['Placeholder point on local search visibility in ' + p.location, 'Placeholder point on reporting tied to enquiries', 'Placeholder point on a senior team on every account'],
+      testimonials: [
+        { img: './assets/client-vishwanath.png', pos: '50% 40%', zoom: 1, name: 'Vishwanath Kapoor', company: 'Setmi India', quote: 'High Horse helped us scale our Google and Meta campaigns efficiently. The team is data-driven and always keeps us informed about what\u2019s working.' },
+        { img: './assets/client-prabhnoor.jpg', pos: '52% 24%', zoom: 2, name: 'Prabhnoor Bawa', company: 'BAWA Polymers', quote: 'We loved how the team handled everything from creatives to reports. It\u2019s easy to see the progress without getting lost in technical details.' },
+        { img: './assets/client-sai.jpg', pos: '47% 25%', zoom: 3.2, name: 'Sai Sud', company: 'Sud & Sud', quote: 'Honestly, I wasn\u2019t sure about hiring another agency, but these guys got our ads working. I can see the numbers going up, and they explain in plain language.' },
+        { img: './assets/client-francis.jpg', pos: '45% 42%', zoom: 1.35, name: 'Francis Krajewski', company: '5 Minutes to Delhi', quote: 'They pointed out where leads were dropping off on our site. Made a few changes and conversions improved. Simple but effective.' },
+      ],
+      differentiators: ["Customized SEO strategies for different business requirements.","Technical and content-focused optimization.","Local SEO targeting for location-based searches.","Search visibility strategies for Google and AI-powered platforms.","Continuous monitoring and performance improvements.","Focus on relevant organic traffic and lead-generation opportunities."].map((t, i) => ({ t, n: String(i + 1).padStart(2, '0') })),
+      projects: [{"title":"US Moving Company","img":"./assets/gsc-fech-crop.png","alt":"FECH Moving & Cleaning Google Search Console results","type":"Local SEO","metricLabel":"Organic Leads","metric":"5× in 12 months"},{"title":"Electronic Brand","img":"./assets/gsc-hioki-crop.png","alt":"Hioki Google Search Console results","type":"SEO","metricLabel":"Keyword Rankings","metric":"3× in 12 months"}],
+      caseCards: this.caseList,
+      included: this.includedList,
+      steps: this.stepList.map((st, i) => { const on = (this.state.stepIdx || 0) === i; return { ...st, active: on, go: () => this.setState({ stepIdx: i }), dotStyle: 'height:8px;border:none;padding:0;cursor:pointer;border-radius:100px;transition:width .25s,background .25s;width:' + (on ? '28px' : '8px') + ';background:' + (on ? '#1A6AFF' : '#D4D4D2') }; }),
+      stepTotal: this.stepList.length,
+      prevStep: () => this.setState(s => ({ stepIdx: ((s.stepIdx || 0) - 1 + this.stepList.length) % this.stepList.length })),
+      nextStep: () => this.setState(s => ({ stepIdx: ((s.stepIdx || 0) + 1) % this.stepList.length })),
+      industries: ["E-commerce & D2C Brands","Healthcare & Doctors","Education & EdTech","Real Estate & Property Developers","Fashion & Apparel","Jewellery & Luxury Goods","Technology & SaaS","Manufacturing & Industrial","Finance & Lending","Hospitality & Travel","Food & Beverage","Automobile & Auto Parts","Beauty & Personal Care","Consumer Electronics","Home Decor & Interior Brands","Fitness & Wellness","Solar & Renewable Energy","NGOs & Non-Profits","Legal & Consulting Services","Media & Entertainment"],
+      indGrid: 'width:100%;display:grid;gap:12px;grid-template-columns:repeat(' + (vw >= 1100 ? 5 : vw >= 700 ? 4 : 2) + ',minmax(0,1fr))',
+      projGrid: 'display:grid;gap:24px;grid-template-columns:repeat(' + (vw >= 760 ? 2 : 1) + ',minmax(0,1fr))',
+      testiGrid: 'display:grid;gap:28px 32px;grid-template-columns:repeat(' + (vw >= 1000 ? 4 : vw >= 600 ? 2 : 1) + ',minmax(0,1fr))',
+      wideTimeline: vw >= 960,
+      narrowTimeline: vw < 960,
+      faqs: this.faqList.map((f0, i) => { const f = { ...f0, q: f0.q.split('${L}').join(p.location), a: f0.a.split('${L}').join(p.location) };
+        const open = this.state.openFaq === i;
+        return {
+          ...f, open,
+          cardStyle: 'background:#fff;border:1px solid ' + (open ? '#1A6AFF' : '#E4E4E4') + ';border-radius:16px;overflow:hidden;transition:border-color .2s,background .2s,box-shadow .2s;' + (open ? 'box-shadow:0 0 0 3px rgba(26,106,255,0.14),0 14px 30px rgba(10,10,12,0.06);' : ''),
+          iconStyle: 'width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font:400 20px/1 Poppins,sans-serif;transition:transform .25s,background .2s,color .2s;' + (open ? 'transform:rotate(45deg);background:#1A6AFF;color:#fff;' : 'background:#F5F5F4;color:#0A0A0C;'),
+          toggle: () => this.setState(s => ({ openFaq: s.openFaq === i ? null : i })),
+        };
+      }),
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      activeMenuData: this.state.activeMenu !== null ? menus[this.state.activeMenu] : null,
+      clearActiveMenu: () => this.setState({ activeMenu: null }),
+      navLinks: this.navLinksData.map((l, i) => ({ ...l, onEnter: () => this.setState({ activeMenu: i }), onTap: (e) => { if (menus[i]) { e.preventDefault(); this.setState(s => ({ activeMenu: s.activeMenu === i ? null : i })); } } })),
+      footerNav: [
+        { label: 'How We Work', href: '#how-we-work' },
+        { label: 'Paid Search', href: this.home + '#capabilities' },
+        { label: 'Organic + AI Search', href: this.home + '#capabilities' },
+        { label: 'Case Studies', href: this.home + '#case-studies' },
+        { label: 'About', href: './Company.dc.html' },
+        { label: 'Contact', href: './Contact.dc.html' },
+      ],
+      wideNav: vw >= 880,
+      narrowNav: vw < 880,
+      showAudit: vw >= 1180,
+    };
+  }
+}
+</script>
+</body>
+</html>

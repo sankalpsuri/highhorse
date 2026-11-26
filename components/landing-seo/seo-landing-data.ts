@@ -188,7 +188,6 @@ export const TESTIMONIALS = [
   {
     img: "/assets/landing-seo/client-vishwanath.png",
     pos: "50% 40%",
-    zoom: 1,
     name: "Vishwanath Kapoor",
     company: "Setmi India",
     quote:
@@ -196,8 +195,7 @@ export const TESTIMONIALS = [
   },
   {
     img: "/assets/landing-seo/client-prabhnoor.jpg",
-    pos: "52% 24%",
-    zoom: 2,
+    pos: "52% 20%",
     name: "Prabhnoor Bawa",
     company: "BAWA Polymers",
     quote:
@@ -205,8 +203,7 @@ export const TESTIMONIALS = [
   },
   {
     img: "/assets/landing-seo/client-sai.jpg",
-    pos: "47% 25%",
-    zoom: 3.2,
+    pos: "47% 18%",
     name: "Sai Sud",
     company: "Sud & Sud",
     quote:
@@ -214,8 +211,7 @@ export const TESTIMONIALS = [
   },
   {
     img: "/assets/landing-seo/client-francis.jpg",
-    pos: "45% 42%",
-    zoom: 1.35,
+    pos: "45% 35%",
     name: "Francis Krajewski",
     company: "5 Minutes to Delhi",
     quote:

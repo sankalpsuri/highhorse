@@ -206,11 +206,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/seo-services-in-delhi",
-        destination: "/search-engine-optimization-seo-growth-services",
-        permanent: true,
-      },
-      {
         source: "/services",
         destination: "/search-driven-performance-marketing-company",
         permanent: true,

@@ -1,0 +1,23 @@
+{
+  "_removedFrom": "retargeting-and-remarketing-ad-campaign-services",
+  "_removedAt": "2026-11-23T06:42:08.829Z",
+  "_sectionHeading": "How Our Strategies Turned Search Demand Into Revenue",
+  "_sectionSubtext": "SEO strategies convert search demand into measurable revenue by attracting high-intent traffic, improving conversions, and delivering consistent business growth.",
+  "caseStudiesHeading": null,
+  "caseStudiesSubtext": null,
+  "relatedCaseStudies": [
+    {
+      "_key": "csSetmi",
+      "_type": "object",
+      "caseStudy": {
+        "_id": "otUyWOFVcxQBV4wYWuyHVj",
+        "clientName": "Setmi",
+        "industry": "B2B",
+        "slug": "setmi",
+        "summary": "Setmi's B2B Sales Boom: Powered by WhatsApp Retargeting Ads"
+      },
+      "metricsFilterTag": null,
+      "overrideMetrics": null
+    }
+  ]
+}

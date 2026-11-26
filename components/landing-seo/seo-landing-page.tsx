@@ -478,7 +478,7 @@ export default function SeoLandingPage() {
             {TESTIMONIALS.map((t) => (
               <div key={t.name} className={s.testimonialCard}>
                 <div style={{ width: 120, height: 120, borderRadius: "50%", overflow: "hidden", background: "#F4F4F2", border: "3px solid #fff", boxShadow: "0 0 0 1px #E6E6E4,0 10px 24px rgba(10,10,12,0.1)", flexShrink: 0 }}>
-                  <Image src={t.img} alt={t.name} width={240} height={240} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: t.pos, transform: `scale(${t.zoom})`, transformOrigin: t.pos, display: "block" }} />
+                  <Image src={t.img} alt={t.name} width={240} height={240} quality={90} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: t.pos, display: "block" }} />
                 </div>
                 <svg width="30" height="22" viewBox="0 0 30 22" fill="#1A6AFF" style={{ marginTop: 6 }}>
                   <path d="M0 22V13C0 5.8 3.6 1.4 10.8 0l1.6 3.2C8.6 4.4 6.6 6.8 6.2 10H12v12z M17 22V13c0-7.2 3.6-11.6 10.8-13l1.6 3.2C25.6 4.4 23.6 6.8 23.2 10H29v12z" />

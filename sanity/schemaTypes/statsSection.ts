@@ -23,6 +23,14 @@ export default defineType({
       initialValue: 'light',
       description: 'Dark renders stats inside a dark rounded panel.',
     }),
+    defineField({
+      name: 'background',
+      title: 'Background',
+      type: 'string',
+      options: {list: [{title: 'Default (gray)', value: 'default'}, {title: 'White', value: 'white'}]},
+      initialValue: 'default',
+      description: 'Section background color. Only applies to split layout.',
+    }),
     defineField({name: 'warningText', title: 'Warning text', type: 'string', description: 'Amber warning banner shown beside the heading (e.g. placeholder disclaimer).'}),
     defineField({
       name: 'stats',

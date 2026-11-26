@@ -5,8 +5,10 @@ export default defineType({
   title: 'Portfolio Showcase Section',
   type: 'object',
   fields: [
+    defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string'}),
     defineField({name: 'heading', title: 'Heading', type: 'string'}),
     defineField({name: 'subtext', title: 'Subtext', type: 'text', rows: 3}),
+    defineField({name: 'headerLayout', title: 'Header layout', type: 'string', options: {list: [{title: 'Stacked', value: 'stacked'}, {title: 'Split', value: 'split'}]}}),
     defineField({
       name: 'items',
       title: 'Portfolio items',
