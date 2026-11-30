@@ -290,6 +290,8 @@ export const serviceLocationPageQuery = groq`
     servicesHeading,
     servicesSubtext,
     serviceCards[]{ _key, title, description, svgPath, featured },
+    servicesAdditionalBlocks[]{ _key, heading, body, bullets, isSubheading },
+    servicesAdditionalCta,
     industriesEyebrow,
     industriesHeading,
     industriesParagraphs,

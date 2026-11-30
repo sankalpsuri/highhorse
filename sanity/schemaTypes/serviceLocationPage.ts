@@ -92,6 +92,23 @@ export default defineType({
         ],
       }],
     }),
+    defineField({
+      name: 'servicesAdditionalBlocks',
+      title: 'Additional content blocks (below service cards)',
+      type: 'array',
+      group: 'services',
+      of: [{
+        type: 'object',
+        fields: [
+          defineField({name: 'heading', title: 'Heading', type: 'string'}),
+          defineField({name: 'body', title: 'Body text', type: 'text', rows: 4}),
+          defineField({name: 'bullets', title: 'Bullet points', type: 'array', of: [{type: 'string'}]}),
+          defineField({name: 'isSubheading', title: 'Sub-heading (smaller text)', type: 'boolean', initialValue: false}),
+        ],
+        preview: {select: {title: 'heading'}},
+      }],
+    }),
+    defineField({name: 'servicesAdditionalCta', title: 'Additional content CTA text', type: 'string', group: 'services'}),
 
     // ── Industries (Section 7) ───────────────────────────────────
     defineField({name: 'industriesEyebrow', title: 'Industries eyebrow', type: 'string', group: 'industries'}),

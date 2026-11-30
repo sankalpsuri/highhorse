@@ -73,6 +73,8 @@ interface ServiceLocationData {
   servicesHeading?: string
   servicesSubtext?: string
   serviceCards?: { _key?: string; title: string; description: string; svgPath?: string; featured?: boolean }[]
+  servicesAdditionalBlocks?: { _key?: string; heading?: string; body?: string; bullets?: string[]; isSubheading?: boolean }[]
+  servicesAdditionalCta?: string
   industriesEyebrow?: string
   industriesHeading?: string
   industriesParagraphs?: string[]
@@ -414,6 +416,35 @@ export function ServiceLocationPage({ data }: { data: ServiceLocationData }) {
                   </div>
                 )
               })()}
+              {data.servicesAdditionalBlocks && data.servicesAdditionalBlocks.length > 0 && (
+                <div style={{ marginTop: 'clamp(48px, 6vw, 80px)', display: 'flex', flexDirection: 'column', gap: 'clamp(24px, 3vw, 36px)' }}>
+                  {data.servicesAdditionalBlocks.map((block, i) => (
+                    <div key={block._key || i}>
+                      {block.heading && (
+                        block.isSubheading
+                          ? <h4 style={{ font: "700 clamp(17px, 1.5vw, 20px)/1.3 'Montserrat', sans-serif", margin: '0 0 10px', color: '#0A0A0C' }}>{block.heading}</h4>
+                          : <h3 style={{ font: "700 clamp(1.3rem, 2.2vw, 1.8rem)/1.2 'Montserrat', sans-serif", margin: '0 0 14px', letterSpacing: '-0.01em', color: '#0A0A0C', textWrap: 'pretty' as any }}>{block.heading}</h3>
+                      )}
+                      {block.body && (
+                        <p style={{ font: "400 clamp(15px, 1.2vw, 16.5px)/1.75 'Poppins', sans-serif", color: '#55555A', margin: 0, maxWidth: 760, textWrap: 'pretty' as any }}>{block.body}</p>
+                      )}
+                      {block.bullets && block.bullets.length > 0 && (
+                        <ul style={{ margin: '12px 0 0', paddingLeft: 24, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                          {block.bullets.map((b, j) => (
+                            <li key={j} style={{ font: "400 clamp(15px, 1.2vw, 16px)/1.65 'Poppins', sans-serif", color: '#55555A' }}>{b}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                  {data.servicesAdditionalCta && (
+                    <Link href={CONTACT} style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 10, font: "600 14.5px 'Montserrat', sans-serif", background: '#0A0A0C', color: '#fff', padding: '16px 28px', borderRadius: 8, whiteSpace: 'nowrap', textDecoration: 'none', transition: 'transform .18s, background .18s, box-shadow .18s' }}>
+                      {data.servicesAdditionalCta}
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14 M13 6l6 6-6 6" /></svg>
+                    </Link>
+                  )}
+                </div>
+              )}
             </div>
           </section>
         </ScrollReveal>
