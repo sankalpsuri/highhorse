@@ -298,7 +298,12 @@ export const serviceLocationPageQuery = groq`
     industries,
     faqHeading,
     faqs[]{ _key, question, answer },
-    seo
+    seo,
+    "serviceDefaults": *[_type == "serviceImageDefaults" && serviceName == ^.service][0]{
+      whyImage{ ..., asset-> },
+      showcaseImage1{ ..., asset-> },
+      showcaseImage2{ ..., asset-> }
+    }
   }
 `
 

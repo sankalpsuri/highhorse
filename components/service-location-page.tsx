@@ -82,6 +82,11 @@ interface ServiceLocationData {
   faqHeading?: string
   faqs?: { _key?: string; question: string; answer: string }[]
   seo?: any
+  serviceDefaults?: {
+    whyImage?: any
+    showcaseImage1?: any
+    showcaseImage2?: any
+  }
 }
 
 function ServiceIcon({ path }: { path: string }) {
@@ -95,6 +100,18 @@ function ServiceIcon({ path }: { path: string }) {
 export function ServiceLocationPage({ data }: { data: ServiceLocationData }) {
   const { service, location, slug } = data
   const serviceIn = `${service} in ${location}`
+  const defaults = data.serviceDefaults
+  const defaultShowcaseImages = [defaults?.showcaseImage1, defaults?.showcaseImage2].filter((img) => img?.asset)
+
+  const effectiveShowcases = (() => {
+    const raw = data.projectShowcases && data.projectShowcases.length > 0
+      ? data.projectShowcases
+      : defaultShowcaseImages.map((img, i) => ({ _key: `default${i}`, image: img, alt: undefined as string | undefined }))
+    return raw.map((p, i) => ({
+      ...p,
+      image: p.image?.asset ? p.image : defaultShowcaseImages[i] || null,
+    }))
+  })()
 
   return (
     <article style={{ fontFamily: "'Poppins', sans-serif", color: '#0A0A0C', background: '#FFFFFF', overflowX: 'clip' as any }}>
@@ -204,21 +221,22 @@ export function ServiceLocationPage({ data }: { data: ServiceLocationData }) {
               <div style={{ flex: '1 1 440px', minWidth: 0, position: 'relative' }}>
                 <div style={{ position: 'absolute', inset: '18px -18px -18px 18px', borderRadius: 24, border: '1px solid #C9D8FB', background: '#EEF4FF', pointerEvents: 'none' }} />
                 <div style={{ position: 'relative', borderRadius: 22, border: '1px solid #E4E4E4', background: '#fff', boxShadow: '0 30px 60px rgba(10,10,12,0.12)' }}>
-                  {data.whyImage?.asset ? (
-                    <SanityImage
-                      src={urlFor(data.whyImage).width(900).url()}
-                      alt={`${service} in ${location} – High Horse`}
-                      width={900}
-                      height={675}
-                      style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 22 }}
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      quality={90}
-                    />
-                  ) : (
-                    <div style={{ aspectRatio: '4/3', background: 'linear-gradient(135deg, #EEF4FF, #C9D8FB)', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 22 }}>
-                      <span style={{ font: "600 14px 'Montserrat', sans-serif", color: '#1A6AFF', opacity: 0.5 }}>Image coming soon</span>
-                    </div>
-                  )}
+                  {(() => {
+                    const whyImg = data.whyImage?.asset ? data.whyImage : data.serviceDefaults?.whyImage?.asset ? data.serviceDefaults.whyImage : null
+                    return whyImg ? (
+                      <SanityImage
+                        src={urlFor(whyImg).width(900).url()}
+                        alt={`${service} results and strategy for businesses in ${location} – High Horse`}
+                        width={900}
+                        height={675}
+                        style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 22 }}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        quality={90}
+                      />
+                    ) : (
+                      <div style={{ aspectRatio: '4/3', background: 'linear-gradient(135deg, #EEF4FF, #C9D8FB)', borderRadius: 22 }} />
+                    )
+                  })()}
                 </div>
               </div>
               <div style={{ flex: '1 1 440px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -290,7 +308,7 @@ export function ServiceLocationPage({ data }: { data: ServiceLocationData }) {
             </div>
 
             {/* Bottom row: project showcases */}
-            {data.projectShowcases && data.projectShowcases.length > 0 && (
+            {effectiveShowcases.length > 0 && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(24px, 3vw, 36px)' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '20px 40px', flexWrap: 'wrap' }}>
                   <div style={{ flex: '1 1 480px', minWidth: 0 }}>
@@ -308,11 +326,11 @@ export function ServiceLocationPage({ data }: { data: ServiceLocationData }) {
                   </div>
                 </div>
                 <div style={{ display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))' }}>
-                  {data.projectShowcases.map((p, i) => (
+                  {effectiveShowcases.map((p, i) => (
                     <div key={p._key || i} style={{ display: 'flex', flexDirection: 'column', gap: 18, background: '#fff', border: '1px solid #E4E4E4', borderRadius: 18, padding: 'clamp(18px, 2vw, 24px)', boxShadow: '0 8px 24px rgba(10,10,12,0.05)', transition: 'transform .22s, box-shadow .22s, border-color .22s' }}>
                       <div style={{ borderRadius: 10, overflow: 'hidden', border: '1px solid #EEEEEC', background: '#fff' }}>
                         {p.image?.asset ? (
-                          <SanityImage src={urlFor(p.image).width(800).url()} alt={p.alt || p.title || ''} width={2036} height={783} style={{ width: '100%', height: 'auto', display: 'block' }} sizes="(max-width: 768px) 100vw, 50vw" />
+                          <SanityImage src={urlFor(p.image).width(800).url()} alt={p.alt || `${service} project results in ${location} – High Horse`} width={2036} height={783} style={{ width: '100%', height: 'auto', display: 'block' }} sizes="(max-width: 768px) 100vw, 50vw" />
                         ) : (
                           <div style={{ aspectRatio: '2036/783', background: '#F4F4F2' }} />
                         )}
