@@ -16,6 +16,7 @@ import { ServicePage } from '@/components/service-page'
 import { CaseStudyPage } from '@/components/case-study-page'
 import { IndustryPage } from '@/components/industry-page'
 import { ServiceLocationPage } from '@/components/service-location-page'
+import { WebDevServicePage } from '@/components/web-dev-service-page'
 
 const SITE_URL = 'https://highhorse.in'
 
@@ -115,6 +116,9 @@ export default async function SlugPage({ params }: Props) {
 
   switch (result.type) {
     case 'service':
+      if (slug === 'high-conversion-website-development-services') {
+        return <WebDevServicePage data={result.data} />
+      }
       return <ServicePage data={result.data} />
     case 'serviceLocation': {
       const jsonLd = buildJsonLd(result.data)

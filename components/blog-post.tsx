@@ -5,10 +5,15 @@ import { PortableTextBody } from '@/components/portable-text-body'
 import { ScrollReveal } from '@/components/scroll-reveal'
 
 const categoryLabels: Record<string, string> = {
+  ai: 'AI',
   seo: 'SEO',
+  ecommerce: 'Ecommerce',
+  'social-media': 'Social Media',
+  'b2b-sales': 'B2B Sales',
+  analytics: 'Analytics',
+  geo: 'GEO',
   'performance-marketing': 'Performance Marketing',
   'content-marketing': 'Content Marketing',
-  ecommerce: 'Ecommerce',
   'industry-news': 'Industry News',
 }
 

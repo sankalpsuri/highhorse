@@ -346,6 +346,7 @@ export const blogListingQuery = groq`
     categories,
     publishedAt,
     excerpt,
+    "bodyExcerpt": pt::text(body[_type == "block"][0..2]),
     author->{ name, image{ ..., asset-> } }
   }
 `

@@ -22,11 +22,23 @@ interface FilesystemLogo {
 interface TechSliderSectionProps {
   heading?: string
   subtext?: string
+  eyebrow?: string
+  headerLayout?: string
+  background?: string
   logos?: Logo[]
   filesystemLogos?: FilesystemLogo[]
 }
 
-export function TechSliderSection({ heading, subtext, logos, filesystemLogos }: TechSliderSectionProps) {
+const sectionEyebrowStyle: React.CSSProperties = {
+  fontFamily: "'Montserrat', sans-serif",
+  fontWeight: 600,
+  fontSize: '11.5px',
+  letterSpacing: '0.1em',
+  textTransform: 'uppercase',
+  color: '#1A6AFF',
+}
+
+export function TechSliderSection({ heading, subtext, eyebrow, headerLayout, background, logos, filesystemLogos }: TechSliderSectionProps) {
   const hasFs = filesystemLogos && filesystemLogos.length > 0
   const hasCms = logos && logos.length > 0
   if (!hasFs && !hasCms) return null
@@ -95,9 +107,11 @@ export function TechSliderSection({ heading, subtext, logos, filesystemLogos }: 
   )
 
   return (
-    <section style={{ background: '#F5F5F4', borderTop: '1px solid #E4E4E4', borderBottom: '1px solid #E4E4E4' }}>
+    <section style={{ background: background === 'white' ? '#FFFFFF' : '#F5F5F4', borderTop: background === 'white' ? 'none' : '1px solid #E4E4E4', borderBottom: background === 'white' ? 'none' : '1px solid #E4E4E4' }}>
       <div className="rsp-section">
         <SectionHeader
+          layout={headerLayout === 'split' ? 'split' : 'stacked'}
+          eyebrow={eyebrow ? <span style={sectionEyebrowStyle}>{eyebrow}</span> : undefined}
           heading={heading ? (
             <h2 style={{
               fontFamily: "'Montserrat', sans-serif",

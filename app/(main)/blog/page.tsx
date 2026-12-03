@@ -31,7 +31,17 @@ interface BlogListItem {
   categories?: string[]
   publishedAt?: string
   excerpt?: string
+  bodyExcerpt?: string
   author?: { name: string; image?: any }
+}
+
+function getExcerpt(post: BlogListItem): string | null {
+  if (post.excerpt) return post.excerpt
+  if (!post.bodyExcerpt) return null
+  const text = post.bodyExcerpt.replace(/\s+/g, ' ').trim()
+  if (text.length <= 150) return text
+  const cut = text.lastIndexOf(' ', 150)
+  return text.slice(0, cut > 0 ? cut : 150) + '...'
 }
 
 export default async function BlogListingPage() {
@@ -161,20 +171,23 @@ export default async function BlogListingPage() {
                 >
                   {featured.title}
                 </h2>
-                {featured.excerpt && (
-                  <p
-                    style={{
-                      fontFamily: 'Poppins, sans-serif',
-                      fontSize: 13.5,
-                      color: '#5c5c5c',
-                      maxWidth: 440,
-                      lineHeight: 1.55,
-                      marginBottom: 12,
-                    }}
-                  >
-                    {featured.excerpt}
-                  </p>
-                )}
+                {(() => {
+                  const exc = getExcerpt(featured)
+                  return exc ? (
+                    <p
+                      style={{
+                        fontFamily: 'Poppins, sans-serif',
+                        fontSize: 13.5,
+                        color: '#5c5c5c',
+                        maxWidth: 440,
+                        lineHeight: 1.55,
+                        marginBottom: 12,
+                      }}
+                    >
+                      {exc}
+                    </p>
+                  ) : null
+                })()}
                 <div
                   style={{
                     fontFamily: 'Poppins, sans-serif',
@@ -183,9 +196,7 @@ export default async function BlogListingPage() {
                     marginBottom: 16,
                   }}
                 >
-                  {featured.author?.name && (
-                    <span style={{ marginRight: 14 }}>{featured.author.name}</span>
-                  )}
+                  <span style={{ marginRight: 14 }}>{featured.author?.name || 'High Horse'}</span>
                   {featured.publishedAt && (
                     <span>
                       {new Date(featured.publishedAt).toLocaleDateString('en-IN', {

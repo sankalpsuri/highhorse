@@ -574,6 +574,13 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+
+      // CRO slug fix
+      {
+        source: "/conversion-rate-optimization-in-greater-noida",
+        destination: "/conversion-rate-optimization-services-greater-noida",
+        permanent: true,
+      },
     ];
   },
 

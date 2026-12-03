@@ -15,6 +15,7 @@ interface ProcessStepsSectionProps {
   headerLayout?: string
   containerStyle?: string
   columns?: number
+  background?: string
   steps?: Step[]
 }
 
@@ -27,7 +28,7 @@ const sectionEyebrowStyle: React.CSSProperties = {
   color: '#1A6AFF',
 }
 
-export function ProcessStepsSection({ eyebrow, heading, headingBordered, subtext, headerLayout, containerStyle, columns, steps }: ProcessStepsSectionProps) {
+export function ProcessStepsSection({ eyebrow, heading, headingBordered, subtext, headerLayout, containerStyle, columns, background, steps }: ProcessStepsSectionProps) {
   const isSplit = headerLayout === 'split'
   const isUnified = containerStyle === 'unified'
 
@@ -68,9 +69,12 @@ export function ProcessStepsSection({ eyebrow, heading, headingBordered, subtext
 
   const gridClass = columns === 5 ? 'rsp-grid-5' : columns === 4 ? 'rsp-grid-4' : columns === 3 ? 'rsp-grid-3' : columns === 2 ? 'rsp-grid-2' : undefined
 
+  const sectionBg = background === 'white' ? '#FFFFFF' : '#F5F5F4'
+  const sectionBorder = background === 'white' ? 'none' : '1px solid #E4E4E4'
+
   if (isUnified && steps && steps.length > 0) {
     return (
-      <section style={{ background: '#F5F5F4', borderTop: '1px solid #E4E4E4', borderBottom: '1px solid #E4E4E4' }}>
+      <section style={{ background: sectionBg, borderTop: sectionBorder, borderBottom: sectionBorder }}>
         <div className="rsp-section">
           {header}
           <div style={{
@@ -134,7 +138,7 @@ export function ProcessStepsSection({ eyebrow, heading, headingBordered, subtext
   }
 
   return (
-    <section style={{ background: '#F5F5F4', borderTop: '1px solid #E4E4E4', borderBottom: '1px solid #E4E4E4' }}>
+    <section style={{ background: sectionBg, borderTop: sectionBorder, borderBottom: sectionBorder }}>
       <div className="rsp-section" style={{ maxWidth: 1280, margin: '0 auto', padding: '96px 32px' }}>
         {header}
         {steps && steps.length > 0 && (

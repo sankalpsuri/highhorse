@@ -1,9 +1,10 @@
 import { SanityImage as Image } from '@/components/sanity-image'
 import Link from 'next/link'
+import { PortableText, type PortableTextComponents } from '@portabletext/react'
 import { urlFor } from '@/lib/sanity/client'
-import { PortableTextBody } from '@/components/portable-text-body'
 import { NewsletterForm } from '@/app/(main)/case-studies/newsletter-form'
 import { ScrollReveal } from '@/components/scroll-reveal'
+import { CaseStudySidebar, type SidebarHeading } from '@/components/case-study-sidebar'
 
 const industryLabels: Record<string, string> = {
   bfsi: 'Finance',
@@ -14,6 +15,80 @@ const industryLabels: Record<string, string> = {
   logistics: 'Logistics',
   'real-estate': 'Real Estate',
   saas: 'SaaS',
+}
+
+const EMOJI_RE = /[\p{Emoji_Presentation}\p{Extended_Pictographic}‍️]/gu
+
+function stripEmoji(text: string): string {
+  return text.replace(EMOJI_RE, '').trim()
+}
+
+function toSlug(text: string): string {
+  return stripEmoji(text)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+function getBlockText(block: any): string {
+  return (block.children || []).map((c: any) => c.text || '').join('')
+}
+
+function extractHeadings(blocks: any[]): { text: string; style: string; slug: string }[] {
+  if (!blocks) return []
+  const seen = new Map<string, number>()
+  return blocks
+    .filter((b: any) => b.style === 'h2' || b.style === 'h3')
+    .map((b: any) => {
+      const text = getBlockText(b)
+      let slug = toSlug(text)
+      const count = seen.get(slug) || 0
+      seen.set(slug, count + 1)
+      if (count > 0) slug = `${slug}-${count}`
+      return { text, style: b.style, slug }
+    })
+}
+
+function buildPtComponents(headingMap: Map<string, string>): PortableTextComponents {
+  return {
+    block: {
+      h2: ({ children, value }: any) => {
+        const text = getBlockText(value)
+        const id = headingMap.get(text)
+        return <h2 id={id} style={{ scrollMarginTop: 80 }}>{children}</h2>
+      },
+      h3: ({ children, value }: any) => {
+        const text = getBlockText(value)
+        const id = headingMap.get(text)
+        return <h3 id={id} style={{ scrollMarginTop: 80 }}>{children}</h3>
+      },
+    },
+    types: {
+      image: ({ value }: any) => {
+        const url = urlFor(value).url()
+        return (
+          <figure style={{ margin: '32px 0' }}>
+            <Image
+              src={url}
+              alt={value.alt || ''}
+              width={1600}
+              height={900}
+              sizes="(max-width: 768px) 100vw, 720px"
+              quality={90}
+              style={{ width: '100%', borderRadius: 10, height: 'auto' }}
+            />
+          </figure>
+        )
+      },
+    },
+    marks: {
+      link: ({ children, value }: any) => (
+        <a href={value?.href} target="_blank" rel="noopener noreferrer" style={{ color: '#1A6AFF', textDecoration: 'underline', textUnderlineOffset: 2 }}>
+          {children}
+        </a>
+      ),
+    },
+  }
 }
 
 interface CaseStudyPageProps {
@@ -42,11 +117,20 @@ interface CaseStudyPageProps {
 }
 
 export function CaseStudyPage({ data }: CaseStudyPageProps) {
-  const sidebarItems: { label: string; id: string }[] = []
-  if (data.challenge) sidebarItems.push({ label: 'The Challenge', id: 'challenge' })
-  if (data.solution) sidebarItems.push({ label: 'The Solution', id: 'solution' })
-  if (data.results?.length) sidebarItems.push({ label: 'Results', id: 'results' })
-  if (data.testimonial?.quote) sidebarItems.push({ label: 'Testimonial', id: 'testimonial' })
+  const allBlocks = [...(data.challenge || []), ...(data.solution || [])]
+  const headings = extractHeadings(allBlocks)
+  const headingMap = new Map(headings.map((h) => [h.text, h.slug]))
+  const ptComponents = buildPtComponents(headingMap)
+
+  const hasH2 = headings.some((h) => h.style === 'h2')
+  const sidebarItems: SidebarHeading[] = headings.map((h) => ({
+    label: stripEmoji(h.text),
+    id: h.slug,
+    level: hasH2 ? (h.style === 'h3' ? 3 : 2) : 2,
+  }))
+  const usedSlugs = new Set(headings.map((h) => h.slug))
+  if (data.results?.length && !usedSlugs.has('results')) sidebarItems.push({ label: 'Results', id: 'results', level: 2 })
+  if (data.testimonial?.quote && !usedSlugs.has('testimonial')) sidebarItems.push({ label: 'Testimonial', id: 'testimonial', level: 2 })
 
   const industryDisplay = data.industry
     ? industryLabels[data.industry] || data.industry
@@ -168,47 +252,7 @@ export function CaseStudyPage({ data }: CaseStudyPageProps) {
           {/* ── 3. Sidebar + Content ─────────────────────────── */}
           <div className="cs-detail-body">
             <aside className="cs-detail-sidebar">
-              {sidebarItems.length > 0 && (
-                <>
-                  <div
-                    style={{
-                      fontFamily: 'Poppins, sans-serif',
-                      fontSize: 11,
-                      fontWeight: 700,
-                      color: '#8a8a86',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.08em',
-                      marginBottom: 12,
-                    }}
-                  >
-                    In this article
-                  </div>
-                  <ul
-                    style={{
-                      listStyle: 'none',
-                      padding: 0,
-                      margin: '0 0 20px 0',
-                    }}
-                  >
-                    {sidebarItems.map((item) => (
-                      <li key={item.id} style={{ marginBottom: 10 }}>
-                        <a
-                          href={`#${item.id}`}
-                          style={{
-                            fontFamily: 'Poppins, sans-serif',
-                            fontSize: 13,
-                            fontWeight: 600,
-                            color: '#1A6AFF',
-                            textDecoration: 'none',
-                          }}
-                        >
-                          {item.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
+              <CaseStudySidebar items={sidebarItems} />
               <div style={{ display: 'flex', gap: 10 }}>
                 <span
                   style={{
@@ -246,77 +290,32 @@ export function CaseStudyPage({ data }: CaseStudyPageProps) {
             <div style={{ flex: 1, minWidth: 0 }}>
               {/* Challenge */}
               {data.challenge && (
-                <div id="challenge" style={{ marginBottom: 8 }}>
-                  <h4
-                    style={{
-                      fontFamily: 'Montserrat, sans-serif',
-                      fontSize: 15,
-                      fontWeight: 700,
-                      color: '#111111',
-                      letterSpacing: '-0.02em',
-                      marginTop: 28,
-                      marginBottom: 12,
-                    }}
-                  >
-                    The Challenge
-                  </h4>
-                  <div
-                    style={{
-                      fontFamily: 'Poppins, sans-serif',
-                      fontSize: 14.5,
-                      color: '#111111',
-                      lineHeight: 1.6,
-                    }}
-                  >
-                    <PortableTextBody value={data.challenge} />
+                <div style={{ marginBottom: 8 }}>
+                  <div className="cs-rich-text">
+                    {Array.isArray(data.challenge) ? (
+                      <PortableText value={data.challenge} components={ptComponents} />
+                    ) : (
+                      <div style={{ whiteSpace: 'pre-line' }}>
+                        {String(data.challenge)}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
 
               {/* Solution */}
               {data.solution && (
-                <div id="solution" style={{ marginBottom: 8 }}>
-                  <h4
-                    style={{
-                      fontFamily: 'Montserrat, sans-serif',
-                      fontSize: 15,
-                      fontWeight: 700,
-                      color: '#111111',
-                      letterSpacing: '-0.02em',
-                      marginTop: 28,
-                      marginBottom: 12,
-                    }}
-                  >
-                    The Solution
-                  </h4>
-                  <div
-                    style={{
-                      fontFamily: 'Poppins, sans-serif',
-                      fontSize: 14.5,
-                      color: '#111111',
-                      lineHeight: 1.6,
-                    }}
-                  >
-                    <PortableTextBody value={data.solution} />
+                <div style={{ marginBottom: 8 }}>
+                  <div className="cs-rich-text">
+                    <PortableText value={data.solution} components={ptComponents} />
                   </div>
                 </div>
               )}
 
               {/* Results (metric cards) */}
               {data.results && data.results.length > 0 && (
-                <div id="results" style={{ marginTop: 28, marginBottom: 8 }}>
-                  <h4
-                    style={{
-                      fontFamily: 'Montserrat, sans-serif',
-                      fontSize: 15,
-                      fontWeight: 700,
-                      color: '#111111',
-                      letterSpacing: '-0.02em',
-                      marginBottom: 16,
-                    }}
-                  >
-                    Results
-                  </h4>
+                <div id="results" style={{ marginTop: 28, marginBottom: 8, scrollMarginTop: 80 }}>
+                  <h4 className="cs-section-heading" style={{ marginTop: 0 }}>Results</h4>
                   <div
                     style={{
                       display: 'grid',
@@ -396,7 +395,7 @@ export function CaseStudyPage({ data }: CaseStudyPageProps) {
 
               {/* Testimonial */}
               {data.testimonial?.quote && (
-                <div id="testimonial" style={{ marginTop: 28, marginBottom: 8 }}>
+                <div id="testimonial" style={{ marginTop: 28, marginBottom: 8, scrollMarginTop: 80 }}>
                   <div
                     style={{
                       background: '#f5f5f4',
@@ -593,6 +592,105 @@ export function CaseStudyPage({ data }: CaseStudyPageProps) {
       <style
         dangerouslySetInnerHTML={{
           __html: `
+            /* ── Section headings (Challenge / Solution / Results) ── */
+            .cs-section-heading {
+              font-family: Montserrat, sans-serif;
+              font-size: 15px;
+              font-weight: 700;
+              color: #111111;
+              letter-spacing: -0.02em;
+              margin-top: 28px;
+              margin-bottom: 16px;
+            }
+
+            /* ── Rich-text typography for portable-text blocks ── */
+            .cs-rich-text {
+              font-family: Poppins, sans-serif;
+              font-size: 14.5px;
+              color: #111111;
+              line-height: 1.7;
+              min-width: 0;
+              max-width: 100%;
+              overflow-wrap: anywhere;
+              word-break: break-word;
+            }
+            .cs-rich-text > div {
+              min-width: 0;
+              max-width: 100%;
+              overflow-wrap: anywhere;
+              word-break: break-word;
+            }
+            .cs-rich-text p {
+              margin-bottom: 16px;
+            }
+            .cs-rich-text h2,
+            .cs-rich-text h3 {
+              font-family: Montserrat, sans-serif;
+              font-weight: 700;
+              font-size: 1.125rem;
+              color: #111111;
+              letter-spacing: -0.02em;
+              margin-top: 28px;
+              margin-bottom: 10px;
+              line-height: 1.35;
+            }
+            .cs-rich-text h4 {
+              font-family: Montserrat, sans-serif;
+              font-weight: 700;
+              font-size: 1rem;
+              color: #111111;
+              letter-spacing: -0.02em;
+              margin-top: 24px;
+              margin-bottom: 8px;
+              line-height: 1.35;
+            }
+            /* Bold-only paragraphs used as sub-headings */
+            .cs-rich-text p > strong:only-child {
+              display: block;
+              font-family: Montserrat, sans-serif;
+              font-size: 1rem;
+              letter-spacing: -0.02em;
+              margin-top: 20px;
+              margin-bottom: 2px;
+            }
+            .cs-rich-text ul,
+            .cs-rich-text ol {
+              margin: 12px 0 16px;
+              padding-left: 1.25rem;
+            }
+            .cs-rich-text ul { list-style: disc; }
+            .cs-rich-text ol { list-style: decimal; }
+            .cs-rich-text li {
+              margin-bottom: 8px;
+            }
+            .cs-rich-text li > ul,
+            .cs-rich-text li > ol {
+              margin-top: 6px;
+              margin-bottom: 0;
+            }
+            .cs-rich-text blockquote {
+              border-left: 3px solid #e4e4e4;
+              padding-left: 16px;
+              margin: 20px 0;
+              color: #5c5c5c;
+              font-style: italic;
+            }
+            .cs-rich-text a {
+              color: #1A6AFF;
+              text-decoration: underline;
+              text-underline-offset: 2px;
+            }
+            .cs-rich-text img {
+              max-width: 100%;
+              height: auto;
+              border-radius: 10px;
+            }
+            /* First child: no extra top margin */
+            .cs-rich-text > div > :first-child,
+            .cs-rich-text > :first-child {
+              margin-top: 0;
+            }
+
             .cs-detail-hero {
               background: #f5f5f4;
               border-radius: 20px;

@@ -23,6 +23,7 @@ interface BlogListItem {
   categories?: string[]
   publishedAt?: string
   excerpt?: string
+  bodyExcerpt?: string
   author?: { name: string; image?: any }
 }
 
@@ -177,136 +178,121 @@ export function BlogGrid({ posts }: { posts: BlogListItem[] }) {
           </p>
         ) : (
           <div className="blog-article-grid">
-            {filtered.map((post) => (
-              <Link
-                key={post._id}
-                href={`/blog/${post.slug}`}
-                className="hh-card-hover"
-                style={{ textDecoration: 'none', color: 'inherit' }}
-              >
-                <div
-                  style={{
-                    position: 'relative',
-                    aspectRatio: '16 / 9',
-                    borderRadius: 12,
-                    marginBottom: 14,
-                    background: '#f5f5f4',
-                    overflow: 'hidden',
-                  }}
-                >
-                  {post.mainImage?.asset ? (
-                    <Image
-                      src={urlFor(post.mainImage).url()}
-                      alt={post.mainImage.alt || post.title}
-                      fill
-                      sizes="(max-width: 560px) calc(100vw - 48px), (max-width: 860px) calc(50vw - 37px), 347px"
-                      style={{ objectFit: 'cover' }}
-                      quality={90}
-                    />
-                  ) : (
+            {filtered.map((post) => {
+              const href = `/blog/${post.slug}`
+              const authorName = post.author?.name || 'High Horse'
+              return (
+                <div key={post._id} className="blog-card hh-card-hover">
+                  {/* 1. Cover image */}
+                  <Link href={href} style={{ textDecoration: 'none', display: 'block' }}>
                     <div
                       style={{
-                        width: '100%',
-                        height: '100%',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
+                        position: 'relative',
+                        aspectRatio: '16 / 9',
+                        borderRadius: 12,
+                        marginBottom: 12,
+                        background: '#f5f5f4',
+                        overflow: 'hidden',
                       }}
                     >
-                      <span
-                        style={{
-                          fontFamily: 'Montserrat, sans-serif',
-                          fontSize: 11,
-                          fontWeight: 700,
-                          color: '#8a8a86',
-                        }}
-                      >
-                        HIGH HORSE
-                      </span>
+                      {post.mainImage?.asset ? (
+                        <Image
+                          src={urlFor(post.mainImage).url()}
+                          alt={post.mainImage.alt || post.title}
+                          fill
+                          sizes="(max-width: 560px) calc(100vw - 48px), (max-width: 860px) calc(50vw - 37px), 347px"
+                          style={{ objectFit: 'cover' }}
+                          quality={90}
+                        />
+                      ) : (
+                        <div
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                          }}
+                        >
+                          <span
+                            style={{
+                              fontFamily: 'Montserrat, sans-serif',
+                              fontSize: 11,
+                              fontWeight: 700,
+                              color: '#8a8a86',
+                            }}
+                          >
+                            HIGH HORSE
+                          </span>
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
+                  </Link>
 
-                {post.categories && post.categories.length > 0 && (
-                  <span
+                  {/* 2. Category pill */}
+                  {post.categories && post.categories.length > 0 && (
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignSelf: 'flex-start',
+                        fontFamily: 'Poppins, sans-serif',
+                        fontSize: 12,
+                        fontWeight: 500,
+                        color: '#1A6AFF',
+                        background: '#eaf1ff',
+                        padding: '4px 12px',
+                        borderRadius: 999,
+                        marginBottom: 12,
+                      }}
+                    >
+                      {categoryLabels[post.categories[0]] || post.categories[0]}
+                    </span>
+                  )}
+
+                  {/* 3. Heading (max 3 lines) */}
+                  <Link href={href} style={{ textDecoration: 'none', color: 'inherit' }}>
+                    <h3 className="blog-card-title">
+                      {post.title}
+                    </h3>
+                  </Link>
+
+                  {/* 5. Author + date */}
+                  <div
                     style={{
-                      display: 'inline-block',
                       fontFamily: 'Poppins, sans-serif',
-                      fontSize: 11,
-                      fontWeight: 700,
-                      color: '#1A6AFF',
-                      background: '#eaf1ff',
-                      padding: '4px 10px',
-                      borderRadius: 999,
-                      marginBottom: 10,
+                      fontSize: 12,
+                      color: '#8a8a86',
+                      marginBottom: 12,
                     }}
                   >
-                    {categoryLabels[post.categories[0]] || post.categories[0]}
-                  </span>
-                )}
+                    <span style={{ marginRight: 14 }}>{authorName}</span>
+                    {post.publishedAt && (
+                      <span>
+                        {new Date(post.publishedAt).toLocaleDateString('en-IN', {
+                          year: 'numeric',
+                          month: 'short',
+                          day: 'numeric',
+                        })}
+                      </span>
+                    )}
+                  </div>
 
-                <h3
-                  style={{
-                    fontFamily: 'Montserrat, sans-serif',
-                    fontSize: 15,
-                    fontWeight: 700,
-                    lineHeight: 1.35,
-                    letterSpacing: '-0.02em',
-                    color: '#111111',
-                    marginBottom: 8,
-                  }}
-                >
-                  {post.title}
-                </h3>
-
-                {post.excerpt && (
-                  <p
+                  {/* 6. Read More */}
+                  <Link
+                    href={href}
                     style={{
                       fontFamily: 'Poppins, sans-serif',
                       fontSize: 13,
-                      color: '#5c5c5c',
-                      marginBottom: 10,
-                      lineHeight: 1.55,
+                      fontWeight: 700,
+                      color: '#1A6AFF',
+                      textDecoration: 'none',
                     }}
                   >
-                    {post.excerpt}
-                  </p>
-                )}
-
-                <div
-                  style={{
-                    fontFamily: 'Poppins, sans-serif',
-                    fontSize: 12,
-                    color: '#8a8a86',
-                    marginBottom: 10,
-                  }}
-                >
-                  {post.author?.name && (
-                    <span style={{ marginRight: 14 }}>{post.author.name}</span>
-                  )}
-                  {post.publishedAt && (
-                    <span style={{ marginRight: 14 }}>
-                      {new Date(post.publishedAt).toLocaleDateString('en-IN', {
-                        year: 'numeric',
-                        month: 'short',
-                        day: 'numeric',
-                      })}
-                    </span>
-                  )}
+                    Read More
+                  </Link>
                 </div>
-
-                <span
-                  style={{
-                    fontFamily: 'Poppins, sans-serif',
-                    fontSize: 13,
-                    fontWeight: 700,
-                    color: '#1A6AFF',
-                  }}
-                >
-                  Read More
-                </span>
-              </Link>
-            ))}
+              )
+            })}
           </div>
         )}
       </div>
@@ -318,6 +304,23 @@ export function BlogGrid({ posts }: { posts: BlogListItem[] }) {
               display: grid;
               grid-template-columns: repeat(3, 1fr);
               gap: 24px 26px;
+            }
+            .blog-card {
+              display: flex;
+              flex-direction: column;
+            }
+            .blog-card-title {
+              font-family: Montserrat, sans-serif;
+              font-size: 15px;
+              font-weight: 700;
+              line-height: 1.35;
+              letter-spacing: -0.02em;
+              color: #111111;
+              margin-bottom: 12px;
+              display: -webkit-box;
+              -webkit-line-clamp: 3;
+              -webkit-box-orient: vertical;
+              overflow: hidden;
             }
             @media (max-width: 860px) {
               .blog-article-grid { grid-template-columns: repeat(2, 1fr); }
