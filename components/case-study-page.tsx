@@ -122,13 +122,21 @@ export function CaseStudyPage({ data }: CaseStudyPageProps) {
   const headingMap = new Map(headings.map((h) => [h.text, h.slug]))
   const ptComponents = buildPtComponents(headingMap)
 
-  const hasH2 = headings.some((h) => h.style === 'h2')
-  const sidebarItems: SidebarHeading[] = headings.map((h) => ({
+  const firstH2 = headings.findIndex((h) => h.style === 'h2')
+  const mainHeadings = firstH2 === -1
+    ? headings
+    : headings.filter((h, i) => i < firstH2 || h.style === 'h2')
+
+  let sidebarItems: SidebarHeading[] = mainHeadings.map((h) => ({
     label: stripEmoji(h.text),
     id: h.slug,
-    level: hasH2 ? (h.style === 'h3' ? 3 : 2) : 2,
+    level: 2,
   }))
-  const usedSlugs = new Set(headings.map((h) => h.slug))
+
+  if (sidebarItems.length > 0 && sidebarItems[sidebarItems.length - 1].label.endsWith('?'))
+    sidebarItems = sidebarItems.slice(0, -1)
+
+  const usedSlugs = new Set(sidebarItems.map((s) => s.id))
   if (data.results?.length && !usedSlugs.has('results')) sidebarItems.push({ label: 'Results', id: 'results', level: 2 })
   if (data.testimonial?.quote && !usedSlugs.has('testimonial')) sidebarItems.push({ label: 'Testimonial', id: 'testimonial', level: 2 })
 
