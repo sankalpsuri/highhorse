@@ -31,12 +31,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/marketing-agency-partnership-program`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
   ]
 
-  const [servicePages, caseStudies, blogPosts, industryPages, serviceLocationPages] = await Promise.all([
+  const [servicePages, caseStudies, blogPosts, industryPages, serviceLocationPages, comparisonPages] = await Promise.all([
     sanityFetch<SanitySlugEntry[]>(sitemapSlugsQuery, { type: 'servicePage' }),
     sanityFetch<SanitySlugEntry[]>(sitemapSlugsQuery, { type: 'caseStudy' }),
     sanityFetch<SanitySlugEntry[]>(sitemapSlugsQuery, { type: 'blogPost' }),
     sanityFetch<SanitySlugEntry[]>(sitemapSlugsQuery, { type: 'industryPage' }),
     sanityFetch<SanitySlugEntry[]>(sitemapSlugsQuery, { type: 'serviceLocationPage' }),
+    sanityFetch<SanitySlugEntry[]>(sitemapSlugsQuery, { type: 'comparisonPage' }),
   ])
 
   const dynamicPages: MetadataRoute.Sitemap = [
@@ -68,6 +69,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}/blog/${page.slug}`,
       lastModified: page._updatedAt,
       changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    })),
+    ...comparisonPages.map((page) => ({
+      url: `${SITE_URL}/compare/${page.slug}`,
+      lastModified: page._updatedAt,
+      changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
   ]

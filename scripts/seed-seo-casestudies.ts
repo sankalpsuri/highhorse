@@ -12,7 +12,7 @@ const client = createClient({
 
 const SEO_PAGE_ID = 'servicePage-seo'
 
-const caseStudies = [
+const caseStudies: { _id: string; clientName: string; slug: { _type: 'slug'; current: string }; displayOrder?: number; summary: string; results: { _key: string; value: string; label: string }[] }[] = [
   {
     _id: 'caseStudy-bawa',
     clientName: 'Bawa',
@@ -26,6 +26,7 @@ const caseStudies = [
     _id: 'caseStudy-terra',
     clientName: 'Terra',
     slug: { _type: 'slug' as const, current: 'terra' },
+    displayOrder: 2,
     summary: 'Multiple high-intent keywords reached Google\'s first page, driving a consistent rise in organic clicks and enquiries for Terra.',
     results: [
       { _key: 'r1', value: '100%', label: 'growth in search impressions within 3 months' },
@@ -35,6 +36,7 @@ const caseStudies = [
     _id: 'caseStudy-fech',
     clientName: 'Fech Moving & Cleaning',
     slug: { _type: 'slug' as const, current: 'fech-moving-cleaning' },
+    displayOrder: 4,
     summary: 'Fech Moving & Cleaning achieved strong conversion performance through highly targeted paid search campaigns.',
     results: [
       { _key: 'r1', value: '351', label: 'conversions from 2.98K high-intent clicks' },
@@ -46,6 +48,7 @@ const caseStudies = [
     _id: 'caseStudy-hioki',
     clientName: 'Hioki',
     slug: { _type: 'slug' as const, current: 'hioki' },
+    displayOrder: 1,
     summary: 'Hioki achieved high-volume conversions with efficient cost management across targeted search campaigns.',
     results: [
       { _key: 'r1', value: '831', label: 'conversions from 16.9K high-intent clicks' },

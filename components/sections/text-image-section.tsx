@@ -121,21 +121,21 @@ export function TextImageSection({ eyebrow, heading, headingBordered, bodyText, 
         })}
       </div>
     ) : (
-      <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 2, marginBottom: 28 }}>
+      <div style={{ display: 'flex', flexDirection: 'column' as const, maxWidth: 600 }}>
         {bullets.map((bullet, i) => (
           <div key={i} style={{
             display: 'flex',
             alignItems: 'flex-start',
             gap: 14,
-            padding: '14px 0',
+            padding: '16px 0',
             borderBottom: '1px solid #E6E6E4',
           }}>
-            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#1A6AFF', flexShrink: 0, marginTop: 8 }} />
+            <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#1A6AFF', flexShrink: 0, marginTop: 9 }} />
             <span style={{
               fontFamily: "'Poppins', sans-serif",
-              fontSize: 15.5,
-              lineHeight: 1.55,
-              color: '#3A3A3E',
+              fontSize: 15,
+              lineHeight: 1.5,
+              color: '#0A0A0C',
             }}>
               {bullet}
             </span>
@@ -159,7 +159,7 @@ export function TextImageSection({ eyebrow, heading, headingBordered, bodyText, 
 
   const isBlueBtn = ctaStyle === 'blue'
   const ctaBlock = ctaText && ctaLink && (
-    <div style={{ marginTop: 16 }}>
+    <div style={{ marginTop: 28 }}>
       <Link
         href={ctaLink}
         className="hh-btn-hover"

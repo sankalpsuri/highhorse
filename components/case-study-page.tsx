@@ -38,7 +38,7 @@ function extractHeadings(blocks: any[]): { text: string; style: string; slug: st
   if (!blocks) return []
   const seen = new Map<string, number>()
   return blocks
-    .filter((b: any) => b.style === 'h2' || b.style === 'h3')
+    .filter((b: any) => (b.style === 'h2' || b.style === 'h3') && getBlockText(b).trim())
     .map((b: any) => {
       const text = getBlockText(b)
       let slug = toSlug(text)
@@ -49,9 +49,17 @@ function extractHeadings(blocks: any[]): { text: string; style: string; slug: st
     })
 }
 
+function isBlockEmpty(block: any): boolean {
+  return !getBlockText(block).trim()
+}
+
 function buildPtComponents(headingMap: Map<string, string>): PortableTextComponents {
   return {
     block: {
+      normal: ({ children, value }: any) => {
+        if (isBlockEmpty(value)) return <p>{' '}</p>
+        return <p>{children}</p>
+      },
       h2: ({ children, value }: any) => {
         const text = getBlockText(value)
         const id = headingMap.get(text)
@@ -298,25 +306,19 @@ export function CaseStudyPage({ data }: CaseStudyPageProps) {
             <div style={{ flex: 1, minWidth: 0 }}>
               {/* Challenge */}
               {data.challenge && (
-                <div style={{ marginBottom: 8 }}>
-                  <div className="cs-rich-text">
-                    {Array.isArray(data.challenge) ? (
-                      <PortableText value={data.challenge} components={ptComponents} />
-                    ) : (
-                      <div style={{ whiteSpace: 'pre-line' }}>
-                        {String(data.challenge)}
-                      </div>
-                    )}
-                  </div>
+                <div className="cs-rich-text">
+                  {Array.isArray(data.challenge) ? (
+                    <PortableText value={data.challenge} components={ptComponents} />
+                  ) : (
+                    <div>{String(data.challenge)}</div>
+                  )}
                 </div>
               )}
 
               {/* Solution */}
               {data.solution && (
-                <div style={{ marginBottom: 8 }}>
-                  <div className="cs-rich-text">
-                    <PortableText value={data.solution} components={ptComponents} />
-                  </div>
+                <div className="cs-rich-text">
+                  <PortableText value={data.solution} components={ptComponents} />
                 </div>
               )}
 
@@ -629,7 +631,9 @@ export function CaseStudyPage({ data }: CaseStudyPageProps) {
               word-break: break-word;
             }
             .cs-rich-text p {
-              margin-bottom: 16px;
+              white-space: pre-wrap;
+              margin: 0 0 16px;
+              min-height: 1em;
             }
             .cs-rich-text h2,
             .cs-rich-text h3 {
@@ -638,48 +642,33 @@ export function CaseStudyPage({ data }: CaseStudyPageProps) {
               font-size: 1.125rem;
               color: #111111;
               letter-spacing: -0.02em;
-              margin-top: 28px;
-              margin-bottom: 10px;
               line-height: 1.35;
+              margin: 28px 0 12px;
             }
+            .cs-rich-text > div > :first-child,
+            .cs-rich-text > :first-child { margin-top: 0; }
             .cs-rich-text h4 {
               font-family: Montserrat, sans-serif;
               font-weight: 700;
               font-size: 1rem;
               color: #111111;
               letter-spacing: -0.02em;
-              margin-top: 24px;
-              margin-bottom: 8px;
               line-height: 1.35;
-            }
-            /* Bold-only paragraphs used as sub-headings */
-            .cs-rich-text p > strong:only-child {
-              display: block;
-              font-family: Montserrat, sans-serif;
-              font-size: 1rem;
-              letter-spacing: -0.02em;
-              margin-top: 20px;
-              margin-bottom: 2px;
+              margin: 28px 0 12px;
             }
             .cs-rich-text ul,
             .cs-rich-text ol {
-              margin: 12px 0 16px;
-              padding-left: 1.25rem;
+              margin: 16px 0;
+              padding-left: 24px;
+              list-style-position: outside;
             }
-            .cs-rich-text ul { list-style: disc; }
-            .cs-rich-text ol { list-style: decimal; }
-            .cs-rich-text li {
-              margin-bottom: 8px;
-            }
-            .cs-rich-text li > ul,
-            .cs-rich-text li > ol {
-              margin-top: 6px;
-              margin-bottom: 0;
-            }
+            .cs-rich-text ul { list-style-type: disc; }
+            .cs-rich-text ol { list-style-type: decimal; }
+            .cs-rich-text li { margin-bottom: 8px; }
+            .cs-rich-text li:last-child { margin-bottom: 0; }
             .cs-rich-text blockquote {
               border-left: 3px solid #e4e4e4;
               padding-left: 16px;
-              margin: 20px 0;
               color: #5c5c5c;
               font-style: italic;
             }
@@ -692,11 +681,6 @@ export function CaseStudyPage({ data }: CaseStudyPageProps) {
               max-width: 100%;
               height: auto;
               border-radius: 10px;
-            }
-            /* First child: no extra top margin */
-            .cs-rich-text > div > :first-child,
-            .cs-rich-text > :first-child {
-              margin-top: 0;
             }
 
             .cs-detail-hero {

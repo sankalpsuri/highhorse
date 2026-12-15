@@ -326,7 +326,7 @@ export function ChallengeGridSection({ eyebrow, layout, headerLayout, background
           isCompact ? (
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
               gap: 16,
               marginBottom: closingText ? 32 : 0,
             }}>

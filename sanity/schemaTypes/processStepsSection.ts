@@ -22,6 +22,14 @@ export default defineType({
       initialValue: 'stacked',
     }),
     defineField({
+      name: 'background',
+      title: 'Background',
+      type: 'string',
+      options: {list: [{title: 'Default (gray)', value: 'default'}, {title: 'White', value: 'white'}]},
+      initialValue: 'default',
+      description: 'Section background color.',
+    }),
+    defineField({
       name: 'containerStyle',
       title: 'Container style',
       type: 'string',

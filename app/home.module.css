@@ -1546,6 +1546,12 @@
   border-color: #C9D8FB;
 }
 
+.caseCard:focus-visible {
+  outline: 2px solid #1A6AFF;
+  outline-offset: 2px;
+  border-color: #C9D8FB;
+}
+
 .caseImage {
   width: 100%;
   background: #F7F7F6;

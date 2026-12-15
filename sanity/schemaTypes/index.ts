@@ -25,6 +25,7 @@ import caseStudyCardsSection from './caseStudyCardsSection'
 import videoShowcaseSection from './videoShowcaseSection'
 import serviceLocationPage from './serviceLocationPage'
 import serviceImageDefaults from './serviceImageDefaults'
+import comparisonPage from './comparisonPage'
 
 export const schema: {types: SchemaTypeDefinition[]} = {
   types: [
@@ -55,5 +56,6 @@ export const schema: {types: SchemaTypeDefinition[]} = {
     caseStudy,
     faq,
     industryPage,
+    comparisonPage,
   ],
 }

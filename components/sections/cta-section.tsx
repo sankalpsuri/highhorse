@@ -24,15 +24,15 @@ export function CtaSection({ heading, bodyText, ctaText, ctaLink, secondaryCtaTe
       <div className="hh-glow-blue" aria-hidden="true" style={{ top: 'auto', bottom: -100, right: 'auto', left: -100, ...(isBlue ? { background: 'radial-gradient(circle, rgba(255,255,255,0.24), rgba(255,255,255,0) 70%)' } : {}) }} />
       <div className="rsp-section" style={{ textAlign: centered ? 'center' as const : 'left' as const, position: 'relative' }}>
         {isBlue ? (
-          <div style={{ display: 'flex', gap: 48, flexWrap: 'wrap' as const, alignItems: 'center', justifyContent: 'space-between' }}>
-            <div style={{ flex: '1 1 520px', minWidth: 300 }}>
+          <div style={{ display: 'flex', gap: 64, flexWrap: 'wrap' as const, alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ flex: '1 1 480px', minWidth: 300 }}>
               {heading && (
                 <h2 style={{
                   fontFamily: "'Montserrat', sans-serif",
                   fontWeight: 700,
-                  fontSize: 'clamp(1.8rem, 2.6vw, 2.5rem)',
-                  lineHeight: 1.2,
-                  margin: '0 0 var(--heading-to-desc)',
+                  fontSize: 'clamp(1.9rem, 2.8vw, 2.5rem)',
+                  lineHeight: 1.16,
+                  margin: '0 0 16px',
                   color: '#fff',
                 }}>
                   {heading}
@@ -41,9 +41,9 @@ export function CtaSection({ heading, bodyText, ctaText, ctaLink, secondaryCtaTe
               {bodyText && (
                 <div style={{
                   maxWidth: 560,
-                  color: 'rgba(255,255,255,0.86)',
+                  color: 'rgba(255,255,255,0.88)',
                   fontFamily: "'Poppins', sans-serif",
-                  fontSize: 16,
+                  fontSize: 16.5,
                   lineHeight: 1.7,
                 }}>
                   <PortableText value={bodyText} />

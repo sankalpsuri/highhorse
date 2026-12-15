@@ -125,7 +125,7 @@ export function HeroSection({ badgeText, badgeStyle, eyebrowText, eyebrowDotColo
   const centered = textAlign === 'center'
   const hasWidget = heroWidget === 'sponsored-placement'
   const hasSideContent = hasWidget || heroImage?.asset
-  const isWhiteBanner = heroBackground === 'white' && heroImage?.asset && !hasWidget
+  const isWhiteBanner = heroBackground === 'white' && !hasWidget
 
   return (
     <section style={{ background: heroBackground === 'white' ? '#FFFFFF' : '#F5F5F4', borderBottom: heroBackground === 'white' ? 'none' : '1px solid #E4E4E4', position: 'relative', overflow: 'hidden' }}>
@@ -204,9 +204,9 @@ export function HeroSection({ badgeText, badgeStyle, eyebrowText, eyebrowDotColo
             fontWeight: 800,
             fontSize: 'clamp(2.2rem, 3.8vw, 3.4rem)',
             lineHeight: 1.1,
-            margin: centered ? '0 auto 24px' : '0 0 24px',
-            maxWidth: centered ? 760 : 720,
-            letterSpacing: '-0.01em',
+            margin: centered ? '0 auto 24px' : isWhiteBanner ? '0 0 22px' : '0 0 24px',
+            maxWidth: isWhiteBanner ? 880 : centered ? 760 : 720,
+            letterSpacing: '-0.015em',
             color: '#111111',
           }}>
             {headlineHighlights?.length ? renderHighlightedHeadline(headline, headlineHighlights) : headline}
@@ -217,8 +217,8 @@ export function HeroSection({ badgeText, badgeStyle, eyebrowText, eyebrowDotColo
               fontSize: 17,
               lineHeight: 1.65,
               color: '#5c5c5c',
-              maxWidth: centered ? 600 : hasWidget ? 540 : 680,
-              margin: centered ? '0 auto 36px' : '0 0 36px',
+              maxWidth: centered ? 600 : hasWidget ? 540 : isWhiteBanner ? 640 : 680,
+              margin: centered ? '0 auto 36px' : isWhiteBanner ? '0 0 30px' : '0 0 36px',
             }}>
               {subheadline}
             </p>
@@ -235,9 +235,10 @@ export function HeroSection({ badgeText, badgeStyle, eyebrowText, eyebrowDotColo
                   fontSize: 14,
                   background: '#1A6AFF',
                   color: '#fff',
-                  padding: '15px 30px',
-                  borderRadius: 5,
+                  padding: isWhiteBanner ? '16px 28px' : '15px 30px',
+                  borderRadius: isWhiteBanner ? 6 : 5,
                   textDecoration: 'none',
+                  ...(isWhiteBanner ? { boxShadow: '0 10px 26px rgba(26,106,255,0.32)' } : {}),
                 }}
               >
                 {ctaText}
@@ -338,15 +339,31 @@ export function HeroSection({ badgeText, badgeStyle, eyebrowText, eyebrowDotColo
             minHeight: 220,
             boxShadow: '0 30px 60px rgba(10,10,12,0.1)',
           }}>
-            <Image
-              src={urlFor(heroImage).url()}
-              alt={headline}
-              width={2560}
-              height={854}
-              sizes="(max-width: 1280px) 100vw, 1280px"
-              quality={90}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
+            {heroImage?.asset ? (
+              <Image
+                src={urlFor(heroImage).url()}
+                alt={headline}
+                width={2560}
+                height={854}
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                quality={90}
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            ) : (
+              <div style={{
+                width: '100%',
+                height: '100%',
+                background: 'linear-gradient(135deg, #EDE9FB 0%, #E4EAFC 55%, #E9EFFD 100%)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontFamily: "'Poppins', sans-serif",
+                fontSize: 14,
+                color: '#8a8a86',
+              }}>
+                Banner image placeholder
+              </div>
+            )}
           </div>
         </div>
       )}

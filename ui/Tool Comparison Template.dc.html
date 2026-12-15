@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  body { margin:0; background:#FFFFFF; }
+  * { box-sizing:border-box; }
+  a { color:#1A6AFF; text-decoration:none; }
+  a:hover { color:#144FC0; }
+  ::selection { background:#1A6AFF; color:#fff; }
+  @keyframes hhmarquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @keyframes hhrise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+</style>
+</helmet>
+
+<div style="background:#E9E9E6;min-height:100vh">
+<div style="{{ rootStyle }}">
+
+<!-- NAV -->
+<div style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.82);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);border-bottom:1px solid #EAEAE8" onMouseLeave="{{ clearActiveMenu }}">
+  <div style="max-width:1280px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:74px">
+    <a href="./High Horse Homepage v2.dc.html" style="display:flex;align-items:center;gap:10px;color:#0A0A0C">
+      <img src="./assets/hh-logo.png" alt="High Horse" style="width:26px;height:26px;object-fit:contain;flex-shrink:0">
+      <span style="font:800 17px 'Montserrat',sans-serif;letter-spacing:0.04em">HIGH HORSE</span>
+    </a>
+    <sc-if value="{{ wideNav }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:22px;flex-wrap:nowrap;justify-content:flex-end;flex:0 0 auto">
+        <sc-for list="{{ navLinks }}" as="link" hint-placeholder-count="4">
+          <a href="{{ link.href }}" onMouseEnter="{{ link.onEnter }}" onClick="{{ link.onTap }}" style="font:500 14px 'Poppins',sans-serif;color:#0A0A0C;white-space:nowrap">{{ link.label }}</a>
+        </sc-for>
+      </div>
+    </sc-if>
+    <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+      <sc-if value="{{ showAudit }}" hint-placeholder-val="{{ true }}">
+        <a href="./Contact.dc.html" style="display:inline-flex;align-items:center;gap:8px;font:600 13.5px 'Montserrat',sans-serif;color:#0A0A0C;border:1px solid #E6E6E4;background:rgba(255,255,255,0.7);padding:11px 18px;border-radius:6px;white-space:nowrap" style-hover="border-color:#FF9D2E;background:#FFF9F1">
+          <span style="width:7px;height:7px;border-radius:50%;background:#FF9D2E;flex-shrink:0"></span>Free Website Audit
+        </a>
+      </sc-if>
+      <a href="./Contact.dc.html" style="font:600 13.5px 'Montserrat',sans-serif;background:#0A0A0C;color:#fff;padding:12px 20px;border-radius:6px;white-space:nowrap;box-shadow:0 6px 18px rgba(10,10,12,0.18)">Find Your Search Opportunity</a>
+      <sc-if value="{{ narrowNav }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ toggleMenu }}" aria-label="Menu" style="width:40px;height:40px;border:1px solid #E6E6E4;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">
+          <div style="width:16px">
+            <div style="height:1.5px;background:#0A0A0C;margin-bottom:4px"></div>
+            <div style="height:1.5px;background:#0A0A0C;margin-bottom:4px"></div>
+            <div style="height:1.5px;background:#0A0A0C"></div>
+          </div>
+        </button>
+      </sc-if>
+    </div>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="border-top:1px solid #EAEAE8;padding:16px 32px;display:flex;flex-direction:column;gap:14px;background:#fff">
+      <sc-for list="{{ navLinks }}" as="link" hint-placeholder-count="4">
+        <a href="{{ link.href }}" onClick="{{ closeMenu }}" style="font:500 15px 'Poppins',sans-serif;color:#0A0A0C">{{ link.label }}</a>
+      </sc-for>
+      <a href="./Contact.dc.html" onClick="{{ closeMenu }}" style="font:600 14px 'Montserrat',sans-serif;background:#0A0A0C;color:#fff;padding:12px 20px;border-radius:6px;text-align:center;margin-top:6px">Find Your Search Opportunity</a>
+      <a href="./Contact.dc.html" onClick="{{ closeMenu }}" style="font:600 14px 'Montserrat',sans-serif;color:#0A0A0C;border:1px solid #E6E6E4;padding:12px 20px;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:8px">
+        <span style="width:7px;height:7px;border-radius:50%;background:#FF9D2E;flex-shrink:0"></span>Free Website Audit
+      </a>
+    </div>
+  </sc-if>
+  <sc-if value="{{ activeMenuData }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;top:100%;left:0;right:0;background:rgba(255,255,255,0.94);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border-bottom:1px solid #EAEAE8;box-shadow:0 28px 56px rgba(10,10,12,0.12);overflow-y:auto;overflow-x:hidden;max-height:calc(100vh - 74px)">
+      <div style="max-width:1280px;margin:0 auto;padding:28px 32px 30px;display:flex;gap:24px;flex-wrap:wrap;position:relative">
+        <div style="flex:1 1 560px;min-width:280px;display:flex;gap:16px;flex-wrap:wrap">
+          <sc-for list="{{ activeMenuData.columns }}" as="col" hint-placeholder-count="2">
+            <div style="flex:1 1 220px;min-width:200px;border:1px solid #EDEDEB;border-radius:12px;background:rgba(255,255,255,0.7);padding:20px 20px 16px">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+                <div style="width:6px;height:6px;border-radius:50%;background:#FF9D2E;flex-shrink:0"></div>
+                <div style="font:600 10.5px 'Montserrat',sans-serif;letter-spacing:0.11em;text-transform:uppercase;color:#9A9A96">{{ col.title }}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="5">
+                  <a href="{{ it.href }}" onClick="{{ clearActiveMenu }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;font:400 14px 'Poppins',sans-serif;color:#0A0A0C;padding:9px 10px;border-radius:7px;transition:background .15s,color .15s" style-hover="background:#F4F7FF;color:#1A6AFF">
+                    <span>{{ it.label }}</span>
+                    <span style="font:500 13px 'Poppins',sans-serif;color:#C4C4C0">→</span>
+                  </a>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex:1 1 280px;min-width:250px;border:1px solid #E6E6E4;border-radius:12px;background:#0A0A0C;color:#F5F5F4;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;position:relative;overflow:hidden">
+          <div style="position:absolute;top:-90px;right:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(26,106,255,0.42),rgba(26,106,255,0) 68%);pointer-events:none"></div>
+          <div style="position:relative">
+            <div style="font:600 10.5px 'Montserrat',sans-serif;letter-spacing:0.11em;text-transform:uppercase;color:#FF9D2E;margin-bottom:12px">Where this leads</div>
+            <div style="font:400 15px/1.6 'Poppins',sans-serif;color:#D4D4D1;text-wrap:pretty">{{ activeMenuData.blurb }}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;position:relative">
+            <a href="{{ activeMenuData.cta.href }}" onClick="{{ clearActiveMenu }}" style="font:600 13px 'Montserrat',sans-serif;color:#fff;background:#1A6AFF;padding:13px 18px;border-radius:7px;text-align:center">{{ activeMenuData.cta.label }}</a>
+            <a href="./Contact.dc.html" onClick="{{ clearActiveMenu }}" style="font:600 13px 'Montserrat',sans-serif;color:#fff;border:1px solid #2E2E31;padding:13px 18px;border-radius:7px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="border-color:#FF9D2E">
+              <span style="width:7px;height:7px;border-radius:50%;background:#FF9D2E;flex-shrink:0"></span>Free Website Audit
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+<!-- HERO -->
+<div style="position:relative;overflow:hidden;background:#FFFFFF">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(10,10,12,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(10,10,12,0.045) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(90% 55% at 50% 0%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(90% 55% at 50% 0%,#000 30%,transparent 80%);pointer-events:none"></div>
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(30px,6.6cqi,96px) clamp(16px,2.4cqi,32px);position:relative;display:flex;flex-direction:column;gap:clamp(24px,3.4cqi,48px)">
+    <div style="display:flex;flex-direction:column;gap:18px;max-width:1060px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 11.5px 'Montserrat',sans-serif;letter-spacing:0.1em;text-transform:uppercase;color:#1A6AFF"><span>Tool comparison</span><span style="width:4px;height:4px;border-radius:50%;background:#9DBBF7"></span><span style="color:#55555A">{{ category }}</span></div>
+      <h1 style="font:800 clamp(1.85rem,4.3cqi,3.9rem)/1.08 'Montserrat',sans-serif;letter-spacing:-0.02em;margin:0;text-wrap:balance;overflow-wrap:anywhere">{{ A.name }} <span style="color:#1A6AFF">vs</span> {{ B.name }}: Which {{ category }} Is Better for Your Business?</h1>
+    </div>
+
+    <div style="position:relative;aspect-ratio:16 / 9;border-radius:clamp(16px,2.2cqi,28px);overflow:hidden;background:#F7F7F6;border:1px solid #E4E4E4">
+      <image-slot id="vs-banner" shape="rect" placeholder="Banner image · 16:9" style="position:absolute;inset:0;width:100%;height:100%;color:#8A8A90"></image-slot>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(16px,1.8cqi,24px);align-items:stretch">
+      <div style="display:flex;flex-direction:column;gap:18px;padding:clamp(22px,2.6cqi,36px);border:1px solid #E4E4E4;border-radius:20px;background:#FFFFFF;min-width:0;transition:border-color .2s,transform .2s,box-shadow .2s" style-hover="border-color:#1A6AFF;transform:translateY(-3px);box-shadow:0 18px 40px rgba(10,10,12,0.07)">
+        <div style="display:flex;align-items:center;gap:14px;min-width:0">
+          <div style="width:52px;height:52px;border-radius:14px;background:#1A6AFF;color:#fff;display:flex;align-items:center;justify-content:center;font:800 19px 'Montserrat',sans-serif;letter-spacing:-0.02em;flex-shrink:0;position:relative;overflow:hidden;">{{ A.initial }}<sc-if value="{{ A.hasLogo }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ A.name }} logo" style="{{ A.logoStyle }}"></div></sc-if></div>
+          <div style="min-width:0">
+            <div style="font:600 11px 'Montserrat',sans-serif;letter-spacing:0.1em;text-transform:uppercase;color:#8A8A90;margin-bottom:3px">Tool A</div>
+            <div style="font:700 clamp(1.3rem,1.9cqi,1.6rem)/1.2 'Montserrat',sans-serif;color:#0A0A0C;overflow-wrap:anywhere">{{ A.name }}</div>
+          </div>
+        </div>
+        <sc-for list="{{ A.paras }}" as="p" hint-placeholder-count="2">
+          <p style="font:400 15.5px/1.7 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty;overflow-wrap:anywhere">{{ p }}</p>
+        </sc-for>
+        <div style="margin-top:auto;padding-top:6px;display:flex">
+          <div style="display:inline-flex;gap:4px 10px;align-items:center;flex-wrap:wrap;background:#F1F6FF;border:1px solid #C9D8FB;border-radius:14px;padding:9px 14px;font:500 13px/1.45 'Poppins',sans-serif;color:#144FC0;min-width:0">
+            <span style="font:700 10.5px 'Montserrat',sans-serif;letter-spacing:0.1em;text-transform:uppercase;color:#1A6AFF;white-space:nowrap">Best suited for</span>
+            <span style="overflow-wrap:anywhere">{{ A.tag }}</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;padding:clamp(22px,2.6cqi,36px);border:1px solid #E4E4E4;border-radius:20px;background:#FFFFFF;min-width:0;transition:border-color .2s,transform .2s,box-shadow .2s" style-hover="border-color:#1A6AFF;transform:translateY(-3px);box-shadow:0 18px 40px rgba(10,10,12,0.07)">
+        <div style="display:flex;align-items:center;gap:14px;min-width:0">
+          <div style="width:52px;height:52px;border-radius:14px;background:#0A0A0C;color:#fff;display:flex;align-items:center;justify-content:center;font:800 19px 'Montserrat',sans-serif;letter-spacing:-0.02em;flex-shrink:0;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.18);">{{ B.initial }}<sc-if value="{{ B.hasLogo }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ B.name }} logo" style="{{ B.logoStyle }}"></div></sc-if></div>
+          <div style="min-width:0">
+            <div style="font:600 11px 'Montserrat',sans-serif;letter-spacing:0.1em;text-transform:uppercase;color:#8A8A90;margin-bottom:3px">Tool B</div>
+            <div style="font:700 clamp(1.3rem,1.9cqi,1.6rem)/1.2 'Montserrat',sans-serif;color:#0A0A0C;overflow-wrap:anywhere">{{ B.name }}</div>
+          </div>
+        </div>
+        <sc-for list="{{ B.paras }}" as="p" hint-placeholder-count="2">
+          <p style="font:400 15.5px/1.7 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty;overflow-wrap:anywhere">{{ p }}</p>
+        </sc-for>
+        <div style="margin-top:auto;padding-top:6px;display:flex">
+          <div style="display:inline-flex;gap:4px 10px;align-items:center;flex-wrap:wrap;background:#F1F6FF;border:1px solid #C9D8FB;border-radius:14px;padding:9px 14px;font:500 13px/1.45 'Poppins',sans-serif;color:#144FC0;min-width:0">
+            <span style="font:700 10.5px 'Montserrat',sans-serif;letter-spacing:0.1em;text-transform:uppercase;color:#1A6AFF;white-space:nowrap">Best suited for</span>
+            <span style="overflow-wrap:anywhere">{{ B.tag }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARISON -->
+<div id="comparison" style="background:#F7F7F6;border-top:1px solid #EAEAE8;border-bottom:1px solid #EAEAE8">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(30px,6.6cqi,96px) clamp(16px,2.4cqi,32px)">
+    <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(22px,2.6cqi,36px)">
+      <h2 style="font:700 clamp(1.6rem,3cqi,2.6rem)/1.16 'Montserrat',sans-serif;margin:0;letter-spacing:-0.01em;text-wrap:balance;overflow-wrap:anywhere;max-width:920px">{{ A.name }} vs {{ B.name }}: A Detailed Comparison of Features and Capabilities</h2>
+      <p style="font:400 16px/1.7 'Poppins',sans-serif;color:#55555A;margin:0;max-width:780px;text-wrap:pretty">{{ compareIntro }}</p>
+    </div>
+
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <div ref="{{ tableRef }}" style="background:#FFFFFF;border:1px solid #E4E4E4;border-radius:12px;overflow:clip">
+        <div ref="{{ headRef }}" style="{{ headStyle }}">
+          <div style="padding:16px 22px;font:700 14px 'Montserrat',sans-serif;color:#0A0A0C">Activity / Feature</div>
+          <div style="padding:16px 22px;font:700 14px 'Montserrat',sans-serif;color:#0A0A0C;border-left:1px solid #E4E4E4;overflow-wrap:anywhere">{{ A.name }}</div>
+          <div style="padding:16px 22px;font:700 14px 'Montserrat',sans-serif;color:#0A0A0C;border-left:1px solid #E4E4E4;overflow-wrap:anywhere">{{ B.name }}</div>
+        </div>
+        <sc-for list="{{ flatRows }}" as="r" hint-placeholder-count="8">
+          <div style="display:grid;grid-template-columns:minmax(170px,0.7fr) minmax(0,1.5fr) minmax(0,1.5fr);border-top:1px solid #E4E4E4">
+            <div style="padding:18px 22px;font:600 15px/1.5 'Montserrat',sans-serif;color:#0A0A0C;min-width:0;overflow-wrap:anywhere">{{ r.f }}</div>
+            <div style="padding:18px 22px;font:400 15px/1.65 'Poppins',sans-serif;color:#3D3D42;min-width:0;overflow-wrap:anywhere;text-wrap:pretty;border-left:1px solid #E4E4E4">{{ r.a }}</div>
+            <div style="padding:18px 22px;font:400 15px/1.65 'Poppins',sans-serif;color:#3D3D42;min-width:0;overflow-wrap:anywhere;text-wrap:pretty;border-left:1px solid #E4E4E4">{{ r.b }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ flatRows }}" as="r" hint-placeholder-count="4">
+          <div style="background:#FFFFFF;border:1px solid #E4E4E4;border-radius:12px;overflow:hidden">
+            <div style="padding:14px 16px;font:700 15.5px/1.4 'Montserrat',sans-serif;color:#0A0A0C;background:#FAFAF9;border-bottom:1px solid #E4E4E4;overflow-wrap:anywhere">{{ r.f }}</div>
+            <div style="padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+              <div style="font:700 13px 'Montserrat',sans-serif;color:#1A6AFF">{{ A.name }}</div>
+              <p style="font:400 14.5px/1.65 'Poppins',sans-serif;color:#3D3D42;margin:0;overflow-wrap:anywhere">{{ r.a }}</p>
+            </div>
+            <div style="padding:14px 16px;display:flex;flex-direction:column;gap:4px;border-top:1px solid #EFEFEE">
+              <div style="font:700 13px 'Montserrat',sans-serif;color:#1A6AFF">{{ B.name }}</div>
+              <p style="font:400 14.5px/1.65 'Poppins',sans-serif;color:#3D3D42;margin:0;overflow-wrap:anywhere">{{ r.b }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <p style="font:400 13px/1.6 'Poppins',sans-serif;color:#6B6B70;margin:16px 0 0;max-width:920px;text-wrap:pretty">{{ pricingNote }}</p>
+  </div>
+</div>
+
+<!-- CONCLUSION -->
+<div style="background:#FFFFFF">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(30px,6.6cqi,96px) clamp(16px,2.4cqi,32px);display:flex;flex-direction:column;gap:clamp(24px,3cqi,40px)">
+    <div style="display:flex;flex-direction:column;gap:16px;max-width:900px">
+      <h2 style="font:700 clamp(1.6rem,3cqi,2.6rem)/1.16 'Montserrat',sans-serif;margin:0;letter-spacing:-0.01em;text-wrap:balance;overflow-wrap:anywhere">Conclusion: {{ A.name }} vs {{ B.name }} – Which Is the Right Choice for Your Business?</h2>
+      <p style="font:400 clamp(1.02rem,1.35cqi,1.15rem)/1.7 'Poppins',sans-serif;color:#3D3D42;margin:0;text-wrap:pretty">{{ verdict.open }}</p>
+    </div>
+    <div style="border:1px solid #E4E4E4;border-radius:20px;overflow:hidden;box-shadow:0 12px 32px rgba(10,10,12,0.05)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1px;background:#E4E4E4">
+        <div style="background:#FFFFFF;padding:clamp(22px,2.6cqi,36px);display:flex;flex-direction:column;gap:18px;min-width:0">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0"><div style="width:40px;height:40px;border-radius:11px;background:#1A6AFF;color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px 'Montserrat',sans-serif;letter-spacing:-0.02em;flex-shrink:0;position:relative;overflow:hidden">{{ A.initial }}<sc-if value="{{ A.hasLogo }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ A.name }} logo" style="{{ A.logoStyle }}"></div></sc-if></div><div style="font:700 clamp(1.15rem,1.6cqi,1.35rem)/1.25 'Montserrat',sans-serif;color:#0A0A0C;overflow-wrap:anywhere">{{ A.name }}</div></div>
+          <p style="font:400 15.5px/1.75 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">{{ verdict.a }}</p>
+          <p style="margin:auto 0 0;background:#F4F7FE;border-radius:12px;padding:16px 18px;font:600 15px/1.6 'Poppins',sans-serif;color:#0A0A0C;text-wrap:pretty">{{ verdict.aTake }}</p>
+        </div>
+        <div style="background:#FFFFFF;padding:clamp(22px,2.6cqi,36px);display:flex;flex-direction:column;gap:18px;min-width:0">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0"><div style="width:40px;height:40px;border-radius:11px;background:#0A0A0C;color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px 'Montserrat',sans-serif;letter-spacing:-0.02em;flex-shrink:0;position:relative;overflow:hidden">{{ B.initial }}<sc-if value="{{ B.hasLogo }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ B.name }} logo" style="{{ B.logoStyle }}"></div></sc-if></div><div style="font:700 clamp(1.15rem,1.6cqi,1.35rem)/1.25 'Montserrat',sans-serif;color:#0A0A0C;overflow-wrap:anywhere">{{ B.name }}</div></div>
+          <p style="font:400 15.5px/1.75 'Poppins',sans-serif;color:#55555A;margin:0;text-wrap:pretty">{{ verdict.b }}</p>
+          <p style="margin:auto 0 0;background:#F4F7FE;border-radius:12px;padding:16px 18px;font:600 15px/1.6 'Poppins',sans-serif;color:#0A0A0C;text-wrap:pretty">{{ verdict.bTake }}</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;padding:18px clamp(22px,2.6cqi,36px);background:#FAFAF9;border-top:1px solid #E4E4E4">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A6AFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+        <p style="font:500 15px/1.65 'Poppins',sans-serif;color:#3D3D42;margin:0;text-wrap:pretty">{{ verdict.close }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="background:#0A0A0C;color:#F5F5F4">
+  <div style="max-width:1280px;margin:0 auto;padding:64px 32px 40px;display:flex;gap:56px;flex-wrap:wrap;justify-content:space-between">
+    <div style="flex:1 1 260px;min-width:220px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <img src="./assets/hh-logo.png" alt="High Horse" style="width:22px;height:22px;object-fit:contain;filter:invert(1) brightness(2)">
+        <span style="font:800 15px 'Montserrat',sans-serif;letter-spacing:0.04em">HIGH HORSE</span>
+      </div>
+      <div style="font:400 14px 'Poppins',sans-serif;color:#9a9a97">We turn intent into revenue.</div>
+      <div style="font:400 11.5px 'Poppins',sans-serif;color:#6a6a67;margin-top:20px;letter-spacing:0.09em;text-transform:uppercase">Search Marketing Agency</div>
+      <img src="./assets/google-partner-badge.png" alt="Google Partner" style="width:96px;margin-top:20px;border-radius:5px">
+    </div>
+    <div style="flex:1 1 180px;min-width:160px">
+      <div style="font:600 11px 'Montserrat',sans-serif;letter-spacing:0.09em;text-transform:uppercase;color:#6a6a67;margin-bottom:16px">Navigate</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ footerNav }}" as="link" hint-placeholder-count="6">
+          <a href="{{ link.href }}" style="font:400 14px 'Poppins',sans-serif;color:#d4d4d1">{{ link.label }}</a>
+        </sc-for>
+      </div>
+    </div>
+    <div style="flex:1 1 180px;min-width:160px">
+      <div style="font:600 11px 'Montserrat',sans-serif;letter-spacing:0.09em;text-transform:uppercase;color:#6a6a67;margin-bottom:16px">Connect</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <a href="#" style="font:400 14px 'Poppins',sans-serif;color:#d4d4d1">LinkedIn</a>
+        <a href="#" style="font:400 14px 'Poppins',sans-serif;color:#d4d4d1">YouTube</a>
+        <a href="#" style="font:400 14px 'Poppins',sans-serif;color:#d4d4d1">Privacy Policy</a>
+        <a href="#" style="font:400 14px 'Poppins',sans-serif;color:#d4d4d1">Terms</a>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:1280px;margin:0 auto;padding:20px 32px;border-top:1px solid #232326;font:400 12px 'Poppins',sans-serif;color:#5a5a57">© 2026 High Horse. Contact: hello@highhorse.example</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440},&quot;toolA&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Zoho Cliq&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tools&quot;},&quot;toolB&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Slack&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tools&quot;},&quot;category&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Team Communication Tool&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tools&quot;},&quot;toolALogo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Logos&quot;},&quot;toolBLogo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Logos&quot;},&quot;preview&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Auto&quot;,&quot;Mobile (390)&quot;],&quot;default&quot;:&quot;Auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;View&quot;},&quot;rowStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Zebra&quot;,&quot;Dividers&quot;],&quot;default&quot;:&quot;Zebra&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;View&quot;}}">
+class Component extends DCLogic {
+  state = { menuOpen: false, activeMenu: null, vw: null, openFaq: 0, group: 'all', stuck: false };
+
+  componentDidMount() {
+    this.onCmpScroll = () => {
+      const h = this.headRef.current, t = this.tableRef.current;
+      const stuck = !!(h && t && t.getBoundingClientRect().top < 74 && t.getBoundingClientRect().bottom > 180);
+      if (stuck !== this.state.stuck) this.setState({ stuck });
+    };
+    window.addEventListener('scroll', this.onCmpScroll, { passive: true });
+    this.syncTitle();
+    this.checkLogos();
+    this.onResize = () => this.setState({ vw: window.innerWidth });
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onCmpScroll); window.removeEventListener('resize', this.onResize); }
+
+  home = './High Horse Homepage v2.dc.html';
+
+  // Page content — swap this object per comparison page. Tool names, category and logos come from props.
+  content = {
+ "a": {
+  "name": "Zoho Cliq",
+  "tag": "Affordable communication with strong Zoho ecosystem integration",
+  "paras": [
+   "Zoho Cliq is a cloud-based team communication platform that helps businesses manage conversations, share files, organize team channels, and collaborate efficiently. It offers instant messaging, audio and video calls, screen sharing, workflow automation, and custom bots.",
+   "Its integration with Zoho CRM, Zoho Projects, and other Zoho applications makes it a practical collaboration solution for businesses looking to streamline internal communication and improve productivity."
+  ]
+ },
+ "b": {
+  "name": "Slack",
+  "tag": "Extensive third-party integrations and flexible workflows",
+  "paras": [
+   "Slack is a cloud-based workplace communication platform that helps businesses manage team discussions, share files, and coordinate projects through organized channels and direct messaging. It offers audio and video huddles, workflow automation, AI-powered features, and extensive third-party integrations.",
+   "With integrations for tools like Google Drive, Salesforce, and Jira, Slack enables businesses to centralize communication and improve collaboration across teams."
+  ]
+ },
+ "compareIntro": "Although both Zoho Cliq and Slack are designed to improve workplace communication, their features, integrations, automation capabilities, and pricing models offer different advantages. Here is a detailed comparison of Zoho Cliq vs Slack to help you identify the right collaboration platform for your business.",
+ "pricingNote": "Pricing is based on listed subscription rates. Zoho Cliq prices are in INR, while Slack prices are in USD. Taxes, billing region, and subscription terms may affect the final cost. Check official pricing pages for the latest rates.",
+ "pricingRow": "Pricing Structure",
+ "plans": {
+  "a": [
+   {
+    "p": "Free",
+    "v": "₹0",
+    "n": ""
+   },
+   {
+    "p": "Standard",
+    "v": "₹45",
+    "n": "/user/month · annual billing, minimum 5 users"
+   },
+   {
+    "p": "Professional",
+    "v": "₹90",
+    "n": "/user/month"
+   },
+   {
+    "p": "Enterprise",
+    "v": "₹180",
+    "n": "/user/month"
+   }
+  ],
+  "b": [
+   {
+    "p": "Free",
+    "v": "₹0",
+    "n": ""
+   },
+   {
+    "p": "Pro",
+    "v": "$7.25",
+    "n": "/user/month · annual billing"
+   },
+   {
+    "p": "Business+",
+    "v": "$15",
+    "n": "/user/month · annual billing"
+   },
+   {
+    "p": "Enterprise+",
+    "v": "Custom",
+    "n": "Custom pricing"
+   }
+  ]
+ },
+ "groups": [
+  {
+   "id": "basics",
+   "label": "Basics",
+   "rows": [
+    {
+     "f": "Platform Type",
+     "a": "Business communication and team collaboration platform within the Zoho ecosystem.",
+     "b": "Workplace messaging and collaboration platform within the Salesforce ecosystem."
+    },
+    {
+     "f": "Instant Messaging",
+     "a": "Supports real-time one-to-one messaging, group chats, and team conversations.",
+     "b": "Provides direct messaging, group conversations, and real-time team communication."
+    },
+    {
+     "f": "Channels & Discussions",
+     "a": "Allows teams to create organization, personal, and external channels for structured communication.",
+     "b": "Supports public and private channels for organizing discussions around teams, projects, and topics."
+    },
+    {
+     "f": "Group Conversations",
+     "a": "Supports group chats and team discussions with participant limits depending on the plan.",
+     "b": "Supports group direct messages and large-scale channel discussions."
+    }
+   ]
+  },
+  {
+   "id": "calls",
+   "label": "Calls & Sharing",
+   "rows": [
+    {
+     "f": "Audio & Video Calls",
+     "a": "Offers one-to-one audio and video calls, as well as audio and video meetings.",
+     "b": "Provides audio and video communication through Slack Huddles and meetings."
+    },
+    {
+     "f": "Screen Sharing",
+     "a": "Includes screen-sharing capabilities during calls and meetings.",
+     "b": "Supports screen sharing through Slack Huddles and compatible meeting experiences."
+    },
+    {
+     "f": "File Sharing",
+     "a": "Allows users to share documents, images, and other files directly within conversations and channels.",
+     "b": "Enables file sharing within direct messages, channels, and collaborative discussions."
+    },
+    {
+     "f": "Message Search & History",
+     "a": "Provides searchable conversations, with unlimited searchable messages in paid plans.",
+     "b": "Offers message search, with full message and file history available on paid plans."
+    }
+   ]
+  },
+  {
+   "id": "integrations",
+   "label": "Integrations & Automation",
+   "rows": [
+    {
+     "f": "Third-Party Integrations",
+     "a": "Integrates with Zoho applications and selected external business tools.",
+     "b": "Offers more than 2,600 app integrations, including Salesforce, Google Drive, and Jira."
+    },
+    {
+     "f": "Business Application Integration",
+     "a": "Offers strong integration with Zoho CRM, Zoho Projects, Zoho Mail, and other Zoho products.",
+     "b": "Connects with Salesforce, Google Workspace, Microsoft tools, and project management applications."
+    },
+    {
+     "f": "Workflow Automation",
+     "a": "Supports automated workflows, custom functions, bots, and integrations to simplify repetitive tasks.",
+     "b": "Offers Workflow Builder, custom workflow steps, and app-based automation."
+    },
+    {
+     "f": "AI Capabilities",
+     "a": "Uses Zia AI for chat summaries and other AI-powered productivity features.",
+     "b": "Offers Slack AI features, including conversation summaries, huddle notes, and AI-powered search capabilities, depending on the plan."
+    },
+    {
+     "f": "Bots & Customization",
+     "a": "Supports custom bots, commands, extensions, and developer tools for business-specific workflows.",
+     "b": "Supports Slack apps, bots, custom integrations, and workflow extensions."
+    },
+    {
+     "f": "Task Management",
+     "a": "Supports task-related collaboration through Zoho Projects and task management capabilities within Cliq.",
+     "b": "Offers task organization through Lists and integrations with external project management applications."
+    },
+    {
+     "f": "External Collaboration",
+     "a": "Supports external communication through shared channels and guest collaboration features on eligible plans.",
+     "b": "Supports Slack Connect for communicating with external organizations and business partners."
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "label": "Admin",
+   "rows": [
+    {
+     "f": "Notifications & Reminders",
+     "a": "Offers reminders, mentions, notifications, and custom notification preferences.",
+     "b": "Provides customizable notifications, mentions, reminders, and channel-specific notification settings."
+    },
+    {
+     "f": "Security & Administration",
+     "a": "Offers administrative controls, roles, permissions, audit history, and advanced security features depending on the plan.",
+     "b": "Provides administrative controls, access management, security features, and enterprise-level governance depending on the plan."
+    },
+    {
+     "f": "Remote Team Collaboration",
+     "a": "Supports remote work through online meetings, audio/video messages, and team coordination.",
+     "b": "Supports remote collaboration through channels, huddles, screen sharing, and third-party integrations."
+    }
+   ]
+  },
+  {
+   "id": "pricing",
+   "label": "Pricing & Fit",
+   "rows": [
+    {
+     "f": "Limitations",
+     "a": "Has a smaller third-party integration ecosystem compared to Slack. Some advanced features and customization options require higher-tier plans.",
+     "b": "Paid plans can become expensive as teams grow. Advanced AI, administration, and collaboration features require higher-tier subscriptions."
+    },
+    {
+     "f": "Pricing Structure",
+     "a": "Free: ₹0. Standard: ₹45/user/month (annual billing, minimum 5 users). Professional: ₹90/user/month. Enterprise: ₹180/user/month.",
+     "b": "Free: ₹0. Pro: $7.25/user/month (annual billing). Business+: $15/user/month (annual billing). Enterprise+: Custom pricing."
+    },
+    {
+     "f": "Free Plan – What You Get",
+     "a": "Unlimited one-to-one and group messaging, up to 100 participants per group, 10,000 searchable messages, 100 GB organisation-wide storage, audio/video meetings, screen sharing, and basic channels.",
+     "b": "90-day message history, up to 10 app integrations, one-to-one audio/video Huddles, screen sharing, one-to-one external messaging, and basic collaboration features."
+    },
+    {
+     "f": "Paid Plans – What You Get",
+     "a": "Unlimited searchable messages, larger group meetings, external channels, call recording, custom domain and email, advanced team management, task management, roles and permissions, AI chat summaries, and enterprise security features depending on the plan.",
+     "b": "Unlimited message history and app integrations, group Huddles, Workflow Builder, Lists, advanced collaboration, AI-powered summaries, advanced search, and enhanced security and administration depending on the plan."
+    },
+    {
+     "f": "Best Suited For",
+     "a": "Businesses looking for affordable communication software with strong Zoho ecosystem integration.",
+     "b": "Businesses requiring extensive third-party integrations, flexible collaboration, and advanced communication workflows."
+    }
+   ]
+  }
+ ],
+ "verdict": {
+  "open": "Both Zoho Cliq and Slack are capable team communication and collaboration platforms, but the right choice depends on what your business needs most.",
+  "a": "Zoho Cliq is a strong option for small and medium-sized businesses looking for affordable communication software, integrated business applications, and centralized workflow management. Its connection with Zoho CRM, Zoho Projects, and other Zoho products makes it particularly useful for organizations already operating within the Zoho ecosystem.",
+  "aTake": "Overall, if affordability and Zoho integration are your priorities, Zoho Cliq is worth considering.",
+  "b": "On the other hand, Slack is a better fit for businesses that prioritize extensive third-party integrations, flexible communication channels, and advanced collaboration workflows. Its large app ecosystem and automation capabilities make it suitable for technology companies, distributed teams, and enterprises using multiple productivity tools.",
+  "bTake": "However, if your business depends on a wide range of external applications and flexible integrations, Slack may be the better choice.",
+  "close": "Evaluate your team's requirements, existing software ecosystem, and long-term collaboration goals before making the final decision."
+ }
+};
+
+  tableRef = React.createRef();
+  headRef = React.createRef();
+
+  initials(n) { const w = String(n || '?').trim().split(/\s+/); return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 1)).toUpperCase(); }
+
+  componentDidUpdate() { this.syncTitle(); this.checkLogos(); }
+
+  checkLogos() {
+    this.logoSeen = this.logoSeen || {};
+    [this.props.toolALogo, this.props.toolBLogo].filter(Boolean).forEach(u => {
+      if (this.logoSeen[u]) return;
+      this.logoSeen[u] = true;
+      const im = new Image();
+      im.onload = () => this.setState(s => ({ logoOk: { ...(s.logoOk || {}), [u]: true } }));
+      im.onerror = () => this.setState(s => ({ logoOk: { ...(s.logoOk || {}), [u]: false } }));
+      im.src = u;
+    });
+  }
+
+  syncTitle() {
+    const p = this.props, c = this.content;
+    document.title = `${p.toolA || c.a.name} vs ${p.toolB || c.b.name}: Which ${p.category || 'Team Communication Tool'} Is Better for Your Business?`;
+  }
+
+  get navLinksData() {
+    const h = this.home;
+    return [
+      { label: 'Who We Are', href: h + '#founder' },
+      { label: 'What We Do', href: h + '#capabilities' },
+      { label: 'Case Studies', href: h + '#case-studies' },
+      { label: 'Learn With Us', href: './Contact.dc.html' },
+    ];
+  }
+
+  get megaMenus() {
+    const h = this.home;
+    return [
+      {
+        blurb: 'Led by Sankalp Suri, with direct senior involvement in strategy and results.',
+        columns: [{ title: 'About High Horse', items: [
+          { label: 'Company', href: './Company.dc.html' },
+          { label: 'Careers', href: './Careers.dc.html' },
+          { label: 'Partnership', href: './Partnership.dc.html' },
+        ] }],
+        cta: { label: 'About High Horse', href: './Company.dc.html' },
+      },
+      {
+        blurb: 'Everything we offer, across finding demand, capturing it, and building the systems that convert it.',
+        columns: [
+          { title: 'Search Intelligence', items: [
+            { label: 'SEO', href: './SEO Services.dc.html' },
+            { label: 'Content Marketing', href: './Content Marketing Services.dc.html' },
+            { label: 'AEO / GEO', href: './AEO GEO Services.dc.html' },
+            { label: 'Voice SEO', href: './Voice SEO Services.dc.html' },
+          ] },
+          { title: 'Performance Marketing', items: [
+            { label: 'Search Ads', href: '#what-we-do' },
+            { label: 'Shopping Ads', href: './Shopping Ads Services.dc.html' },
+            { label: 'PPC Ads', href: './PPC Services.dc.html' },
+            { label: 'ChatGPT Ads', href: './ChatGPT Ads Services.dc.html' },
+            { label: 'Retargeting', href: h + '#capabilities' },
+          ] },
+          { title: 'Experience & Systems', items: [
+            { label: 'UI/UX', href: './UI UX Services.dc.html' },
+            { label: 'Website Development', href: './Website Development Services.dc.html' },
+            { label: 'Marketplace Optimisation', href: './Marketplace Optimization Services.dc.html' },
+            { label: 'Workflow Automation', href: h + '#capabilities' },
+          ] },
+        ],
+        cta: { label: 'View Capabilities', href: h + '#capabilities' },
+      },
+      null,
+      {
+        blurb: 'Practical tools and writing for teams running their own search programmes.',
+        columns: [{ title: 'Resources', items: [
+          { label: 'Calculator', href: './Contact.dc.html' },
+          { label: 'Tutorials', href: './Contact.dc.html' },
+          { label: 'Guides', href: './Contact.dc.html' },
+          { label: 'Templates', href: './Contact.dc.html' },
+          { label: 'FAQ', href: './FAQ.dc.html' },
+          { label: 'Blog', href: './Contact.dc.html' },
+        ] }],
+        cta: { label: 'Talk to Us', href: './Contact.dc.html' },
+      },
+    ];
+  }
+
+  cmpVals(P, c, forced, vw) {
+    const ok = this.state.logoOk || {};
+    const mk = (base, name, logo) => ({ ...base, name, initial: this.initials(name), hasLogo: !!logo && ok[logo] === true,
+      logoStyle: logo ? `position:absolute;inset:0;background:#fff url("${logo}") center / 76% no-repeat;` : '' });
+    const A = mk(c.a, P.toolA || c.a.name, P.toolALogo);
+    const B = mk(c.b, P.toolB || c.b.name, P.toolBLogo);
+    const isMobile = forced || vw < 760;
+    const zebra = (P.rowStyle ?? 'Zebra') === 'Zebra';
+    const g = this.state.group;
+    const rows = [];
+    c.groups.forEach(gr => {
+      if (g !== 'all' && g !== gr.id) return;
+      rows.push({ isGroup: true, isRow: false, label: gr.label, countLabel: gr.rows.length + (gr.rows.length === 1 ? ' feature' : ' features') });
+      gr.rows.forEach((r, i) => {
+        const plans = r.f === c.pricingRow;
+        rows.push({ ...r, isGroup: false, isRow: true, hasPlans: plans, noPlans: !plans, aPlans: c.plans.a, bPlans: c.plans.b,
+          bg: plans ? '#F6F9FF' : (zebra && i % 2 ? '#FAFAF9' : '#FFFFFF'), cardBg: plans ? '#F6F9FF' : '#FFFFFF' });
+      });
+    });
+    const total = c.groups.reduce((n, gr) => n + gr.rows.length, 0);
+    const tabs = [{ id: 'all', label: 'All features', count: total }, ...c.groups.map(gr => ({ id: gr.id, label: gr.label, count: gr.rows.length }))].map(t => {
+      const on = t.id === g;
+      return { ...t, on: String(on), select: () => this.setState({ group: t.id }),
+        style: `display:inline-flex;align-items:center;gap:8px;flex-shrink:0;font:600 13.5px 'Montserrat',sans-serif;padding:10px 16px;border-radius:100px;border:1px solid ${on ? '#0A0A0C' : '#E4E4E4'};background:${on ? '#0A0A0C' : '#FFFFFF'};color:${on ? '#FFFFFF' : '#3D3D42'};cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s;`,
+        countStyle: `font:600 11px 'Montserrat',sans-serif;padding:2px 7px;border-radius:100px;background:${on ? 'rgba(255,255,255,0.18)' : '#F1F1EF'};color:${on ? '#FFFFFF' : '#6B6B70'};` };
+    });
+    const stuck = this.state.stuck;
+    return {
+      A, B, rows, tabs, isMobile, isDesktop: !isMobile,
+      flatRows: c.groups.flatMap(gr => gr.rows),
+      verdictText: [c.verdict.open, c.verdict.a, c.verdict.b, c.verdict.aTake, c.verdict.bTake, c.verdict.close].join(' '),
+      category: P.category || 'Team Communication Tool',
+      compareIntro: c.compareIntro, pricingNote: c.pricingNote, verdict: c.verdict,
+      tableRef: this.tableRef, headRef: this.headRef,
+      rootStyle: `font-family:'Poppins',sans-serif;color:#0A0A0C;background:#FFFFFF;overflow-x:clip;container-type:inline-size;${forced ? 'max-width:390px;margin:0 auto;box-shadow:0 0 0 1px #E4E4E4,0 30px 80px rgba(10,10,12,0.12);' : ''}`,
+      headStyle: `position:sticky;top:74px;z-index:6;display:grid;grid-template-columns:minmax(170px,0.7fr) minmax(0,1.5fr) minmax(0,1.5fr);background:#F4F4F2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #E4E4E4;transition:box-shadow .2s;${stuck ? 'box-shadow:0 10px 24px rgba(10,10,12,0.08);' : ''}`,
+      tabsBarStyle: isMobile
+        ? 'position:sticky;top:74px;z-index:6;background:#F7F7F6;margin:0 -16px 14px;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #EAEAE8'
+        : 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px',
+    };
+  }
+
+  renderVals() {
+    const P = this.props, c = this.content;
+    const forced = P.preview === 'Mobile (390)';
+    const vw = forced ? 390 : (this.state.vw ?? 1440);
+    const menus = this.megaMenus;
+    const pad = i => String(i + 1).padStart(2, '0');
+    return {
+      ...this.cmpVals(P, c, forced, vw),
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      activeMenuData: this.state.activeMenu !== null ? menus[this.state.activeMenu] : null,
+      clearActiveMenu: () => this.setState({ activeMenu: null }),
+      navLinks: this.navLinksData.map((l, i) => ({ ...l, onEnter: () => this.setState({ activeMenu: i }), onTap: (e) => { if (menus[i]) { e.preventDefault(); this.setState(s => ({ activeMenu: s.activeMenu === i ? null : i })); } } })),
+      footerNav: [
+        { label: 'How We Work', href: '#how-we-work' },
+        { label: 'Paid Search', href: this.home + '#capabilities' },
+        { label: 'Organic + AI Search', href: this.home + '#capabilities' },
+        { label: 'Case Studies', href: this.home + '#case-studies' },
+        { label: 'About', href: './Company.dc.html' },
+        { label: 'Contact', href: './Contact.dc.html' },
+      ],
+      wideNav: vw >= 880,
+      narrowNav: vw < 880,
+      showAudit: vw >= 1180,
+    };
+  }
+}
+</script>
+</body>
+</html>

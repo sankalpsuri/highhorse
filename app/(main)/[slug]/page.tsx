@@ -70,6 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
+  const slug_val = result.data.slug || slug
   const seo = result.data.seo
   const title = seo?.metaTitle || result.data.title || result.data.clientName
   const description = seo?.metaDescription || result.data.summary || ''
@@ -77,6 +78,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    alternates: { canonical: `${SITE_URL}/${slug_val}` },
     ...(seo?.noIndex && { robots: { index: false, follow: false } }),
   }
 }
@@ -115,11 +117,29 @@ export default async function SlugPage({ params }: Props) {
   if (!result) notFound()
 
   switch (result.type) {
-    case 'service':
-      if (slug === 'high-conversion-website-development-services') {
-        return <WebDevServicePage data={result.data} />
+    case 'service': {
+      const breadcrumb = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: result.data.title, item: `${SITE_URL}/${slug}` },
+        ],
       }
-      return <ServicePage data={result.data} />
+      const component = slug === 'high-conversion-website-development-services'
+        ? <WebDevServicePage data={result.data} />
+        : <ServicePage data={result.data} />
+      return (
+        <>
+          <Script
+            id="service-breadcrumb-jsonld"
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+          />
+          {component}
+        </>
+      )
+    }
     case 'serviceLocation': {
       const jsonLd = buildJsonLd(result.data)
       return (

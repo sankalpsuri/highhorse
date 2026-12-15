@@ -202,6 +202,81 @@ export interface Database {
         }
         Relationships: []
       }
+      location_leads: {
+        Row: {
+          id: string
+          created_at: string
+          service: string
+          location: string
+          page_slug: string
+          page_url: string | null
+          form_location: string | null
+          name: string
+          email: string
+          phone: string | null
+          website_url: string | null
+          message: string | null
+          referrer: string | null
+          utm_source: string | null
+          utm_medium: string | null
+          utm_campaign: string | null
+          utm_term: string | null
+          utm_content: string | null
+          user_agent: string | null
+          extra: Record<string, unknown>
+          status: string
+          notes: string | null
+        }
+        Insert: {
+          id?: string
+          created_at?: string
+          service: string
+          location: string
+          page_slug: string
+          page_url?: string | null
+          form_location?: string | null
+          name: string
+          email: string
+          phone?: string | null
+          website_url?: string | null
+          message?: string | null
+          referrer?: string | null
+          utm_source?: string | null
+          utm_medium?: string | null
+          utm_campaign?: string | null
+          utm_term?: string | null
+          utm_content?: string | null
+          user_agent?: string | null
+          extra?: Record<string, unknown>
+          status?: string
+          notes?: string | null
+        }
+        Update: {
+          id?: string
+          created_at?: string
+          service?: string
+          location?: string
+          page_slug?: string
+          page_url?: string | null
+          form_location?: string | null
+          name?: string
+          email?: string
+          phone?: string | null
+          website_url?: string | null
+          message?: string | null
+          referrer?: string | null
+          utm_source?: string | null
+          utm_medium?: string | null
+          utm_campaign?: string | null
+          utm_term?: string | null
+          utm_content?: string | null
+          user_agent?: string | null
+          extra?: Record<string, unknown>
+          status?: string
+          notes?: string | null
+        }
+        Relationships: []
+      }
       contact_submissions: {
         Row: {
           id: string

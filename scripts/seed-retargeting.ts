@@ -56,6 +56,7 @@ async function main() {
       slug: { _type: 'slug', current: 'setmi' },
       industry: 'B2B',
       summary: "Setmi's B2B Sales Boom: Powered by WhatsApp Retargeting Ads",
+      displayOrder: 5,
       featured: false,
     })
     setmiId = setmiDoc._id

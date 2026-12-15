@@ -22,6 +22,10 @@ export const blogPostSlugsQuery = groq`
   *[_type == "blogPost"]{ "slug": slug.current }
 `
 
+export const comparisonPageSlugsQuery = groq`
+  *[_type == "comparisonPage"]{ "slug": slug.current }
+`
+
 // ── Single-document queries ────────────────────────────────────
 
 export const servicePageQuery = groq`
@@ -125,6 +129,7 @@ export const servicePageQuery = groq`
         headingBordered,
         subtext,
         headerLayout,
+        background,
         containerStyle,
         columns,
         steps[]{ _key, stepTitle, stepDescription }
@@ -176,8 +181,10 @@ export const servicePageQuery = groq`
         items[]{ _key, tag, title, description, image{ ..., asset-> } }
       },
       _type == "techSliderSection" => {
+        eyebrow,
         heading,
         subtext,
+        headerLayout,
         logos[]{ _key, name, image{ ..., asset-> }, displayText, bgColor, textColor }
       },
       _type == "caseStudyCardsSection" => {
@@ -232,7 +239,7 @@ export const caseStudyQuery = groq`
     relatedServices[]->{ title, "slug": slug.current, summary },
     publishedAt,
     seo,
-    "otherCaseStudies": *[_type == "caseStudy" && slug.current != $slug] | order(publishedAt desc)[0...3]{
+    "otherCaseStudies": *[_type == "caseStudy" && slug.current != $slug] | order(coalesce(displayOrder, 9999) asc, publishedAt desc)[0...3]{
       _id,
       clientName,
       "slug": slug.current,
@@ -322,10 +329,41 @@ export const blogPostQuery = groq`
   }
 `
 
+export const comparisonPageQuery = groq`
+  *[_type == "comparisonPage" && slug.current == $slug][0]{
+    _id,
+    "slug": slug.current,
+    category,
+    toolAName,
+    toolALogo{ ..., asset-> },
+    toolAOverview,
+    toolATag,
+    toolBName,
+    toolBLogo{ ..., asset-> },
+    toolBOverview,
+    toolBTag,
+    bannerImage{ ..., asset-> },
+    bannerAlt,
+    tableIntroHeading,
+    tableIntroText,
+    tableRows[]{ _key, feature, toolAText, toolBText, groupLabel },
+    pricingNote,
+    conclusionHeading,
+    conclusionOpenText,
+    conclusionToolAText,
+    conclusionToolATake,
+    conclusionToolBText,
+    conclusionToolBTake,
+    conclusionCloseText,
+    imageAlts,
+    seo
+  }
+`
+
 // ── Listing queries ────────────────────────────────────────────
 
 export const caseStudiesListingQuery = groq`
-  *[_type == "caseStudy"] | order(publishedAt desc){
+  *[_type == "caseStudy"] | order(coalesce(displayOrder, 9999) asc, publishedAt desc){
     _id,
     clientName,
     "slug": slug.current,
@@ -376,7 +414,7 @@ export const allFaqsQuery = groq`
 // ── Homepage sections ─────────────────────────────────────────
 
 export const homeFeaturedCaseStudiesQuery = groq`
-  *[_type == "caseStudy" && featured == true] | order(publishedAt desc)[0...9]{
+  *[_type == "caseStudy" && featured == true] | order(coalesce(displayOrder, 9999) asc, publishedAt desc)[0...9]{
     _id,
     clientName,
     "slug": slug.current,

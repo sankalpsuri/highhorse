@@ -80,6 +80,13 @@ export default defineType({
       description: 'Show this case study in the homepage grid (max 9 shown).',
       initialValue: false,
     }),
+    defineField({
+      name: 'displayOrder',
+      title: 'Display order',
+      type: 'number',
+      description: 'Lower number shows first in listings. Leave empty to appear after ordered items.',
+      validation: (Rule) => Rule.integer().positive(),
+    }),
     defineField({name: 'publishedAt', title: 'Published at', type: 'datetime'}),
     defineField({
       name: 'proofImage',

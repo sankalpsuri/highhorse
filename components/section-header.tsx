@@ -39,10 +39,10 @@ export function SectionHeader({
           <div className="sh-inline-cta-left">
             {eyebrow && <div className="sh-eyebrow">{eyebrow}</div>}
             {heading}
+            {description && <div style={{ marginTop: 18 }}>{description}</div>}
           </div>
           {cta}
         </div>
-        {description && <div className="sh-desc">{description}</div>}
       </div>
     )
   }
