@@ -15,6 +15,7 @@ interface PortfolioShowcaseSectionProps {
   heading?: string
   subtext?: string
   headerLayout?: string
+  background?: string
   items?: PortfolioItem[]
 }
 
@@ -27,9 +28,10 @@ const sectionEyebrowStyle: React.CSSProperties = {
   color: '#1A6AFF',
 }
 
-export function PortfolioShowcaseSection({ eyebrow, heading, subtext, headerLayout, items }: PortfolioShowcaseSectionProps) {
+export function PortfolioShowcaseSection({ eyebrow, heading, subtext, headerLayout, background, items }: PortfolioShowcaseSectionProps) {
+  const isWhite = background === 'white'
   return (
-    <section style={{ background: '#F5F5F4', borderTop: '1px solid #E4E4E4', borderBottom: '1px solid #E4E4E4' }}>
+    <section style={{ background: isWhite ? '#FFFFFF' : '#F5F5F4', borderTop: isWhite ? 'none' : '1px solid #E4E4E4', borderBottom: isWhite ? 'none' : '1px solid #E4E4E4' }}>
       <div className="rsp-section">
         <SectionHeader
           layout={headerLayout === 'split' ? 'split' : 'stacked'}

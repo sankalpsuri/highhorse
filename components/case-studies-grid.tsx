@@ -24,6 +24,10 @@ const industryLabels: Record<string, string> = {
   'saas': 'SaaS',
 }
 
+function nbHyphen(text: string): string {
+  return text.replace(/([A-Za-z0-9])-([A-Za-z0-9])/g, '$1‑$2')
+}
+
 export async function CaseStudiesGrid() {
   const caseStudies = await sanityFetch<CaseStudyCard[]>(homeFeaturedCaseStudiesQuery)
 
@@ -62,7 +66,7 @@ export async function CaseStudiesGrid() {
                 </div>
               )}
               <div className={styles.caseName}>{cs.clientName}</div>
-              {cs.summary && <div className={styles.caseBlurb}>{cs.summary}</div>}
+              {cs.summary && <div className={styles.caseBlurb}>{nbHyphen(cs.summary)}</div>}
             </div>
           </>
         )

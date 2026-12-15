@@ -30,6 +30,10 @@ function toSlug(text: string): string {
     .replace(/^-|-$/g, '')
 }
 
+function nbHyphen(text: string): string {
+  return text.replace(/([A-Za-z0-9])-([A-Za-z0-9])/g, '$1‑$2')
+}
+
 function getBlockText(block: any): string {
   return (block.children || []).map((c: any) => c.text || '').join('')
 }
@@ -213,9 +217,10 @@ export function CaseStudyPage({ data }: CaseStudyPageProps) {
                   letterSpacing: '-0.02em',
                   color: '#111111',
                   maxWidth: 420,
+                  textWrap: 'balance',
                 }}
               >
-                {data.summary || data.clientName}
+                {nbHyphen(data.summary || data.clientName)}
               </h1>
             </div>
             <div
@@ -518,9 +523,10 @@ export function CaseStudyPage({ data }: CaseStudyPageProps) {
                             lineHeight: 1.35,
                             letterSpacing: '-0.02em',
                             marginBottom: 6,
+                            textWrap: 'balance',
                           }}
                         >
-                          {cs.summary || cs.clientName}
+                          {nbHyphen(cs.summary || cs.clientName)}
                         </h3>
                         <p
                           style={{

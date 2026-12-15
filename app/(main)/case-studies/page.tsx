@@ -23,6 +23,10 @@ interface CaseStudyListItem {
   results?: { value: string; label: string }[]
 }
 
+function nbHyphen(text: string): string {
+  return text.replace(/([A-Za-z0-9])-([A-Za-z0-9])/g, '$1‑$2')
+}
+
 export default async function CaseStudiesPage() {
   const caseStudies =
     await sanityFetch<CaseStudyListItem[]>(caseStudiesListingQuery)
@@ -87,9 +91,10 @@ export default async function CaseStudiesPage() {
                     letterSpacing: '-0.02em',
                     color: '#111111',
                     marginBottom: 12,
+                    textWrap: 'balance',
                   }}
                 >
-                  {cs.summary}
+                  {cs.summary ? nbHyphen(cs.summary) : cs.clientName}
                 </h3>
 
                 <span

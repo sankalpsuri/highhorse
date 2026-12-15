@@ -112,6 +112,7 @@ async function main() {
       heading: 'What We Do to Optimize Your Marketplace Performance',
       subtext: "We don't just improve listings—we build a complete marketplace strategy that increases visibility, attracts the right buyers, and drives consistent sales. Every element is optimized with a clear focus on performance and conversions.",
       style: 'icon-grid',
+      background: 'white',
       cards: [
         { _key: 'c1', svgPath: 'M4 5h16 M4 10h16 M4 15h10 M4 20h7', title: 'Product Listing Optimization', description: 'We optimize titles, descriptions, and backend keywords to improve search visibility, ensuring your products rank higher and reach the right audience.' },
         { _key: 'c2', svgPath: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z M20 20l-4.8-4.8', title: 'Keyword Research & Search Optimization', description: 'We identify high-performing keywords based on search trends and competition, helping your listings appear in relevant searches and attract qualified traffic.' },
@@ -220,6 +221,7 @@ async function main() {
       heading: 'eCommerce Categories We Scale with Marketplace Optimization',
       subtext: 'We optimize product listings across eCommerce categories, ensuring every product ranks better, attracts the right buyers, and converts consistently.',
       style: 'icon-grid',
+      background: 'white',
       cards: [
         { _key: 'cat1', svgPath: 'M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z', title: 'Fashion & Apparel', description: 'We optimize listings with strong visuals, clear descriptions, and keyword-rich titles to improve discoverability and increase conversions in competitive fashion categories.' },
         { _key: 'cat2', svgPath: 'M9 3h6v4H9z M8 7h8v14H8z M8 12h8', title: 'Beauty & Personal Care', description: 'We enhance product content, images, and positioning to build trust, highlight benefits, and drive higher engagement and repeat purchases.' },

@@ -9,6 +9,7 @@ export default defineType({
     defineField({name: 'heading', title: 'Heading', type: 'string'}),
     defineField({name: 'subtext', title: 'Subtext', type: 'text', rows: 3}),
     defineField({name: 'headerLayout', title: 'Header layout', type: 'string', options: {list: [{title: 'Stacked', value: 'stacked'}, {title: 'Split', value: 'split'}]}}),
+    defineField({name: 'background', title: 'Background', type: 'string', options: {list: [{title: 'Default', value: 'default'}, {title: 'White', value: 'white'}]}, initialValue: 'default'}),
     defineField({
       name: 'items',
       title: 'Portfolio items',

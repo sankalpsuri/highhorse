@@ -101,6 +101,7 @@ async function main() {
       subtext: "A poor UI/UX design doesn't just affect aesthetics—it directly impacts your revenue and growth. Here's what might be going wrong:",
       headerLayout: 'inline-cta',
       cardStyle: 'compact',
+      background: 'white',
       ctaText: "Let's Fix Your UI/UX",
       ctaLink: CONTACT,
       challenges: [
@@ -124,7 +125,6 @@ async function main() {
       subtext: 'We focus on building experiences that are not just visually appealing but strategically designed to perform.',
       style: 'icon-grid',
       headerLayout: 'split',
-      background: 'white',
       cards: [
         { _key: 'c1', title: 'User Research & Behavior Analysis', description: 'We study user behavior, preferences, and pain points to design experiences that align with expectations and improve engagement and conversions.', svgPath: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2.5 20c.6-3.4 3.3-5.5 6.5-5.5 M15.5 13a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M21 21l-3.4-3.4' },
         { _key: 'c2', title: 'Wireframing & Prototyping', description: 'We create structured wireframes and interactive prototypes to visualize user journeys, test usability, and ensure a smooth experience before development begins.', svgPath: 'M3 4h18v16H3z M3 9h18 M9 9v11 M12 13h6 M12 16h4' },
@@ -166,7 +166,6 @@ async function main() {
       subtext: 'Our process is built to understand users, eliminate friction, and design seamless experiences that improve usability, engagement, and overall conversions.',
       headerLayout: 'split',
       cardContainerStyle: 'unified',
-      background: 'white',
       cards: [
         { _key: 'p1', tag: 'Step 1', title: 'Understand Your Users', description: 'We deeply research user behavior, needs, and expectations to build meaningful, user-centered digital experiences.' },
         { _key: 'p2', tag: 'Step 2', title: 'Define the Experience Strategy', description: 'We map complete user journeys, identifying gaps and friction points to create smooth, conversion-focused experiences.' },
@@ -184,6 +183,7 @@ async function main() {
       heading: 'Where Ideas Turned Into High-Performing Experiences',
       subtext: "We've worked with brands across industries to transform their digital presence through UI/UX design. Our portfolio includes:",
       headerLayout: 'split',
+      background: 'white',
       items: portfolioItems,
     },
 
