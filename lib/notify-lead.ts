@@ -37,7 +37,7 @@ export interface LeadNotification {
   replyToEmail?: string
 }
 
-export async function notifyLead(data: LeadNotification): Promise<void> {
+export async function notifyLead(data: LeadNotification) {
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
     console.warn("[notify-lead] RESEND_API_KEY not set — skipping email")
@@ -100,8 +100,20 @@ export async function notifyLead(data: LeadNotification): Promise<void> {
     payload.replyTo = data.replyToEmail
   }
 
-  const { error } = await resend.emails.send(payload)
+  console.log("[notify-lead] Sending to:", recipients.join(", "))
+  console.log("[notify-lead] From:", payload.from)
+  console.log("[notify-lead] Subject:", payload.subject)
+
+  const { data: result, error } = await resend.emails.send(payload)
+
   if (error) {
-    console.error("[notify-lead] Resend error:", JSON.stringify(error))
+    console.error(
+      "[notify-lead] Resend error:",
+      JSON.stringify(error),
+    )
+    throw new Error(`Resend send failed: ${error.message}`)
   }
+
+  console.log("[notify-lead] Sent OK, id:", result?.id)
+  return result
 }

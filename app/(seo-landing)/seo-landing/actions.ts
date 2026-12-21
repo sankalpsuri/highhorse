@@ -1,6 +1,9 @@
 "use server"
 
+import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
+import { notifyLead } from "@/lib/notify-lead"
+import { isRateLimited } from "@/lib/rate-limit"
 import { CONTACT_EMAIL } from "@/lib/constants"
 
 interface SeoLandingFormPayload {
@@ -11,11 +14,20 @@ interface SeoLandingFormPayload {
   problem?: string
   want?: string
   formId: "hero" | "footer" | "popup"
+  honeypot?: string
 }
 
 export async function submitSeoLandingForm(
   data: SeoLandingFormPayload
 ): Promise<{ success: boolean; error?: string }> {
+  if (data.honeypot) return { success: true }
+
+  const h = await headers()
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
+  if (isRateLimited(`seo-landing:${ip}`)) {
+    return { success: false, error: "Too many submissions. Please wait a minute." }
+  }
+
   if (!data.name.trim() || !data.email.trim()) {
     return { success: false, error: "Name and email are required." }
   }
@@ -52,6 +64,24 @@ export async function submitSeoLandingForm(
         success: false,
         error: `Failed to save. Please email ${CONTACT_EMAIL} directly.`,
       }
+    }
+
+    try {
+      await notifyLead({
+        formName: `SEO Landing (${data.formId})`,
+        pageUrl: "/seo-landing",
+        replyToEmail: data.email.trim(),
+        fields: {
+          Name: data.name.trim(),
+          Email: data.email.trim(),
+          Phone: data.phone.trim() || undefined,
+          Website: data.website?.trim() || undefined,
+          Challenge: data.problem?.trim() || undefined,
+          Goal: data.want?.trim() || undefined,
+        },
+      })
+    } catch (err) {
+      console.error("[seo-landing] Email notification failed:", err instanceof Error ? err.message : String(err))
     }
 
     return { success: true }
