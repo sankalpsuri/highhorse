@@ -422,8 +422,9 @@ export function CardGridSection({ eyebrow, heading, subtext, subtextParagraphs, 
         </p>
       ) : undefined
 
-    const iconGridBg = background === 'white' ? '#FFFFFF' : '#F7F7F6'
-    const iconGridBorder = background === 'white' ? 'none' : '1px solid #EAEAE8'
+    const isWhiteIconGrid = background === 'white'
+    const iconGridBg = isWhiteIconGrid ? '#FFFFFF' : '#F7F7F6'
+    const iconGridBorder = isWhiteIconGrid ? 'none' : '1px solid #EAEAE8'
 
     return (
       <section style={{ background: iconGridBg, borderTop: iconGridBorder, borderBottom: iconGridBorder }}>
@@ -463,6 +464,7 @@ export function CardGridSection({ eyebrow, heading, subtext, subtextParagraphs, 
                     display: 'flex',
                     flexDirection: 'column' as const,
                     gap: 14,
+                    ...(isWhiteIconGrid ? { boxShadow: '0 2px 8px rgba(0,0,0,0.04)' } : {}),
                   }}
                 >
                   {(card.svgPath || card.icon?.asset) && (

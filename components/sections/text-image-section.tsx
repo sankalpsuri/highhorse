@@ -287,7 +287,7 @@ export function TextImageSection({ eyebrow, heading, headingBordered, bodyText, 
   )
 
   return (
-    <section style={{ background: '#F7F7F6', borderTop: '1px solid #EAEAE8', borderBottom: '1px solid #EAEAE8' }}>
+    <section style={{ background: sectionBg, borderTop: sectionBorder, borderBottom: sectionBorder }}>
       <div className="rsp-section" style={{
         display: 'flex',
         gap: 56,

@@ -49,6 +49,7 @@ async function main() {
     slug: { _type: 'slug', current: 'answer-engine-optimization-and-ai-search-optimization-services' },
     section: 'services',
     summary: 'AEO & GEO services for the next generation of search',
+    faqBackground: 'default',
     pageBuilder: [
       // 1. Hero Section
       {
@@ -122,6 +123,7 @@ async function main() {
       {
         _type: 'cardGridSection',
         _key: 'card-grid-2',
+        style: 'icon-grid',
         heading: 'Our AEO & GEO Services',
         subtext: 'Our AEO & GEO services are designed to position your brand where modern users search and discover — inside AI-driven answers and conversational results.',
         cards: [
@@ -161,6 +163,7 @@ async function main() {
       {
         _type: 'cardGridSection',
         _key: 'card-grid-3',
+        background: 'white',
         heading: 'Our Approach to AI Search Optimization',
         subtext: 'High Horse helps brands prepare their digital presence for AI-driven search ecosystems through a structured strategy.',
         cards: [

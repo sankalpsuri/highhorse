@@ -148,8 +148,7 @@ async function main() {
     eyebrow: 'What we do',
     heading: 'What Drives Voice Search Visibility',
     headerLayout: 'split',
-    style: 'clean',
-    background: 'white',
+    style: 'icon-grid',
     subtextParagraphs: [
       'Effective voice search optimization requires multiple elements working together.',
       'Our Voice SEO approach includes:',
@@ -208,6 +207,7 @@ async function main() {
     eyebrow: 'Why choose us',
     layout: 'split',
     splitStyle: 'numbered-card',
+    background: 'white',
     cardHeader: 'Our approach focuses on',
     heading: 'Why Choose High Horse',
     descriptionParagraphs: [
@@ -232,7 +232,6 @@ async function main() {
     eyebrow: 'How it fits together',
     heading: 'Key Components of Voice SEO',
     headerLayout: 'split',
-    background: 'white',
     cardContainerStyle: 'unified',
     subtextParagraphs: [
       'Effective voice search optimization requires multiple elements working together.',

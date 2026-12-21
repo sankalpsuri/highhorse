@@ -237,6 +237,7 @@ async function main() {
     {
       _type: 'textImageSection',
       _key: 'text-systems',
+      background: 'white',
       heading: 'High Horse Builds SEO Systems That Drive Real Results',
       bodyText: multiBlockText(
         'When it comes to organic marketing, High Horse specializes in building powerful SEO systems that help brands capture consistent search demand. Instead of relying on short-term tactics, we focus on strong technical SEO, structured content strategies, and authority-building methods that improve long-term visibility.',
@@ -260,8 +261,7 @@ async function main() {
       _key: 'card-services',
       heading: 'SEO Services Built for ranking top on google.',
       subtext: 'Results-driven SEO services designed to boost rankings, increase visibility, drive organic traffic, and help your business dominate Google search results.',
-      style: 'clean',
-      background: 'cream',
+      style: 'icon-grid',
       columns: 4,
       cards: [
         {
@@ -311,6 +311,7 @@ async function main() {
     {
       _type: 'statsSection',
       _key: 'stats-1',
+      background: 'white',
       heading: 'Why Delhi NCR Businesses Choose High Horse',
       bodyText: 'Businesses choose High Horse for our AI-driven SEO strategies, transparent execution, and measurable results. We understand local search behavior, competitive markets, and focus on driving qualified traffic, higher rankings, and consistent growth not just reports.',
       layout: 'split',

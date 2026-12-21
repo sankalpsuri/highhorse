@@ -242,7 +242,7 @@ async function main() {
     _type: 'cardGridSection',
     _key: key(),
     heading: 'Content Marketing Services Designed to Drive Traffic',
-    style: 'clean',
+    style: 'icon-grid',
     columns: 3,
     cards: [
       {
@@ -323,6 +323,7 @@ async function main() {
     _type: 'processStepsSection',
     _key: key(),
     heading: 'Our Process for Delivering Effective Content Marketing',
+    background: 'white',
     subtext: 'Our proven SEO process combines research, strategy, optimization, and continuous tracking to improve rankings, drive traffic, and maximize long-term growth.',
     columns: 2,
     steps: [
