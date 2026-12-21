@@ -1,9 +1,11 @@
 'use client'
 
 import { useState } from 'react'
+import { submitNewsletter } from './newsletter-action'
 
 export function NewsletterForm() {
   const [email, setEmail] = useState('')
+  const [honeypot, setHoneypot] = useState('')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [done, setDone] = useState(false)
@@ -19,11 +21,19 @@ export function NewsletterForm() {
 
     setSubmitting(true)
 
-    // TODO: wire up newsletter subscription endpoint (Supabase, Mailchimp, etc.)
-    // For now, simulate success after a short delay.
-    await new Promise((resolve) => setTimeout(resolve, 600))
-    setSubmitting(false)
-    setDone(true)
+    try {
+      const result = await submitNewsletter({ email, honeypot })
+      if (!result.success) {
+        setError(result.error || 'Something went wrong.')
+        setSubmitting(false)
+        return
+      }
+      setSubmitting(false)
+      setDone(true)
+    } catch {
+      setError('Could not reach the server. Please try again.')
+      setSubmitting(false)
+    }
   }
 
   if (done) {
@@ -51,6 +61,9 @@ export function NewsletterForm() {
         flexWrap: 'wrap',
       }}
     >
+      <div style={{ position: 'absolute', left: '-9999px', height: 0, overflow: 'hidden' }} aria-hidden="true">
+        <input type="text" name="address" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+      </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         <input
           type="email"

@@ -1,7 +1,10 @@
 "use server"
 
+import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { CONTACT_EMAIL } from "@/lib/constants"
+import { notifyLead } from "@/lib/notify-lead"
+import { isRateLimited } from "@/lib/rate-limit"
 
 interface ContactPayload {
   goals: string[]
@@ -16,11 +19,20 @@ interface ContactPayload {
   role: string
   email: string
   phone: string
+  honeypot?: string
 }
 
 export async function submitContactForm(
   data: ContactPayload
 ): Promise<{ success: boolean; error?: string }> {
+  if (data.honeypot) return { success: true }
+
+  const h = await headers()
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
+  if (isRateLimited(`contact:${ip}`)) {
+    return { success: false, error: "Too many submissions. Please wait a minute." }
+  }
+
   if (!data.name.trim() || !data.email.trim() || !data.company.trim()) {
     return { success: false, error: "Name, email, and company are required." }
   }
@@ -66,6 +78,30 @@ export async function submitContactForm(
         success: false,
         error: `Failed to save your submission. Please try again or email ${CONTACT_EMAIL}.`,
       }
+    }
+
+    try {
+      await notifyLead({
+        formName: "Contact Form",
+        pageUrl: "/contact-search-performance-marketing-agency",
+        replyToEmail: data.email.trim(),
+        fields: {
+          Name: data.name.trim(),
+          Email: data.email.trim(),
+          Phone: data.phone.trim() || undefined,
+          Company: data.company.trim(),
+          Website: data.website.trim() || undefined,
+          Offering: data.offering.trim() || undefined,
+          Region: data.region || undefined,
+          "Monthly Spend": data.spend || undefined,
+          Timeline: data.timeline || undefined,
+          Goals: data.goals.join(", "),
+          "Desired Outcome": data.outcome.trim() || undefined,
+          Role: data.role.trim() || undefined,
+        },
+      })
+    } catch (err) {
+      console.error("[contact] Email notification failed:", err instanceof Error ? err.message : String(err))
     }
 
     return { success: true }

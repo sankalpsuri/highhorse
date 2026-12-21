@@ -1,7 +1,10 @@
 "use server"
 
+import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { CONTACT_EMAIL } from "@/lib/constants"
+import { notifyLead } from "@/lib/notify-lead"
+import { isRateLimited } from "@/lib/rate-limit"
 
 interface LocationLeadPayload {
   name: string
@@ -9,11 +12,20 @@ interface LocationLeadPayload {
   phone: string
   website_url: string
   source: string
+  honeypot?: string
 }
 
 export async function submitLocationLead(
   data: LocationLeadPayload
 ): Promise<{ success: boolean; error?: string }> {
+  if (data.honeypot) return { success: true }
+
+  const h = await headers()
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
+  if (isRateLimited(`location:${ip}`)) {
+    return { success: false, error: "Too many submissions. Please wait a minute." }
+  }
+
   if (!data.name.trim() || !data.email.trim() || !data.phone.trim() || !data.website_url.trim()) {
     return { success: false, error: "All fields are required." }
   }
@@ -49,6 +61,23 @@ export async function submitLocationLead(
         success: false,
         error: `Failed to save. Please email ${CONTACT_EMAIL} directly.`,
       }
+    }
+
+    try {
+      await notifyLead({
+        formName: "Location Page Lead",
+        pageUrl: data.source,
+        replyToEmail: data.email.trim(),
+        fields: {
+          Name: data.name.trim(),
+          Email: data.email.trim(),
+          Phone: data.phone.trim(),
+          "Website URL": data.website_url.trim(),
+          Source: data.source,
+        },
+      })
+    } catch (err) {
+      console.error("[location-lead] Email notification failed:", err instanceof Error ? err.message : String(err))
     }
 
     return { success: true }

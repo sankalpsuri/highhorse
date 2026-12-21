@@ -134,6 +134,7 @@ export function CareersForm() {
 
     try {
       const fd = new FormData()
+      fd.append('hp_address', '')
       fd.append('name', s.name)
       fd.append('countryCode', s.countryCode)
       fd.append('phone', s.phone)

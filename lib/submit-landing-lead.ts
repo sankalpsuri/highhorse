@@ -1,9 +1,18 @@
 "use server"
 
+import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
+import { notifyLead } from "@/lib/notify-lead"
+import { isRateLimited } from "@/lib/rate-limit"
 
 const FRIENDLY_ERROR =
   "Something went wrong. Please try again or email contact@highhorse.in."
+
+const LANDING_LABELS: Record<string, string> = {
+  landing: "Landing Page",
+  "seo-landing": "SEO Landing Page",
+  "sem-landing": "SEM Landing Page",
+}
 
 export interface LandingLeadPayload {
   landing_page: "landing" | "seo-landing" | "sem-landing"
@@ -36,6 +45,12 @@ export async function submitLandingLead(
 ): Promise<LandingLeadResult> {
   if (data.honeypot) {
     return { success: true }
+  }
+
+  const h = await headers()
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
+  if (isRateLimited(`landing:${ip}`)) {
+    return { success: false, error: "Too many submissions. Please wait a minute." }
   }
 
   const fieldErrors: Record<string, string> = {}
@@ -111,6 +126,32 @@ export async function submitLandingLead(
         JSON.stringify(error)
       )
       return { success: false, error: FRIENDLY_ERROR }
+    }
+
+    try {
+      const formName = `${LANDING_LABELS[data.landing_page] || data.landing_page} (${data.form_location})`
+      await notifyLead({
+        formName,
+        pageUrl: data.page_url || `/${data.landing_page}`,
+        replyToEmail: email,
+        fields: {
+          Name: name,
+          Email: email,
+          Phone: phone || undefined,
+          Challenge: problem || undefined,
+          Message: message || undefined,
+          "Website URL": websiteUrl || undefined,
+        },
+        utm: {
+          utm_source: data.utm_source,
+          utm_medium: data.utm_medium,
+          utm_campaign: data.utm_campaign,
+          utm_term: data.utm_term,
+          utm_content: data.utm_content,
+        },
+      })
+    } catch (err) {
+      console.error("[landing-leads] Email notification failed:", err instanceof Error ? err.message : String(err))
     }
 
     return { success: true }

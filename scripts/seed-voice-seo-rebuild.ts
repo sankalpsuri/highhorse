@@ -62,6 +62,7 @@ async function main() {
   const s1_hero = {
     _type: 'heroSection',
     _key: key(),
+    heroBackground: 'white',
     eyebrowText: 'Voice SEO Services',
     eyebrowDotColor: 'orange',
     headline: 'Be the Answer When Customers Use Voice Search',

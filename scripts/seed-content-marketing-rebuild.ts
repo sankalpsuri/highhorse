@@ -59,6 +59,7 @@ async function main() {
   const s1_hero = {
     _type: 'heroSection',
     _key: key(),
+    heroBackground: 'white',
     badgeText: 'Certified Google Partner',
     badgeStyle: 'partner',
     headline: 'Looking For An Expert Content Marketing Agency?',

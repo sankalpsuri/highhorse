@@ -40,6 +40,7 @@ interface FormState {
   email: string
   phone: string
   emailError: boolean
+  honeypot: string
   submitError: string
   submitting: boolean
   done: boolean
@@ -59,6 +60,7 @@ const initial: FormState = {
   role: '',
   email: '',
   phone: '',
+  honeypot: '',
   emailError: false,
   submitError: '',
   submitting: false,
@@ -113,6 +115,7 @@ export function ContactForm() {
           role: s.role,
           email: s.email,
           phone: s.phone,
+          honeypot: s.honeypot,
         })
         if (!result.success) {
           setS((prev) => ({
@@ -204,6 +207,10 @@ export function ContactForm() {
             </div>
 
             <div className={styles.formBody}>
+              {/* Honeypot */}
+              <div style={{ position: 'absolute', left: '-9999px', height: 0, overflow: 'hidden' }} aria-hidden="true">
+                <input type="text" name="address" tabIndex={-1} autoComplete="off" value={s.honeypot} onChange={(e) => set('honeypot', e.target.value)} />
+              </div>
               {/* ── Step Header ──────────────────────────── */}
               {!s.done && (
                 <div>

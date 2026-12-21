@@ -200,8 +200,11 @@ export function StatsSection({ eyebrow, heading, bodyText, layout, theme, backgr
     )
   }
 
+  const defaultBg = background === 'white' ? '#FFFFFF' : '#F5F5F4'
+  const defaultBorder = background === 'white' ? 'none' : '1px solid #E4E4E4'
+
   return (
-    <section style={{ background: '#F5F5F4', borderTop: '1px solid #E4E4E4', borderBottom: '1px solid #E4E4E4' }}>
+    <section style={{ background: defaultBg, borderTop: defaultBorder, borderBottom: defaultBorder }}>
       <div className="rsp-section">
         {warningText ? (
           <SectionHeader

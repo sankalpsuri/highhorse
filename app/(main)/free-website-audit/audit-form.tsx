@@ -51,6 +51,7 @@ function AuditModal({
 }) {
   const [email, setEmail] = useState('')
   const [websiteUrl, setWebsiteUrl] = useState(initialUrl)
+  const [honeypot, setHoneypot] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)
@@ -92,6 +93,7 @@ function AuditModal({
       const result = await submitAuditRequest({
         email,
         websiteUrl,
+        honeypot,
       })
       if (!result.success) {
         setError(result.error || 'Something went wrong. Please try again.')
@@ -146,6 +148,9 @@ function AuditModal({
             </p>
 
             <form onSubmit={handleSubmit} className={styles.modalForm}>
+              <div style={{ position: 'absolute', left: '-9999px', height: 0, overflow: 'hidden' }} aria-hidden="true">
+                <input type="text" name="address" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+              </div>
               <div className={styles.fieldGroup}>
                 <label className={styles.label}>
                   Email <span className={styles.required}>*</span>

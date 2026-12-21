@@ -1,7 +1,10 @@
 "use server"
 
+import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { CONTACT_EMAIL } from "@/lib/constants"
+import { notifyLead } from "@/lib/notify-lead"
+import { isRateLimited } from "@/lib/rate-limit"
 
 const ACCEPTED_EXTENSIONS = [".pdf", ".doc", ".docx"]
 const ACCEPTED_MIME_TYPES = [
@@ -14,6 +17,15 @@ const MAX_FILE_SIZE = 10 * 1024 * 1024 // 10 MB
 export async function submitCareerApplication(
   formData: FormData
 ): Promise<{ success: boolean; error?: string }> {
+  const honeypot = (formData.get("hp_address") as string)?.trim()
+  if (honeypot) return { success: true }
+
+  const h = await headers()
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
+  if (isRateLimited(`careers:${ip}`)) {
+    return { success: false, error: "Too many submissions. Please wait a minute." }
+  }
+
   const name = (formData.get("name") as string)?.trim()
   const countryCode = formData.get("countryCode") as string
   const phone = (formData.get("phone") as string)?.trim()
@@ -95,6 +107,24 @@ export async function submitCareerApplication(
         success: false,
         error: `Failed to save application. Please try again or email ${CONTACT_EMAIL}.`,
       }
+    }
+
+    try {
+      await notifyLead({
+        formName: "Career Application",
+        pageUrl: "/performance-marketing-agency-careers",
+        fields: {
+          Name: name,
+          Phone: `${countryCode} ${phone}`,
+          "Employment Type": employmentType,
+          Experience: experience,
+          "Job Role": jobRole,
+          "Unique Value": uniqueValue || undefined,
+          Resume: resume.name,
+        },
+      })
+    } catch (err) {
+      console.error("[careers] Email notification failed:", err instanceof Error ? err.message : String(err))
     }
 
     return { success: true }

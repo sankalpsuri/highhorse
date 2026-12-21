@@ -49,6 +49,7 @@ async function main() {
     {
       _type: 'heroSection',
       _key: 'hero01',
+      heroBackground: 'white',
       badgeText: 'Certified Google Partner',
       headline: 'Search Ads That Bring Customers When They Are Ready To Buy',
       subheadline: 'Reach people actively searching for your products or services. Our search ads campaigns focus on high-intent keywords, smart bidding, and measurable growth.',
@@ -191,6 +192,7 @@ async function main() {
       heading: 'See Our Journey Through Numbers',
       bodyText: '[TO BE VALIDATED] TODO: content team to write intro paragraph',
       layout: 'scattered',
+      background: 'white',
       stats: [
         { _key: 'st1', value: '120+', label: 'Search Ads Campaigns Managed Successfully' },
         { _key: 'st2', value: '38%', label: 'Increase in Qualified Leads' },
@@ -206,6 +208,7 @@ async function main() {
     {
       _type: 'cardGridSection',
       _key: 'cards02',
+      style: 'icon-grid',
       heading: 'Turn High-Intent Searches Into Real Business Opportunities',
       subtext: '[TO BE VALIDATED] TODO: content team to write subtext',
       background: 'cream',

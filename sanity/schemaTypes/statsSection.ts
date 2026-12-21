@@ -29,7 +29,7 @@ export default defineType({
       type: 'string',
       options: {list: [{title: 'Default (gray)', value: 'default'}, {title: 'White', value: 'white'}]},
       initialValue: 'default',
-      description: 'Section background color. Only applies to split layout.',
+      description: 'Section background color.',
     }),
     defineField({name: 'warningText', title: 'Warning text', type: 'string', description: 'Amber warning banner shown beside the heading (e.g. placeholder disclaimer).'}),
     defineField({

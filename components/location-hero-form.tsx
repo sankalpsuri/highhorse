@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useState, useTransition, useRef } from 'react'
 import { submitLocationLead } from '@/app/(main)/actions/submit-location-lead'
 
 interface LocationHeroFormProps {
@@ -32,6 +32,7 @@ export function LocationHeroForm({ buttonText = 'Book a Strategy Call', source }
   const [isPending, startTransition] = useTransition()
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const hpRef = useRef('')
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -46,6 +47,7 @@ export function LocationHeroForm({ buttonText = 'Book a Strategy Call', source }
         phone: fd.get('phone') as string,
         website_url: fd.get('website_url') as string,
         source,
+        honeypot: hpRef.current,
       })
       if (result.success) {
         setSubmitted(true)
@@ -96,6 +98,9 @@ export function LocationHeroForm({ buttonText = 'Book a Strategy Call', source }
         boxShadow: '0 40px 80px rgba(0,0,0,0.45)',
       }}
     >
+      <div style={{ position: 'absolute', left: '-9999px', height: 0, overflow: 'hidden' }} aria-hidden="true">
+        <input type="text" name="address" tabIndex={-1} autoComplete="off" onChange={(e) => { hpRef.current = e.target.value }} />
+      </div>
       <label style={labelStyle}>
         <span>Name <span style={{ color: '#E5484D' }}>*</span></span>
         <input name="name" type="text" required autoComplete="name" style={inputStyle} />

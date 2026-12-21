@@ -139,6 +139,7 @@ async function main() {
     {
       _type: 'heroSection',
       _key: 'hero-1',
+      heroBackground: 'white',
       headline: 'SEO Experts Helping Businesses SEO, AI Search, and Voice Optimization',
       subheadline: 'Search is evolving beyond traditional rankings. Our SEO strategies position your business across search engines, AI-generated answers, and voice queries to capture customers at every stage of discovery.',
       ctaText: 'Book a Strategy Call',
