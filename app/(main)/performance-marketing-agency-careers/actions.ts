@@ -1,5 +1,6 @@
 "use server"
 
+import { after } from "next/server"
 import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { CONTACT_EMAIL } from "@/lib/constants"
@@ -18,11 +19,15 @@ export async function submitCareerApplication(
   formData: FormData
 ): Promise<{ success: boolean; error?: string }> {
   const honeypot = (formData.get("hp_address") as string)?.trim()
-  if (honeypot) return { success: true }
+  if (honeypot) {
+    console.log("[careers] skip: honeypot filled")
+    return { success: true }
+  }
 
   const h = await headers()
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
   if (isRateLimited(`careers:${ip}`)) {
+    console.log("[careers] skip: rate-limited", ip)
     return { success: false, error: "Too many submissions. Please wait a minute." }
   }
 
@@ -36,15 +41,18 @@ export async function submitCareerApplication(
   const uniqueValue = (formData.get("uniqueValue") as string)?.trim()
 
   if (!name || !phone || !employmentType || !experience || !jobRole) {
+    console.log("[careers] skip: missing required fields")
     return { success: false, error: "Please fill in all required fields." }
   }
 
   if (!resume || resume.size === 0) {
+    console.log("[careers] skip: no resume attached")
     return { success: false, error: "Please attach your resume." }
   }
 
   const ext = "." + resume.name.split(".").pop()?.toLowerCase()
   if (!ACCEPTED_EXTENSIONS.includes(ext) && !ACCEPTED_MIME_TYPES.includes(resume.type)) {
+    console.log("[careers] skip: invalid file type", resume.type)
     return {
       success: false,
       error: "Only PDF and Word files (.pdf, .doc, .docx) are accepted.",
@@ -52,8 +60,29 @@ export async function submitCareerApplication(
   }
 
   if (resume.size > MAX_FILE_SIZE) {
+    console.log("[careers] skip: file too large", resume.size)
     return { success: false, error: "Resume file must be under 10 MB." }
   }
+
+  after(async () => {
+    try {
+      await notifyLead({
+        formName: "Career Application",
+        pageUrl: "/performance-marketing-agency-careers",
+        fields: {
+          Name: name,
+          Phone: `${countryCode} ${phone}`,
+          "Employment Type": employmentType,
+          Experience: experience,
+          "Job Role": jobRole,
+          "Unique Value": uniqueValue || undefined,
+          Resume: resume.name,
+        },
+      })
+    } catch (err) {
+      console.error("[careers] Email notification failed:", err instanceof Error ? err.message : String(err))
+    }
+  })
 
   let supabase
   try {
@@ -107,24 +136,6 @@ export async function submitCareerApplication(
         success: false,
         error: `Failed to save application. Please try again or email ${CONTACT_EMAIL}.`,
       }
-    }
-
-    try {
-      await notifyLead({
-        formName: "Career Application",
-        pageUrl: "/performance-marketing-agency-careers",
-        fields: {
-          Name: name,
-          Phone: `${countryCode} ${phone}`,
-          "Employment Type": employmentType,
-          Experience: experience,
-          "Job Role": jobRole,
-          "Unique Value": uniqueValue || undefined,
-          Resume: resume.name,
-        },
-      })
-    } catch (err) {
-      console.error("[careers] Email notification failed:", err instanceof Error ? err.message : String(err))
     }
 
     return { success: true }

@@ -1,5 +1,6 @@
 "use server"
 
+import { after } from "next/server"
 import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { notifyLead } from "@/lib/notify-lead"
@@ -9,18 +10,39 @@ export async function submitNewsletter(data: {
   email: string
   honeypot?: string
 }): Promise<{ success: boolean; error?: string }> {
-  if (data.honeypot) return { success: true }
+  if (data.honeypot) {
+    console.log("[newsletter] skip: honeypot filled")
+    return { success: true }
+  }
 
   const h = await headers()
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
   if (isRateLimited(`newsletter:${ip}`)) {
+    console.log("[newsletter] skip: rate-limited", ip)
     return { success: false, error: "Too many requests. Please wait a minute." }
   }
 
   const email = (data.email || "").trim()
   if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    console.log("[newsletter] skip: invalid email")
     return { success: false, error: "Please enter a valid email address." }
   }
+
+  after(async () => {
+    try {
+      await notifyLead({
+        formName: "Newsletter Subscription",
+        pageUrl: "/case-studies",
+        replyToEmail: email,
+        fields: { Email: email },
+      })
+    } catch (err) {
+      console.error(
+        "[newsletter] Email notification failed:",
+        err instanceof Error ? err.message : String(err)
+      )
+    }
+  })
 
   let supabase
   try {
@@ -39,20 +61,6 @@ export async function submitNewsletter(data: {
     if (error) {
       console.error("[newsletter] Supabase upsert error:", JSON.stringify(error))
       return { success: false, error: "Failed to subscribe. Please try again." }
-    }
-
-    try {
-      await notifyLead({
-        formName: "Newsletter Subscription",
-        pageUrl: "/case-studies",
-        replyToEmail: email,
-        fields: { Email: email },
-      })
-    } catch (err) {
-      console.error(
-        "[newsletter] Email notification failed:",
-        err instanceof Error ? err.message : String(err)
-      )
     }
 
     return { success: true }

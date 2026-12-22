@@ -1,5 +1,6 @@
 "use server"
 
+import { after } from "next/server"
 import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { notifyLead } from "@/lib/notify-lead"
@@ -20,21 +21,47 @@ interface SeoLandingFormPayload {
 export async function submitSeoLandingForm(
   data: SeoLandingFormPayload
 ): Promise<{ success: boolean; error?: string }> {
-  if (data.honeypot) return { success: true }
+  if (data.honeypot) {
+    console.log("[seo-landing] skip: honeypot filled")
+    return { success: true }
+  }
 
   const h = await headers()
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
   if (isRateLimited(`seo-landing:${ip}`)) {
+    console.log("[seo-landing] skip: rate-limited", ip)
     return { success: false, error: "Too many submissions. Please wait a minute." }
   }
 
   if (!data.name.trim() || !data.email.trim()) {
+    console.log("[seo-landing] skip: missing required fields")
     return { success: false, error: "Name and email are required." }
   }
 
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email.trim())) {
+    console.log("[seo-landing] skip: invalid email")
     return { success: false, error: "Please enter a valid email address." }
   }
+
+  after(async () => {
+    try {
+      await notifyLead({
+        formName: `SEO Landing (${data.formId})`,
+        pageUrl: "/seo-landing",
+        replyToEmail: data.email.trim(),
+        fields: {
+          Name: data.name.trim(),
+          Email: data.email.trim(),
+          Phone: data.phone.trim() || undefined,
+          Website: data.website?.trim() || undefined,
+          Challenge: data.problem?.trim() || undefined,
+          Goal: data.want?.trim() || undefined,
+        },
+      })
+    } catch (err) {
+      console.error("[seo-landing] Email notification failed:", err instanceof Error ? err.message : String(err))
+    }
+  })
 
   let supabase
   try {
@@ -64,24 +91,6 @@ export async function submitSeoLandingForm(
         success: false,
         error: `Failed to save. Please email ${CONTACT_EMAIL} directly.`,
       }
-    }
-
-    try {
-      await notifyLead({
-        formName: `SEO Landing (${data.formId})`,
-        pageUrl: "/seo-landing",
-        replyToEmail: data.email.trim(),
-        fields: {
-          Name: data.name.trim(),
-          Email: data.email.trim(),
-          Phone: data.phone.trim() || undefined,
-          Website: data.website?.trim() || undefined,
-          Challenge: data.problem?.trim() || undefined,
-          Goal: data.want?.trim() || undefined,
-        },
-      })
-    } catch (err) {
-      console.error("[seo-landing] Email notification failed:", err instanceof Error ? err.message : String(err))
     }
 
     return { success: true }

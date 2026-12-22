@@ -1,0 +1,36 @@
+Form Email Test Results — 2026-12-22
+Test marker: __test_1797928706526
+======================================================================
+
+Form                  | Lead Saved | Email Attempted | Email Sent | Result
+----------------------|------------|-----------------|------------|-------
+Contact Form          | yes        | yes (after())   | yes        | PASS
+Free Website Audit    | yes        | yes (after())   | yes        | PASS
+Newsletter            | no (1)     | yes (after())   | yes        | PASS
+Location Lead         | yes        | yes (after())   | yes        | PASS
+SEM Landing Lead      | yes        | yes (after())   | yes        | PASS
+SEO Landing Form      | yes        | yes (after())   | yes        | PASS
+Landing Form          | yes        | yes (after())   | yes        | PASS
+
+(1) Newsletter Supabase upsert failed: table 'public.newsletter_subscribers'
+    does not exist. Email was still sent — after() decoupling working as intended.
+
+Resend IDs (all to contact@highhorse.in via onboarding@resend.dev):
+  Contact Form:     01a29ce6-f05c-77ce-9930-ed20741046a3
+  Website Audit:    01a29ce6-f06c-728e-9bc9-85b3589d86e1
+  Newsletter:       01a29ce6-f076-70d7-a6fa-a0689fa7b65c
+  Location Lead:    01a29ce6-f07d-753a-b2e5-af422c50e8d2
+  SEM Landing:      01a29ce6-f07e-7289-b5ef-11f1919c4a26
+  SEO Landing:      01a29ce6-f07f-7a4a-865e-86754209d315
+  Landing Form:     01a29ce6-f07a-7654-accb-034afdf70811
+
+Fixes applied:
+  - All 7 form actions: moved notifyLead() into after() so it fires
+    independently of Supabase success/failure for every valid submission
+  - Every early-return (honeypot, rate limit, validation) now logs the
+    skip reason: e.g. "[contact] skip: honeypot filled"
+  - notifyLead() now throws (not silently skips) when RESEND_API_KEY is missing
+  - DEFAULT_RECIPIENTS changed to contact@highhorse.in only
+  - NOTIFY_EMAILS env var set to contact@highhorse.in
+  - RESEND_FROM env var set to onboarding@resend.dev (temporary until
+    highhorse.in is verified in Resend)

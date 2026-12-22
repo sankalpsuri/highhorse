@@ -1,5 +1,6 @@
 "use server"
 
+import { after } from "next/server"
 import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { notifyLead } from "@/lib/notify-lead"
@@ -44,12 +45,14 @@ export async function submitLandingLead(
   data: LandingLeadPayload
 ): Promise<LandingLeadResult> {
   if (data.honeypot) {
+    console.log("[landing-leads] skip: honeypot filled")
     return { success: true }
   }
 
   const h = await headers()
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
   if (isRateLimited(`landing:${ip}`)) {
+    console.log("[landing-leads] skip: rate-limited", ip)
     return { success: false, error: "Too many submissions. Please wait a minute." }
   }
 
@@ -86,8 +89,37 @@ export async function submitLandingLead(
     fieldErrors.website_url = "URL is too long (max 500)."
 
   if (Object.keys(fieldErrors).length > 0) {
+    console.log("[landing-leads] skip: validation errors", Object.keys(fieldErrors).join(", "))
     return { success: false, fieldErrors }
   }
+
+  after(async () => {
+    try {
+      const formName = `${LANDING_LABELS[data.landing_page] || data.landing_page} (${data.form_location})`
+      await notifyLead({
+        formName,
+        pageUrl: data.page_url || `/${data.landing_page}`,
+        replyToEmail: email,
+        fields: {
+          Name: name,
+          Email: email,
+          Phone: phone || undefined,
+          Challenge: problem || undefined,
+          Message: message || undefined,
+          "Website URL": websiteUrl || undefined,
+        },
+        utm: {
+          utm_source: data.utm_source,
+          utm_medium: data.utm_medium,
+          utm_campaign: data.utm_campaign,
+          utm_term: data.utm_term,
+          utm_content: data.utm_content,
+        },
+      })
+    } catch (err) {
+      console.error("[landing-leads] Email notification failed:", err instanceof Error ? err.message : String(err))
+    }
+  })
 
   let supabase
   try {
@@ -126,32 +158,6 @@ export async function submitLandingLead(
         JSON.stringify(error)
       )
       return { success: false, error: FRIENDLY_ERROR }
-    }
-
-    try {
-      const formName = `${LANDING_LABELS[data.landing_page] || data.landing_page} (${data.form_location})`
-      await notifyLead({
-        formName,
-        pageUrl: data.page_url || `/${data.landing_page}`,
-        replyToEmail: email,
-        fields: {
-          Name: name,
-          Email: email,
-          Phone: phone || undefined,
-          Challenge: problem || undefined,
-          Message: message || undefined,
-          "Website URL": websiteUrl || undefined,
-        },
-        utm: {
-          utm_source: data.utm_source,
-          utm_medium: data.utm_medium,
-          utm_campaign: data.utm_campaign,
-          utm_term: data.utm_term,
-          utm_content: data.utm_content,
-        },
-      })
-    } catch (err) {
-      console.error("[landing-leads] Email notification failed:", err instanceof Error ? err.message : String(err))
     }
 
     return { success: true }

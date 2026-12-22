@@ -1,5 +1,6 @@
 "use server"
 
+import { after } from "next/server"
 import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { notifyLead } from "@/lib/notify-lead"
@@ -19,21 +20,46 @@ interface LandingFormPayload {
 export async function submitLandingForm(
   data: LandingFormPayload
 ): Promise<{ success: boolean; error?: string }> {
-  if (data.honeypot) return { success: true }
+  if (data.honeypot) {
+    console.log("[landing] skip: honeypot filled")
+    return { success: true }
+  }
 
   const h = await headers()
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
   if (isRateLimited(`landing:${ip}`)) {
+    console.log("[landing] skip: rate-limited", ip)
     return { success: false, error: "Too many submissions. Please wait a minute." }
   }
 
   if (!data.name.trim() || !data.email.trim()) {
+    console.log("[landing] skip: missing required fields")
     return { success: false, error: "Name and email are required." }
   }
 
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email.trim())) {
+    console.log("[landing] skip: invalid email")
     return { success: false, error: "Please enter a valid email address." }
   }
+
+  after(async () => {
+    try {
+      await notifyLead({
+        formName: `Landing Page (${data.source})`,
+        pageUrl: "/landing",
+        replyToEmail: data.email.trim(),
+        fields: {
+          Name: data.name.trim(),
+          Email: data.email.trim(),
+          Phone: data.phone.trim() || undefined,
+          Challenge: data.problem.trim() || undefined,
+          Goal: data.want.trim() || undefined,
+        },
+      })
+    } catch (err) {
+      console.error("[landing] Email notification failed:", err instanceof Error ? err.message : String(err))
+    }
+  })
 
   let supabase
   try {
@@ -63,23 +89,6 @@ export async function submitLandingForm(
         success: false,
         error: `Failed to save. Please email ${CONTACT_EMAIL} directly.`,
       }
-    }
-
-    try {
-      await notifyLead({
-        formName: `Landing Page (${data.source})`,
-        pageUrl: "/landing",
-        replyToEmail: data.email.trim(),
-        fields: {
-          Name: data.name.trim(),
-          Email: data.email.trim(),
-          Phone: data.phone.trim() || undefined,
-          Challenge: data.problem.trim() || undefined,
-          Goal: data.want.trim() || undefined,
-        },
-      })
-    } catch (err) {
-      console.error("[landing] Email notification failed:", err instanceof Error ? err.message : String(err))
     }
 
     return { success: true }

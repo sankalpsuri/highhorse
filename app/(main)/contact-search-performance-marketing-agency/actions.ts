@@ -1,5 +1,6 @@
 "use server"
 
+import { after } from "next/server"
 import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { CONTACT_EMAIL } from "@/lib/constants"
@@ -25,25 +26,58 @@ interface ContactPayload {
 export async function submitContactForm(
   data: ContactPayload
 ): Promise<{ success: boolean; error?: string }> {
-  if (data.honeypot) return { success: true }
+  if (data.honeypot) {
+    console.log("[contact] skip: honeypot filled")
+    return { success: true }
+  }
 
   const h = await headers()
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
   if (isRateLimited(`contact:${ip}`)) {
+    console.log("[contact] skip: rate-limited", ip)
     return { success: false, error: "Too many submissions. Please wait a minute." }
   }
 
   if (!data.name.trim() || !data.email.trim() || !data.company.trim()) {
+    console.log("[contact] skip: missing required fields")
     return { success: false, error: "Name, email, and company are required." }
   }
 
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email.trim())) {
+    console.log("[contact] skip: invalid email")
     return { success: false, error: "Please enter a valid email address." }
   }
 
   if (data.goals.length === 0) {
+    console.log("[contact] skip: no goals selected")
     return { success: false, error: "Please select at least one goal." }
   }
+
+  after(async () => {
+    try {
+      await notifyLead({
+        formName: "Contact Form",
+        pageUrl: "/contact-search-performance-marketing-agency",
+        replyToEmail: data.email.trim(),
+        fields: {
+          Name: data.name.trim(),
+          Email: data.email.trim(),
+          Phone: data.phone.trim() || undefined,
+          Company: data.company.trim(),
+          Website: data.website.trim() || undefined,
+          Offering: data.offering.trim() || undefined,
+          Region: data.region || undefined,
+          "Monthly Spend": data.spend || undefined,
+          Timeline: data.timeline || undefined,
+          Goals: data.goals.join(", "),
+          "Desired Outcome": data.outcome.trim() || undefined,
+          Role: data.role.trim() || undefined,
+        },
+      })
+    } catch (err) {
+      console.error("[contact] Email notification failed:", err instanceof Error ? err.message : String(err))
+    }
+  })
 
   let supabase
   try {
@@ -78,30 +112,6 @@ export async function submitContactForm(
         success: false,
         error: `Failed to save your submission. Please try again or email ${CONTACT_EMAIL}.`,
       }
-    }
-
-    try {
-      await notifyLead({
-        formName: "Contact Form",
-        pageUrl: "/contact-search-performance-marketing-agency",
-        replyToEmail: data.email.trim(),
-        fields: {
-          Name: data.name.trim(),
-          Email: data.email.trim(),
-          Phone: data.phone.trim() || undefined,
-          Company: data.company.trim(),
-          Website: data.website.trim() || undefined,
-          Offering: data.offering.trim() || undefined,
-          Region: data.region || undefined,
-          "Monthly Spend": data.spend || undefined,
-          Timeline: data.timeline || undefined,
-          Goals: data.goals.join(", "),
-          "Desired Outcome": data.outcome.trim() || undefined,
-          Role: data.role.trim() || undefined,
-        },
-      })
-    } catch (err) {
-      console.error("[contact] Email notification failed:", err instanceof Error ? err.message : String(err))
     }
 
     return { success: true }
