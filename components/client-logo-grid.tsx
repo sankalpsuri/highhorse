@@ -22,7 +22,7 @@ const caseStudies: CaseStudy[] = [
   { name: '5 Minutes to Delhi', sector: 'E-commerce · Ready Meals', blurb: 'Seamless digital transformation across web and marketplace.', image: '/assets/Home 5 min.jpg' },
   { name: 'Antharaaah Nature Stay', sector: 'Hospitality', blurb: 'SEO-optimised websites to seamless booking funnels that drive conversions.', image: '/assets/Home Antharaaah.jpg', href: '/antharaah-naturestay-building-a-digital-hospitality-ecosystem-for-an-offbeat-himalayan-resort' },
   { name: 'Gurukul', sector: 'Education · Play School', blurb: "Building Gurukul's digital presence with SEO and clear brand storytelling.", image: '/assets/Home Gurkul.jpg' },
-  { name: 'Party Rack India', sector: 'E-commerce · D2C Party Supplies', blurb: 'Building a scalable D2C e-commerce and marketplace growth system.', image: '/assets/skylive size change 2.jpg', href: '/party-rack-india-building-a-scalable-d2c-e-commerce-and-marketplace-growth-system' },
+  { name: 'Skylive', sector: 'E-commerce · Consumer Electronics', blurb: 'Built a 3D-powered Shopify website and 3D TV commercial for Skylive.', image: '/assets/skylive size change 2.jpg', href: '/skylive-case-study-building-a-3d-powered-website-and-digital-product-experience' },
 ]
 
 export function CaseStudyCards() {
