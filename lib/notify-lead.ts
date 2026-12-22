@@ -2,8 +2,7 @@ import "server-only"
 
 import { Resend } from "resend"
 
-const DEFAULT_RECIPIENTS =
-  "sankalp@highhorse.in,contact@highhorse.in,aman@highhorse.in"
+const DEFAULT_RECIPIENTS = "contact@highhorse.in"
 
 function getRecipients(): string[] {
   return (process.env.NOTIFY_EMAILS || DEFAULT_RECIPIENTS)
@@ -40,8 +39,8 @@ export interface LeadNotification {
 export async function notifyLead(data: LeadNotification) {
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
-    console.warn("[notify-lead] RESEND_API_KEY not set — skipping email")
-    return
+    console.error("[notify-lead] RESEND_API_KEY is not set — email will NOT be sent. Add it to .env.local or Vercel env vars.")
+    throw new Error("RESEND_API_KEY is not configured")
   }
 
   const recipients = getRecipients()
@@ -91,7 +90,7 @@ export async function notifyLead(data: LeadNotification) {
   const resend = new Resend(apiKey)
 
   const payload: Parameters<typeof resend.emails.send>[0] = {
-    from: "High Horse <notifications@highhorse.in>",
+    from: process.env.RESEND_FROM || "High Horse <notifications@highhorse.in>",
     to: recipients,
     subject,
     html,

@@ -1,0 +1,31 @@
+=== EMAIL DEBUG REPORT ===
+
+1. PROVIDER & CONFIG
+   Package: resend (npm)
+   From address: High Horse <notifications@highhorse.in>
+   Recipients: sankalp@highhorse.in, contact@highhorse.in, aman@highhorse.in
+
+2. ENV VARS
+   RESEND_API_KEY: NO  (not set in .env.local)
+   NOTIFY_EMAILS: NO   (not set — defaults to the 3 addresses above)
+
+3. TEST EMAIL SEND
+   RESEND_API_KEY is not set — cannot attempt send.
+   The helper bails out at lib/notify-lead.ts:42-44:
+     if (!apiKey) {
+       console.warn("[notify-lead] RESEND_API_KEY not set — skipping email")
+       return
+     }
+   No HTTP request is ever made to Resend. No error is thrown.
+   No email ID returned. Nothing to debug on the provider side.
+
+4. CONTACT FORM ON LOCALHOST
+   Lead saved to Supabase: YES (contact_submissions table insert succeeds)
+   Email attempted: NO
+   Error: none — the helper returns silently before reaching resend.emails.send()
+   Server log on form submit shows only:
+     [notify-lead] RESEND_API_KEY not set — skipping email
+   The form still returns { success: true } to the user.
+
+5. CAUSE
+   RESEND_API_KEY is missing from .env.local (and likely from Vercel env vars too), so the notify helper silently skips every email send without error.
