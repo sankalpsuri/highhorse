@@ -420,7 +420,6 @@ async function main() {
           results: [
             'For Fech Moving & Cleaning we drove 351 conversions from 2.63K high-intent clicks',
             'Achieved strong reach with 26.1K impressions consistently',
-            'Maintained efficient cost per conversion at $59.70',
           ],
         },
         {

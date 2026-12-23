@@ -159,7 +159,51 @@ async function main() {
           },
         ],
       },
-      // 7. Card Grid — Our Approach
+      // 7. Case Study Cards — Evidence over claims
+      {
+        _type: 'caseStudyCardsSection',
+        _key: 'cs-cards-1',
+        eyebrow: 'Evidence over claims',
+        heading: 'How Our Strategies Turned Search Demand Into Revenue',
+        subtext: 'SEO strategies convert search demand into measurable revenue by attracting high-intent traffic, improving conversions, and delivering consistent business growth.',
+        headerLayout: 'split',
+        cards: [
+          {
+            _key: 'csc-terra',
+            clientName: 'Terra',
+            badgeColor: 'lavender',
+            resultChartImage: {
+              _type: 'image',
+              asset: {
+                _type: 'reference',
+                _ref: 'image-7e4ec01855c4f0c3f7a46c1f4a451d5da478dcfb-2080x806-png',
+              },
+            },
+            results: [
+              '100% growth in search impressions within 3 months for Terra',
+              "Multiple high-intent keywords reached Google's first page",
+              'Consistent rise in organic clicks and enquiries',
+            ],
+          },
+          {
+            _key: 'csc-fech',
+            clientName: 'Fech Moving & Cleaning',
+            badgeColor: 'peach',
+            resultChartImage: {
+              _type: 'image',
+              asset: {
+                _type: 'reference',
+                _ref: 'image-72be89d8b2d501ad91264190d68c4430f5cd8bff-2068x810-png',
+              },
+            },
+            results: [
+              'For Fech Moving & Cleaning we drove 351 conversions from 2.63K high-intent clicks',
+              'Achieved strong reach with 26.1K impressions consistently',
+            ],
+          },
+        ],
+      },
+      // 8. Card Grid — Our Approach
       {
         _type: 'cardGridSection',
         _key: 'card-grid-3',

@@ -9,6 +9,7 @@ import { StatsSection } from '@/components/sections/stats-section'
 import { ProcessStepsSection } from '@/components/sections/process-steps-section'
 import { TechSliderSection } from '@/components/sections/tech-slider-section'
 import { CaseStudyCardsSection } from '@/components/sections/case-study-cards-section'
+import { PortfolioShowcaseSection } from '@/components/sections/portfolio-showcase-section'
 import { FaqAccordion } from '@/components/faq-accordion'
 import { ScrollReveal } from '@/components/scroll-reveal'
 
@@ -89,6 +90,7 @@ export function WebDevServicePage({ data }: WebDevServicePageProps) {
   const processBlock = byKey['process01']
   const checklist = byKey['checklist01']
   const cards03 = byKey['cards03']
+  const showcase = byKey['showcase01'] || blocks.find((b: any) => b._type === 'portfolioShowcaseSection')
   const caseStudyBlock = blocks.find((b: any) => b._type === 'caseStudyCardsSection')
 
   const problemCards = challenges?.challenges?.map((c: string, i: number) => ({
@@ -196,6 +198,12 @@ export function WebDevServicePage({ data }: WebDevServicePageProps) {
             containerStyle="unified"
             background="white"
           />
+        </ScrollReveal>
+      )}
+
+      {showcase && (
+        <ScrollReveal>
+          <PortfolioShowcaseSection {...showcase} />
         </ScrollReveal>
       )}
 

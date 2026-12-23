@@ -22,6 +22,7 @@ export default defineType({
             defineField({name: 'title', title: 'Title', type: 'string'}),
             defineField({name: 'description', title: 'Description', type: 'text', rows: 3}),
             defineField({name: 'image', title: 'Cover image', type: 'image', options: {hotspot: true}}),
+            defineField({name: 'link', title: 'Link URL', type: 'string'}),
           ],
           preview: {
             select: {title: 'title'},

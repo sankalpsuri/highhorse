@@ -178,7 +178,8 @@ export const servicePageQuery = groq`
         heading,
         subtext,
         headerLayout,
-        items[]{ _key, tag, title, description, image{ ..., asset-> } }
+        background,
+        items[]{ _key, tag, title, description, image{ ..., asset-> }, link }
       },
       _type == "techSliderSection" => {
         eyebrow,

@@ -1047,26 +1047,30 @@ export function CardGridSection({ eyebrow, heading, subtext, subtextParagraphs, 
             description={lightDesc}
           />
           {cards && cards.length > 0 && (
-            <div style={{
-              border: '1px solid #E6E6E4',
-              borderRadius: 16,
-              background: '#fff',
-              overflow: 'hidden',
-              boxShadow: '0 18px 40px rgba(10,10,12,0.05)',
-              display: 'flex',
-              flexWrap: 'wrap' as const,
-            }}>
+            <div
+              className={columns ? `rsp-grid-${columns}` : undefined}
+              style={{
+                border: '1px solid #E6E6E4',
+                borderRadius: 16,
+                background: '#fff',
+                overflow: 'hidden',
+                boxShadow: '0 18px 40px rgba(10,10,12,0.05)',
+                ...(columns
+                  ? { display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)` }
+                  : { display: 'flex', flexWrap: 'wrap' as const }),
+              }}
+            >
               {cards.map((card, i) => {
                 const num = card.tag || String(i + 1).padStart(2, '0')
+                const tight = columns && columns >= 5
                 return (
                   <div key={card._key || i} style={{
-                    flex: '1 1 260px',
-                    minWidth: 230,
-                    padding: 28,
+                    ...(!columns ? { flex: '1 1 260px', minWidth: 230 } : {}),
+                    padding: tight ? '22px 18px' : 28,
                     borderRight: '1px solid #EFEFEE',
                     borderBottom: '1px solid #EFEFEE',
                   }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: tight ? 10 : 14 }}>
                       <div style={{ width: 7, height: 7, borderRadius: '50%', background: '#1A6AFF' }} />
                       <div style={{
                         fontFamily: "'Montserrat', sans-serif",
@@ -1082,9 +1086,9 @@ export function CardGridSection({ eyebrow, heading, subtext, subtextParagraphs, 
                       <div style={{
                         fontFamily: "'Montserrat', sans-serif",
                         fontWeight: 600,
-                        fontSize: 15.5,
+                        fontSize: tight ? 14.5 : 15.5,
                         lineHeight: 1.35,
-                        marginBottom: 10,
+                        marginBottom: tight ? 8 : 10,
                       }}>
                         {card.title}
                       </div>
@@ -1092,7 +1096,7 @@ export function CardGridSection({ eyebrow, heading, subtext, subtextParagraphs, 
                     {card.description && (
                       <div style={{
                         fontFamily: "'Poppins', sans-serif",
-                        fontSize: 13.5,
+                        fontSize: tight ? 12.5 : 13.5,
                         lineHeight: 1.6,
                         color: '#55555A',
                       }}>

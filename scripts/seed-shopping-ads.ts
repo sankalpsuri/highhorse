@@ -111,7 +111,52 @@ async function main() {
         { _key: 'c6', title: 'Product Category Campaigns', description: 'Promote specific product categories to attract targeted shopping traffic.' },
       ],
     },
-    // 7. processStepsSection
+    // 7. caseStudyCardsSection — Evidence over claims
+    {
+      _type: 'caseStudyCardsSection',
+      _key: 'cs-cards-1',
+      eyebrow: 'Evidence over claims',
+      heading: 'How Our Strategies Turned Search Demand Into Revenue',
+      subtext: 'SEO strategies convert search demand into measurable revenue by attracting high-intent traffic, improving conversions, and delivering consistent business growth.',
+      headerLayout: 'split',
+      cards: [
+        {
+          _key: 'csc-bawa',
+          clientName: 'Bawa',
+          badgeColor: 'blue',
+          resultChartImage: {
+            _type: 'image',
+            asset: {
+              _type: 'reference',
+              _ref: 'image-c63b8f7f9f542019615f334d7ff819ea1139aa96-2098x804-png',
+            },
+          },
+          results: [
+            'Organic traffic tripled within 12 months for Bawa',
+            'Significant lift in qualified visitors',
+            'Sustained month-on-month traffic growth',
+          ],
+        },
+        {
+          _key: 'csc-terra',
+          clientName: 'Terra',
+          badgeColor: 'lavender',
+          resultChartImage: {
+            _type: 'image',
+            asset: {
+              _type: 'reference',
+              _ref: 'image-7e4ec01855c4f0c3f7a46c1f4a451d5da478dcfb-2080x806-png',
+            },
+          },
+          results: [
+            '100% growth in search impressions within 3 months for Terra',
+            "Multiple high-intent keywords reached Google's first page",
+            'Consistent rise in organic clicks and enquiries',
+          ],
+        },
+      ],
+    },
+    // 8. processStepsSection
     {
       _type: 'processStepsSection',
       _key: 'process01',

@@ -166,6 +166,7 @@ async function main() {
       subtext: 'Our process is built to understand users, eliminate friction, and design seamless experiences that improve usability, engagement, and overall conversions.',
       headerLayout: 'split',
       cardContainerStyle: 'unified',
+      columns: 5,
       cards: [
         { _key: 'p1', tag: 'Step 1', title: 'Understand Your Users', description: 'We deeply research user behavior, needs, and expectations to build meaningful, user-centered digital experiences.' },
         { _key: 'p2', tag: 'Step 2', title: 'Define the Experience Strategy', description: 'We map complete user journeys, identifying gaps and friction points to create smooth, conversion-focused experiences.' },
