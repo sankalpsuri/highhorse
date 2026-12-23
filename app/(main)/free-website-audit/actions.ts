@@ -1,6 +1,5 @@
 "use server"
 
-import { after } from "next/server"
 import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { CONTACT_EMAIL } from "@/lib/constants"
@@ -38,34 +37,30 @@ export async function submitAuditRequest(
     return { success: false, error: "Please enter a valid email address." }
   }
 
-  after(async () => {
-    try {
-      await notifyLead({
-        formName: "Free Website Audit",
-        pageUrl: "/free-website-audit",
-        replyToEmail: data.email.trim(),
-        fields: {
-          Email: data.email.trim(),
-          "Website URL": data.websiteUrl.trim(),
-        },
-      })
-    } catch (err) {
-      console.error("[audit] Email notification failed:", err instanceof Error ? err.message : String(err))
-    }
+  const emailPromise = notifyLead({
+    formName: "Free Website Audit",
+    pageUrl: "/free-website-audit",
+    replyToEmail: data.email.trim(),
+    fields: {
+      Email: data.email.trim(),
+      "Website URL": data.websiteUrl.trim(),
+    },
+  }).catch((err) => {
+    console.error("[audit] Email notification failed:", err instanceof Error ? err.message : String(err))
   })
 
-  let supabase
   try {
-    supabase = getSupabaseServer()
-  } catch (err) {
-    console.error("[audit] Supabase client init failed:", err)
-    return {
-      success: false,
-      error: "Server configuration error. Please contact support.",
+    let supabase
+    try {
+      supabase = getSupabaseServer()
+    } catch (err) {
+      console.error("[audit] Supabase client init failed:", err)
+      return {
+        success: false,
+        error: "Server configuration error. Please contact support.",
+      }
     }
-  }
 
-  try {
     const { error } = await supabase.from("website_audit_requests").insert({
       email: data.email.trim(),
       website_url: data.websiteUrl.trim(),
@@ -86,5 +81,7 @@ export async function submitAuditRequest(
       success: false,
       error: `Failed to save your request. Please try again or email ${CONTACT_EMAIL}.`,
     }
+  } finally {
+    await emailPromise
   }
 }

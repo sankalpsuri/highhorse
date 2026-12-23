@@ -1,6 +1,5 @@
 "use server"
 
-import { after } from "next/server"
 import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { CONTACT_EMAIL } from "@/lib/constants"
@@ -41,37 +40,33 @@ export async function submitLocationLead(
     return { success: false, error: "Please enter a valid email address." }
   }
 
-  after(async () => {
-    try {
-      await notifyLead({
-        formName: "Location Page Lead",
-        pageUrl: data.source,
-        replyToEmail: data.email.trim(),
-        fields: {
-          Name: data.name.trim(),
-          Email: data.email.trim(),
-          Phone: data.phone.trim(),
-          "Website URL": data.website_url.trim(),
-          Source: data.source,
-        },
-      })
-    } catch (err) {
-      console.error("[location-lead] Email notification failed:", err instanceof Error ? err.message : String(err))
-    }
+  const emailPromise = notifyLead({
+    formName: "Location Page Lead",
+    pageUrl: data.source,
+    replyToEmail: data.email.trim(),
+    fields: {
+      Name: data.name.trim(),
+      Email: data.email.trim(),
+      Phone: data.phone.trim(),
+      "Website URL": data.website_url.trim(),
+      Source: data.source,
+    },
+  }).catch((err) => {
+    console.error("[location-lead] Email notification failed:", err instanceof Error ? err.message : String(err))
   })
 
-  let supabase
   try {
-    supabase = getSupabaseServer()
-  } catch {
-    console.error("[location-lead] Supabase client init failed")
-    return {
-      success: false,
-      error: `Server configuration error. Please email ${CONTACT_EMAIL} directly.`,
+    let supabase
+    try {
+      supabase = getSupabaseServer()
+    } catch {
+      console.error("[location-lead] Supabase client init failed")
+      return {
+        success: false,
+        error: `Server configuration error. Please email ${CONTACT_EMAIL} directly.`,
+      }
     }
-  }
 
-  try {
     const { error } = await supabase.from("contact_submissions").insert({
       name: data.name.trim(),
       email: data.email.trim(),
@@ -99,5 +94,7 @@ export async function submitLocationLead(
       success: false,
       error: `Something went wrong. Please email ${CONTACT_EMAIL} directly.`,
     }
+  } finally {
+    await emailPromise
   }
 }

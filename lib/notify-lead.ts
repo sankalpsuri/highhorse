@@ -2,7 +2,7 @@ import "server-only"
 
 import { Resend } from "resend"
 
-const DEFAULT_RECIPIENTS = "contact@highhorse.in"
+const DEFAULT_RECIPIENTS = "sankalp@highhorse.in,contact@highhorse.in,aman@highhorse.in"
 
 function getRecipients(): string[] {
   return (process.env.NOTIFY_EMAILS || DEFAULT_RECIPIENTS)
@@ -37,6 +37,8 @@ export interface LeadNotification {
 }
 
 export async function notifyLead(data: LeadNotification) {
+  console.log("[notify-lead] start", { form: data.formName, page: data.pageUrl })
+
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
     console.error("[notify-lead] RESEND_API_KEY is not set — email will NOT be sent. Add it to .env.local or Vercel env vars.")
@@ -44,7 +46,14 @@ export async function notifyLead(data: LeadNotification) {
   }
 
   const recipients = getRecipients()
-  if (recipients.length === 0) return
+  if (recipients.length === 0) {
+    console.warn("[notify-lead] No recipients configured (NOTIFY_EMAILS is empty and no defaults)")
+    return
+  }
+
+  if (!process.env.NOTIFY_EMAILS) {
+    console.warn("[notify-lead] NOTIFY_EMAILS env var not set — using hardcoded defaults:", recipients.join(", "))
+  }
 
   const pagePath = data.pageUrl
     ? data.pageUrl.replace(/^https?:\/\/[^/]+/, "")
@@ -89,8 +98,10 @@ export async function notifyLead(data: LeadNotification) {
 
   const resend = new Resend(apiKey)
 
+  const fromAddress = process.env.RESEND_FROM || "High Horse <notifications@highhorse.in>"
+
   const payload: Parameters<typeof resend.emails.send>[0] = {
-    from: process.env.RESEND_FROM || "High Horse <notifications@highhorse.in>",
+    from: fromAddress,
     to: recipients,
     subject,
     html,
@@ -100,16 +111,13 @@ export async function notifyLead(data: LeadNotification) {
   }
 
   console.log("[notify-lead] Sending to:", recipients.join(", "))
-  console.log("[notify-lead] From:", payload.from)
+  console.log("[notify-lead] From:", fromAddress)
   console.log("[notify-lead] Subject:", payload.subject)
 
   const { data: result, error } = await resend.emails.send(payload)
 
   if (error) {
-    console.error(
-      "[notify-lead] Resend error:",
-      JSON.stringify(error),
-    )
+    console.error("[notify-lead] Resend error:", JSON.stringify(error))
     throw new Error(`Resend send failed: ${error.message}`)
   }
 

@@ -1,6 +1,5 @@
 "use server"
 
-import { after } from "next/server"
 import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { CONTACT_EMAIL } from "@/lib/constants"
@@ -64,38 +63,34 @@ export async function submitCareerApplication(
     return { success: false, error: "Resume file must be under 10 MB." }
   }
 
-  after(async () => {
-    try {
-      await notifyLead({
-        formName: "Career Application",
-        pageUrl: "/performance-marketing-agency-careers",
-        fields: {
-          Name: name,
-          Phone: `${countryCode} ${phone}`,
-          "Employment Type": employmentType,
-          Experience: experience,
-          "Job Role": jobRole,
-          "Unique Value": uniqueValue || undefined,
-          Resume: resume.name,
-        },
-      })
-    } catch (err) {
-      console.error("[careers] Email notification failed:", err instanceof Error ? err.message : String(err))
-    }
+  const emailPromise = notifyLead({
+    formName: "Career Application",
+    pageUrl: "/performance-marketing-agency-careers",
+    fields: {
+      Name: name,
+      Phone: `${countryCode} ${phone}`,
+      "Employment Type": employmentType,
+      Experience: experience,
+      "Job Role": jobRole,
+      "Unique Value": uniqueValue || undefined,
+      Resume: resume.name,
+    },
+  }).catch((err) => {
+    console.error("[careers] Email notification failed:", err instanceof Error ? err.message : String(err))
   })
 
-  let supabase
   try {
-    supabase = getSupabaseServer()
-  } catch (err) {
-    console.error("[careers] Supabase client init failed:", err)
-    return {
-      success: false,
-      error: "Server configuration error. Please contact support.",
+    let supabase
+    try {
+      supabase = getSupabaseServer()
+    } catch (err) {
+      console.error("[careers] Supabase client init failed:", err)
+      return {
+        success: false,
+        error: "Server configuration error. Please contact support.",
+      }
     }
-  }
 
-  try {
     const timestamp = Date.now()
     const safeName = resume.name.replace(/[^a-zA-Z0-9._-]/g, "_")
     const storagePath = `${timestamp}_${safeName}`
@@ -145,5 +140,7 @@ export async function submitCareerApplication(
       success: false,
       error: `Failed to save your application. Please try again or email ${CONTACT_EMAIL}.`,
     }
+  } finally {
+    await emailPromise
   }
 }

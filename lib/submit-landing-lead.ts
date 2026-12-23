@@ -1,6 +1,5 @@
 "use server"
 
-import { after } from "next/server"
 import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { notifyLead } from "@/lib/notify-lead"
@@ -77,7 +76,7 @@ export async function submitLandingLead(
   else {
     const digits = phone.replace(/\D/g, "")
     if (digits.length < 7 || digits.length > 15)
-      fieldErrors.phone = "Please enter a valid phone number (7–15 digits)."
+      fieldErrors.phone = "Please enter a valid phone number (7-15 digits)."
     else if (phone.length > 50) fieldErrors.phone = "Phone is too long."
   }
 
@@ -93,45 +92,41 @@ export async function submitLandingLead(
     return { success: false, fieldErrors }
   }
 
-  after(async () => {
-    try {
-      const formName = `${LANDING_LABELS[data.landing_page] || data.landing_page} (${data.form_location})`
-      await notifyLead({
-        formName,
-        pageUrl: data.page_url || `/${data.landing_page}`,
-        replyToEmail: email,
-        fields: {
-          Name: name,
-          Email: email,
-          Phone: phone || undefined,
-          Challenge: problem || undefined,
-          Message: message || undefined,
-          "Website URL": websiteUrl || undefined,
-        },
-        utm: {
-          utm_source: data.utm_source,
-          utm_medium: data.utm_medium,
-          utm_campaign: data.utm_campaign,
-          utm_term: data.utm_term,
-          utm_content: data.utm_content,
-        },
-      })
-    } catch (err) {
-      console.error("[landing-leads] Email notification failed:", err instanceof Error ? err.message : String(err))
-    }
+  const formName = `${LANDING_LABELS[data.landing_page] || data.landing_page} (${data.form_location})`
+  const emailPromise = notifyLead({
+    formName,
+    pageUrl: data.page_url || `/${data.landing_page}`,
+    replyToEmail: email,
+    fields: {
+      Name: name,
+      Email: email,
+      Phone: phone || undefined,
+      Challenge: problem || undefined,
+      Message: message || undefined,
+      "Website URL": websiteUrl || undefined,
+    },
+    utm: {
+      utm_source: data.utm_source,
+      utm_medium: data.utm_medium,
+      utm_campaign: data.utm_campaign,
+      utm_term: data.utm_term,
+      utm_content: data.utm_content,
+    },
+  }).catch((err) => {
+    console.error("[landing-leads] Email notification failed:", err instanceof Error ? err.message : String(err))
   })
 
-  let supabase
   try {
-    supabase = getSupabaseServer()
-  } catch {
-    console.error(
-      "[landing-leads] Supabase client init failed — check SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY"
-    )
-    return { success: false, error: FRIENDLY_ERROR }
-  }
+    let supabase
+    try {
+      supabase = getSupabaseServer()
+    } catch {
+      console.error(
+        "[landing-leads] Supabase client init failed — check SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY"
+      )
+      return { success: false, error: FRIENDLY_ERROR }
+    }
 
-  try {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { error } = await (supabase as any).from("landing_leads").insert({
       landing_page: data.landing_page,
@@ -167,5 +162,7 @@ export async function submitLandingLead(
       err instanceof Error ? err.message : String(err)
     )
     return { success: false, error: FRIENDLY_ERROR }
+  } finally {
+    await emailPromise
   }
 }

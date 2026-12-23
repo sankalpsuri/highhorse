@@ -1,6 +1,5 @@
 "use server"
 
-import { after } from "next/server"
 import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { notifyLead } from "@/lib/notify-lead"
@@ -43,38 +42,34 @@ export async function submitSeoLandingForm(
     return { success: false, error: "Please enter a valid email address." }
   }
 
-  after(async () => {
-    try {
-      await notifyLead({
-        formName: `SEO Landing (${data.formId})`,
-        pageUrl: "/seo-landing",
-        replyToEmail: data.email.trim(),
-        fields: {
-          Name: data.name.trim(),
-          Email: data.email.trim(),
-          Phone: data.phone.trim() || undefined,
-          Website: data.website?.trim() || undefined,
-          Challenge: data.problem?.trim() || undefined,
-          Goal: data.want?.trim() || undefined,
-        },
-      })
-    } catch (err) {
-      console.error("[seo-landing] Email notification failed:", err instanceof Error ? err.message : String(err))
-    }
+  const emailPromise = notifyLead({
+    formName: `SEO Landing (${data.formId})`,
+    pageUrl: "/seo-landing",
+    replyToEmail: data.email.trim(),
+    fields: {
+      Name: data.name.trim(),
+      Email: data.email.trim(),
+      Phone: data.phone.trim() || undefined,
+      Website: data.website?.trim() || undefined,
+      Challenge: data.problem?.trim() || undefined,
+      Goal: data.want?.trim() || undefined,
+    },
+  }).catch((err) => {
+    console.error("[seo-landing] Email notification failed:", err instanceof Error ? err.message : String(err))
   })
 
-  let supabase
   try {
-    supabase = getSupabaseServer()
-  } catch {
-    console.error("[seo-landing] Supabase client init failed")
-    return {
-      success: false,
-      error: `Server configuration error. Please email ${CONTACT_EMAIL} directly.`,
+    let supabase
+    try {
+      supabase = getSupabaseServer()
+    } catch {
+      console.error("[seo-landing] Supabase client init failed")
+      return {
+        success: false,
+        error: `Server configuration error. Please email ${CONTACT_EMAIL} directly.`,
+      }
     }
-  }
 
-  try {
     const { error } = await supabase.from("contact_submissions").insert({
       name: data.name.trim(),
       email: data.email.trim(),
@@ -103,5 +98,7 @@ export async function submitSeoLandingForm(
       success: false,
       error: `Something went wrong. Please email ${CONTACT_EMAIL} directly.`,
     }
+  } finally {
+    await emailPromise
   }
 }

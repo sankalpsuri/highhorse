@@ -1,6 +1,5 @@
 "use server"
 
-import { after } from "next/server"
 import { headers } from "next/headers"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { notifyLead } from "@/lib/notify-lead"
@@ -28,31 +27,27 @@ export async function submitNewsletter(data: {
     return { success: false, error: "Please enter a valid email address." }
   }
 
-  after(async () => {
-    try {
-      await notifyLead({
-        formName: "Newsletter Subscription",
-        pageUrl: "/case-studies",
-        replyToEmail: email,
-        fields: { Email: email },
-      })
-    } catch (err) {
-      console.error(
-        "[newsletter] Email notification failed:",
-        err instanceof Error ? err.message : String(err)
-      )
-    }
+  const emailPromise = notifyLead({
+    formName: "Newsletter Subscription",
+    pageUrl: "/case-studies",
+    replyToEmail: email,
+    fields: { Email: email },
+  }).catch((err) => {
+    console.error(
+      "[newsletter] Email notification failed:",
+      err instanceof Error ? err.message : String(err)
+    )
   })
 
-  let supabase
   try {
-    supabase = getSupabaseServer()
-  } catch {
-    console.error("[newsletter] Supabase client init failed")
-    return { success: false, error: "Server error. Please try again." }
-  }
+    let supabase
+    try {
+      supabase = getSupabaseServer()
+    } catch {
+      console.error("[newsletter] Supabase client init failed")
+      return { success: false, error: "Server error. Please try again." }
+    }
 
-  try {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { error } = await (supabase as any)
       .from("newsletter_subscribers")
@@ -70,5 +65,7 @@ export async function submitNewsletter(data: {
       err instanceof Error ? err.message : String(err)
     )
     return { success: false, error: "Something went wrong. Please try again." }
+  } finally {
+    await emailPromise
   }
 }
